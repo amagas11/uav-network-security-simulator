@@ -1,0 +1,29 @@
+{
+  "result": "PASS",
+  "reason": "All five role layouts changed; DoS mid-flight policy changed",
+  "previous_files": {
+    "dos.json": "124219b1e0d2dc74f68935f61f038100aafd2559f12c3d8f90c19f2ea3807834",
+    "eavesdropping.json": "bc4923224c8dd8b902c740fc592bc3c768382fcf6b3402ede3ab2baffd3f2fca",
+    "fdi.json": "fb182b86778f61f795dd096921e1155f6dbd27b8b6528d031ea8ed7ccf6202a8",
+    "records.json": "cc9a7da9507feed8cef8248dfe940c57106d338e7a88581b580be76c40506756",
+    "replay.json": "fcd8a36bab3bb6807ad2b9e1917530cd2cbf0e26532fea9d2e56182c2409120d",
+    "spoofing.json": "ce70b40183f7b563b97856ec5347f42026f6c85cc188c92d1f1b906c6d95030e"
+  },
+  "current_files": {
+    "dos.json": "c86e69e195666bff715dc2fb36bee34abcd20770e3c246288e4b1522ed652c96",
+    "eavesdropping.json": "e711f26a5e131a4f38702c274baad9f2c610aaa9464e0410025495f844124bec",
+    "fdi.json": "1917f4f2507ee4442761b0ebe968a34b2d462fa9babdf2d00cb3e7bae6a41760",
+    "records.json": "30ea492fb3f9db53b022a01ec2d43c43739e6a8fb3c6f5815a08929ecc7e9582",
+    "replay.json": "299b35626d3c2741bd73add2d2ef6424e90c958d5fb07b7151e1c6329b865d25",
+    "spoofing.json": "c497d2ce287b0f58ad37992701135376d2a2471fabf0db818ac4ea726def31f6"
+  },
+  "record_count": 100,
+  "per_family": {
+    "DOS": 20,
+    "EAVESDROPPING": 20,
+    "FDI": 20,
+    "REPLAY": 20,
+    "SPOOFING": 20
+  },
+  "historical_dataset_unchanged": true
+}

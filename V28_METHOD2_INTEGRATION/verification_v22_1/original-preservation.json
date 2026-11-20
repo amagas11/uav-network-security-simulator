@@ -1,0 +1,15 @@
+{
+  "result": "PASS",
+  "directories": {
+    "无人机网络攻防仿真平台_V21_FINAL": {
+      "result": "UNCHANGED",
+      "files": 18500
+    },
+    "V21_FINAL_WAYPOINT_OFFLINE100": {
+      "result": "UNCHANGED",
+      "files": 11761
+    }
+  },
+  "v22_zip_sha256": "668e4d070526e1d67c9e8bc5a4354a8d79f789b27c74189b9ec7e8b811087da5",
+  "v21_zip_sha256": "46927a95a786b0c1f77f06d4ad837e113f0bf4672c0a892ac19f3b1937b8e871"
+}

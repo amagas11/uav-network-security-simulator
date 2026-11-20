@@ -1,0 +1,28 @@
+{
+  "result": "PASS",
+  "candidate_sha256": "31ecdaf0309f229888002f8ccb283f3e8b1afad242974a0f2da9bfa1acc8c91e",
+  "extracted_files_verified": 579,
+  "new_directory": "work\\v22-package-smoke",
+  "checks": [
+    {
+      "check": "package-import",
+      "exit_code": 0
+    },
+    {
+      "check": "package-data-verify",
+      "exit_code": 0
+    },
+    {
+      "check": "package-new-tests",
+      "exit_code": 0
+    },
+    {
+      "check": "package-npm-ci",
+      "exit_code": 0
+    },
+    {
+      "check": "package-frontend-build",
+      "exit_code": 0
+    }
+  ]
+}

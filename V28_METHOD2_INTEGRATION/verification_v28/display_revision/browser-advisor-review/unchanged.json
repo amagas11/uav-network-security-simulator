@@ -1,0 +1,8 @@
+{
+  "result": "PASS",
+  "current_inventory_files_checked": 379,
+  "inventory_differences": [],
+  "protected_files_checked": 183,
+  "protected_differences": [],
+  "scope": "Current V28 application files compared with last delivered inventory; original V27 not accessed or changed this turn."
+}

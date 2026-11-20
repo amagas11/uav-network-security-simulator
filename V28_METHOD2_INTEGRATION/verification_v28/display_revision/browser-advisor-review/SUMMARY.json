@@ -1,0 +1,86 @@
+{
+  "browser": "156.0.8078.80",
+  "checks": 717,
+  "continuous": [
+    {
+      "kind": "continuous",
+      "route": "/eavesdropping",
+      "method": 1,
+      "records": 20,
+      "samples": 402
+    },
+    {
+      "kind": "continuous",
+      "route": "/fdi",
+      "method": 1,
+      "records": 20,
+      "samples": 402
+    },
+    {
+      "kind": "continuous",
+      "route": "/spoofing",
+      "method": 1,
+      "records": 20,
+      "samples": 403
+    },
+    {
+      "kind": "continuous",
+      "route": "/dos",
+      "method": 1,
+      "records": 20,
+      "samples": 403
+    },
+    {
+      "kind": "continuous",
+      "route": "/spoofing",
+      "method": 2,
+      "records": 20,
+      "samples": 402
+    },
+    {
+      "kind": "continuous",
+      "route": "/fdi",
+      "method": 2,
+      "records": 20,
+      "samples": 403
+    },
+    {
+      "kind": "continuous",
+      "route": "/replay",
+      "method": 1,
+      "records": 20,
+      "samples": 404
+    },
+    {
+      "kind": "continuous",
+      "route": "/dos",
+      "method": 2,
+      "records": 20,
+      "samples": 403
+    },
+    {
+      "kind": "continuous",
+      "route": "/replay",
+      "method": 2,
+      "records": 20,
+      "samples": 403
+    },
+    {
+      "kind": "continuous",
+      "route": "/",
+      "method": 2,
+      "records": 80,
+      "samples": 811
+    },
+    {
+      "kind": "continuous",
+      "route": "/",
+      "method": 1,
+      "records": 100,
+      "samples": 1013
+    }
+  ],
+  "request_count": 2060,
+  "errors": [],
+  "png_files": 230
+}

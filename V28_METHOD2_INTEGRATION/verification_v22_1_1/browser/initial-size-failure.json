@@ -1,0 +1,6 @@
+{
+  "error": "AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert(Math.abs(box.width-44)<1)\n",
+  "checks": [],
+  "apiRequests": [],
+  "errors": []
+}

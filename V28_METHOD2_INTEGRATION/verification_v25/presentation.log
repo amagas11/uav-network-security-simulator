@@ -1,0 +1,58 @@
+
+> uav-project@0.0.0 test:presentation
+> node scripts/run-presentation-tests.mjs
+
+✔ east north west south use SVG positive-X nose and inverted Y (1.054ms)
+✔ HOLD keeps last valid heading; future and other-node samples cannot leak in (1.2914ms)
+✔ never-moved neutral node has a display-only default heading (0.3183ms)
+✔ all role combinations distinguish passive listener from active attacker (0.2527ms)
+✔ event descriptions use dynamic nodes and waypoint fields (0.3431ms)
+✔ operator attribution and accessible role/status descriptions are explicit (0.5576ms)
+✔ browser loader verifies all six original byte streams before accepting 100 records (89.1533ms)
+✔ unchanged numbering does not hide byte tampering: records.json (33.6117ms)
+✔ unchanged numbering does not hide byte tampering: eavesdropping.json (67.973ms)
+✔ no Web Crypto means explicit failure, never unverified playback (0.3374ms)
+✔ source Run, family ranges and event associations are enforced (40.8972ms)
+✔ matching duplicated record cannot hide wrong emission/frame association (50.0181ms)
+✔ missing phase and duplicate IDs are rejected (0.2979ms)
+✔ all 100 start/end snapshots retain source state and never mutate data (36.206ms)
+✔ new packet result is not revealed before its receive decision (10.6676ms)
+✔ HOLD and target changes are discrete while normal positions interpolate (0.3153ms)
+✔ spoofing and replay rejected new packets do not erase active old tasks (0.6156ms)
+✔ DoS summary identifies legitimate blocked B and paused A at M (V24 revised policy) (0.2138ms)
+✔ Eaves separates operator HOLD from encryption and never gives C to listener (0.3042ms)
+✔ stable full extent includes all waypoint positions and every recorded node (5.204ms)
+✔ label placement changes only labels, is deterministic and keeps them in viewport (1.2482ms)
+✔ Eaves recovery does not invent new ciphertext capture after listening stops (0.2648ms)
+✔ new demonstration headers never display development identifiers (1.3106ms)
+✔ local glyph size depends only on viewport scale, never proximity (0.4424ms)
+✔ online six second default and choices are independent of offline three second default (0.3998ms)
+✔ phase buttons locate existing records rather than inventing phase state (0.2746ms)
+✔ DoS HOLD display freezes exact M and retains its heading at every attack record (2.2396ms)
+✔ no early DoS release or future B before its true acceptance (0.1651ms)
+✔ interpolation moves up to exact hold boundary and never past M (0.2231ms)
+✔ SPOOFING shares exact 20 source records and resets independently (39.54ms)
+✔ FDI shares exact 20 source records and resets independently (34.2289ms)
+✔ DOS shares exact 20 source records and resets independently (33.3206ms)
+✔ EAVESDROPPING shares exact 20 source records and resets independently (32.9327ms)
+✔ REPLAY shares exact 20 source records and resets independently (26.9386ms)
+✔ separate clocks, changing speed never adds timers, pause is exact (1.4813ms)
+✔ overview completes every record and restart clears clock (1.1555ms)
+✔ SPOOFING completes every record and restart clears clock (0.4589ms)
+✔ FDI completes every record and restart clears clock (0.2916ms)
+✔ DOS completes every record and restart clears clock (1.5766ms)
+✔ EAVESDROPPING completes every record and restart clears clock (0.299ms)
+✔ REPLAY completes every record and restart clears clock (0.2422ms)
+✔ failed verification clears data and forbids playback (0.2635ms)
+✔ five default routes use shared replay without an online mount or editable roles (1.1795ms)
+✔ four waypoints have the same ring/core geometry and separate M pause marker (0.3196ms)
+✔ cluster uses 15 symbolic nodes, no invented trails or spatial data (0.3242ms)
+✔ formal page markup has no mode/version labels (0.5208ms)
+ℹ tests 46
+ℹ suites 0
+ℹ pass 46
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 581.742

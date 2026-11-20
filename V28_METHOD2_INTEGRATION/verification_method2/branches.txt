@@ -1,0 +1,4 @@
+* main
+  remotes/origin/HEAD -> origin/main
+  remotes/origin/feature/rff-physical-detection
+  remotes/origin/main

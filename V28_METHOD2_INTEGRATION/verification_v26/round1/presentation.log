@@ -1,0 +1,148 @@
+['C:\\Program Files\\nodejs\\npm.cmd', 'run', 'test:presentation']
+D:\PhD\项目\基础科研项目\无人机网络攻防仿真平台\V26_FINAL_PRESENTATION_LAYOUT\v8_platform\UAV-project\UAV-project
+
+> uav-project@0.0.0 test:presentation
+> node scripts/run-presentation-tests.mjs
+
+✔ east north west south use SVG positive-X nose and inverted Y (0.7954ms)
+✔ HOLD keeps last valid heading; future and other-node samples cannot leak in (0.7056ms)
+✔ never-moved neutral node has a display-only default heading (0.1272ms)
+✔ all role combinations distinguish passive listener from active attacker (0.1992ms)
+✔ event descriptions use dynamic nodes and waypoint fields (0.2217ms)
+✔ operator attribution and accessible role/status descriptions are explicit (0.2157ms)
+✔ browser loader verifies all six original byte streams before accepting 100 records (102.4245ms)
+✔ unchanged numbering does not hide byte tampering: records.json (45.9219ms)
+✔ unchanged numbering does not hide byte tampering: eavesdropping.json (89.4626ms)
+✔ no Web Crypto means explicit failure, never unverified playback (0.3933ms)
+✔ source Run, family ranges and event associations are enforced (45.3814ms)
+✔ matching duplicated record cannot hide wrong emission/frame association (44.9869ms)
+✔ missing phase and duplicate IDs are rejected (0.497ms)
+✔ all 100 start/end snapshots retain source state and never mutate data (46.4631ms)
+✔ new packet result is not revealed before its receive decision (2.9854ms)
+✔ HOLD and target changes are discrete while normal positions interpolate (0.3576ms)
+✔ spoofing and replay rejected new packets do not erase active old tasks (0.6265ms)
+✔ DoS summary identifies legitimate blocked B and paused A at M (V24 revised policy) (0.2207ms)
+✔ Eaves separates operator HOLD from encryption and never gives C to listener (0.2061ms)
+✔ stable full extent includes all waypoint positions and every recorded node (6.9316ms)
+✔ label placement changes only labels, is deterministic and keeps them in viewport (0.5473ms)
+✔ Eaves recovery does not invent new ciphertext capture after listening stops (0.3244ms)
+✔ new demonstration headers never display development identifiers (1.4254ms)
+✔ local glyph size depends only on viewport scale, never proximity (0.5509ms)
+✔ online six second default and choices are independent of offline three second default (0.4745ms)
+✔ phase buttons locate existing records rather than inventing phase state (0.3412ms)
+✔ DoS HOLD display freezes exact M and retains its heading at every attack record (2.2988ms)
+✔ no early DoS release or future B before its true acceptance (0.1939ms)
+✔ interpolation moves up to exact hold boundary and never past M (0.2497ms)
+✔ SPOOFING shares exact 20 source records and resets independently (47.9169ms)
+✔ FDI shares exact 20 source records and resets independently (43.2559ms)
+✔ DOS shares exact 20 source records and resets independently (30.8546ms)
+✔ EAVESDROPPING shares exact 20 source records and resets independently (33.033ms)
+✔ REPLAY shares exact 20 source records and resets independently (28.2811ms)
+✔ separate clocks, changing speed never adds timers, pause is exact (2.3828ms)
+✔ overview completes every record and restart clears clock (1.7576ms)
+✔ SPOOFING completes every record and restart clears clock (0.6673ms)
+✔ FDI completes every record and restart clears clock (0.5602ms)
+✔ DOS completes every record and restart clears clock (0.5853ms)
+✔ EAVESDROPPING completes every record and restart clears clock (0.5559ms)
+✔ REPLAY completes every record and restart clears clock (0.4504ms)
+✔ failed verification clears data and forbids playback (0.5022ms)
+✔ five default routes use shared replay without an online mount or editable roles (3.7866ms)
+✔ four waypoints have the same ring/core geometry and separate M pause marker (0.4191ms)
+✔ cluster uses 15 symbolic nodes, no invented trails or spatial data (0.4208ms)
+✔ formal page markup has no mode/version labels (0.766ms)
+✔ overview completion forbids implicit restart; explicit restart can finish again (4.1202ms)
+✔ SPOOFING completion forbids implicit restart; explicit restart can finish again (0.5291ms)
+✔ FDI completion forbids implicit restart; explicit restart can finish again (0.445ms)
+✔ DOS completion forbids implicit restart; explicit restart can finish again (0.4244ms)
+✔ EAVESDROPPING completion forbids implicit restart; explicit restart can finish again (0.3946ms)
+✔ REPLAY completion forbids implicit restart; explicit restart can finish again (0.2822ms)
+✔ SPOOFING each stage first commits real before state, then plays with one clock (3.4963ms)
+✔ FDI each stage first commits real before state, then plays with one clock (1.7414ms)
+✔ DOS each stage first commits real before state, then plays with one clock (3.5692ms)
+✔ EAVESDROPPING each stage first commits real before state, then plays with one clock (2.5324ms)
+✔ REPLAY each stage first commits real before state, then plays with one clock (1.3698ms)
+✔ SPOOFING all 20 records preserve start, intermediate and final truth (55.0321ms)
+✔ FDI all 20 records preserve start, intermediate and final truth (48.9861ms)
+✔ DOS all 20 records preserve start, intermediate and final truth (45.1796ms)
+✔ EAVESDROPPING all 20 records preserve start, intermediate and final truth (43.8906ms)
+✔ REPLAY all 20 records preserve start, intermediate and final truth (41.5414ms)
+✔ rapid stage changes, repeat clicks, pause and navigation cancel pending playback (0.3875ms)
+✔ navigation clamps boundaries, starts paused and retains speed; slider controls exact progress (0.5374ms)
+✔ same-timestamp Eaves stop is after before snapshot and never leaks into 0% (1.7923ms)
+✔ overview defaults to scoped queue; children details; interactions use explicit APIs (0.6388ms)
+✔ SPOOFING diagonal role anchors and four cardinal waypoints (1.8782ms)
+✔ SPOOFING all records/101 times retain exact source and deterministic random access (85.9963ms)
+✔ SPOOFING source-zero displacements and state transitions never teleport (4.5108ms)
+✔ SPOOFING final arrival matches waypoint anchor and no premature arrival (0.7596ms)
+✔ SPOOFING trails terminate on body and frame heading follows schematic tangent (4.2234ms)
+✔ SPOOFING sender stationary, same-time before and record seams preserved (1.1621ms)
+✔ FDI diagonal role anchors and four cardinal waypoints (0.1322ms)
+✔ FDI all records/101 times retain exact source and deterministic random access (56.476ms)
+✔ FDI source-zero displacements and state transitions never teleport (3.0505ms)
+✔ FDI final arrival matches waypoint anchor and no premature arrival (1.4747ms)
+✔ FDI trails terminate on body and frame heading follows schematic tangent (4.5494ms)
+✔ FDI sender stationary, same-time before and record seams preserved (1.0207ms)
+✔ DOS diagonal role anchors and four cardinal waypoints (0.0895ms)
+✔ DOS all records/101 times retain exact source and deterministic random access (58.5169ms)
+✔ DOS source-zero displacements and state transitions never teleport (2.4546ms)
+✔ DOS final arrival matches waypoint anchor and no premature arrival (0.7686ms)
+✔ DOS trails terminate on body and frame heading follows schematic tangent (7.0672ms)
+✔ DOS sender stationary, same-time before and record seams preserved (0.898ms)
+✔ EAVESDROPPING diagonal role anchors and four cardinal waypoints (0.1221ms)
+✔ EAVESDROPPING all records/101 times retain exact source and deterministic random access (66.7147ms)
+✔ EAVESDROPPING source-zero displacements and state transitions never teleport (3.1683ms)
+✔ EAVESDROPPING final arrival matches waypoint anchor and no premature arrival (0.5844ms)
+✔ EAVESDROPPING trails terminate on body and frame heading follows schematic tangent (4.2681ms)
+✔ EAVESDROPPING sender stationary, same-time before and record seams preserved (0.9211ms)
+✔ REPLAY diagonal role anchors and four cardinal waypoints (0.0631ms)
+✔ REPLAY all records/101 times retain exact source and deterministic random access (50.9256ms)
+✔ REPLAY source-zero displacements and state transitions never teleport (2.542ms)
+✔ REPLAY final arrival matches waypoint anchor and no premature arrival (0.3637ms)
+✔ REPLAY trails terminate on body and frame heading follows schematic tangent (3.8376ms)
+✔ REPLAY sender stationary, same-time before and record seams preserved (0.7737ms)
+✔ DoS M derives from original progress and stays frozen until trustworthy B (0.4308ms)
+✔ Eaves listener moves from corner, operator HOLD freezes position and heading; receiver C (0.494ms)
+✔ SPOOFING turn marker corresponds to changed task, not rejected packet (0.362ms)
+✔ FDI turn marker corresponds to changed task, not rejected packet (0.1805ms)
+✔ REPLAY turn marker corresponds to changed task, not rejected packet (0.1577ms)
+✔ glyph 0deg fixed geometry, four rotors inside fixed envelope (0.7138ms)
+✔ glyph 45deg fixed geometry, four rotors inside fixed envelope (0.3001ms)
+✔ glyph 90deg fixed geometry, four rotors inside fixed envelope (0.2847ms)
+✔ glyph 135deg fixed geometry, four rotors inside fixed envelope (0.3074ms)
+✔ glyph 180deg fixed geometry, four rotors inside fixed envelope (0.2745ms)
+✔ glyph 225deg fixed geometry, four rotors inside fixed envelope (0.2205ms)
+✔ glyph 270deg fixed geometry, four rotors inside fixed envelope (0.1981ms)
+✔ glyph 315deg fixed geometry, four rotors inside fixed envelope (0.2024ms)
+✔ schematic disclosure and raw coordinates remain separate; map never calls metric projector (0.3543ms)
+✖ event-backed local activation fills 20ms sample gap continuously, without leaking into before (4.0484ms)
+ℹ tests 111
+ℹ suites 0
+ℹ pass 110
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 768.418
+
+✖ failing tests:
+
+test at node_modules\.cache\waypoint-tests-6gKG2T\scripts\test-v26-layout.mjs:70:1
+✖ event-backed local activation fills 20ms sample gap continuously, without leaking into before (4.0484ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert(dist(a.nodes[id].display_position_xy,anchors.attacker)<.00001)
+  
+      at TestContext.<anonymous> (file:///D:/PhD/%E9%A1%B9%E7%9B%AE/%E5%9F%BA%E7%A1%80%E7%A7%91%E7%A0%94%E9%A1%B9%E7%9B%AE/%E6%97%A0%E4%BA%BA%E6%9C%BA%E7%BD%91%E7%BB%9C%E6%94%BB%E9%98%B2%E4%BB%BF%E7%9C%9F%E5%B9%B3%E5%8F%B0/V26_FINAL_PRESENTATION_LAYOUT/v8_platform/UAV-project/UAV-project/node_modules/.cache/waypoint-tests-6gKG2T/scripts/test-v26-layout.mjs:74:60)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

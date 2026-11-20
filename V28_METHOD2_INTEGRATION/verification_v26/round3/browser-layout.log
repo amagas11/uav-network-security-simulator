@@ -1,0 +1,16 @@
+['C:\\Program Files\\nodejs\\node.EXE', 'scripts/verify-v26-browser.mjs', 'layout']
+D:\PhD\项目\基础科研项目\无人机网络攻防仿真平台\V26_FINAL_PRESENTATION_LAYOUT\v8_platform\UAV-project\UAV-project
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+locator.evaluate: TypeError: Cannot read properties of undefined (reading 'props')
+    at eval (eval at evaluate (:370:30), <anonymous>:1:40)
+    at UtilityScript.evaluate (<anonymous>:372:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+    at layout (D:\PhD\项目\基础科研项目\无人机网络攻防仿真平台\V26_FINAL_PRESENTATION_LAYOUT\v8_platform\UAV-project\UAV-project\scripts\verify-v26-browser.mjs:219:51)
+    at async file:///D:/PhD/%E9%A1%B9%E7%9B%AE/%E5%9F%BA%E7%A1%80%E7%A7%91%E7%A0%94%E9%A1%B9%E7%9B%AE/%E6%97%A0%E4%BA%BA%E6%9C%BA%E7%BD%91%E7%BB%9C%E6%94%BB%E9%98%B2%E4%BB%BF%E7%9C%9F%E5%B9%B3%E5%8F%B0/V26_FINAL_PRESENTATION_LAYOUT/v8_platform/UAV-project/UAV-project/scripts/verify-v26-browser.mjs:226:24 {
+  log: []
+}
+
+Node.js v24.19.0

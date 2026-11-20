@@ -1,0 +1,14 @@
+✔ east north west south use SVG positive-X nose and inverted Y (0.7794ms)
+✔ HOLD keeps last valid heading; future and other-node samples cannot leak in (0.1474ms)
+✔ never-moved neutral node has a display-only default heading (0.0998ms)
+✔ all role combinations distinguish passive listener from active attacker (0.1773ms)
+✔ event descriptions use dynamic nodes and waypoint fields (0.208ms)
+✔ operator attribution and accessible role/status descriptions are explicit (0.2272ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 138.1893

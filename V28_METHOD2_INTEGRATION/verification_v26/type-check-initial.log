@@ -1,0 +1,8 @@
+
+> uav-project@0.0.0 type-check
+> vue-tsc --build
+
+src/utils/waypointPresentationLayout.ts(29,27): error TS2550: Property 'at' does not exist on type 'Frame[]'. Do you need to change your target library? Try changing the 'lib' compiler option to 'es2022' or later.
+src/utils/waypointPresentationLayout.ts(32,9): error TS2322: Type 'any[]' is not assignable to type 'Point'.
+  Target requires 2 element(s) but source may have fewer.
+src/utils/waypointPresentationLayout.ts(73,38): error TS2550: Property 'at' does not exist on type 'Point[]'. Do you need to change your target library? Try changing the 'lib' compiler option to 'es2022' or later.

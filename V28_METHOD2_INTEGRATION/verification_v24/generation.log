@@ -1,0 +1,71 @@
+{
+  "dataset_version": "V24-DEMO-HOLD-1",
+  "record_count": 100,
+  "per_family": {
+    "SPOOFING": 20,
+    "FDI": 20,
+    "DOS": 20,
+    "EAVESDROPPING": 20,
+    "REPLAY": 20
+  },
+  "generated_at": "2026-11-03T11:18:56.920858+00:00",
+  "generator_version": "V24-DEMO-HOLD-1",
+  "source_hashes": {
+    "swarm_sim/waypoint_demo.py": "1d6221aa39e17c7a4a40ad1c004f9dd017ba3dc6810d72b1d9f3ddf63a62fde5",
+    "swarm_sim/eaves_operator_hold.py": "68262e7aaaf199a06658fea62b4c60a9b78a4bfa4105d14747e5c8b3807de99c",
+    "swarm_sim/application_auth.py": "073f02d9a458d7a315b468cdcc1255c98aa0c0f6758030344d85d5681028c675",
+    "swarm_sim/domain.py": "431d2e9528aa769ad472d48ed02aef63ce210f7175f5f3e52a6ae5c73e092100",
+    "swarm_sim/security.py": "26a061df7db9bf05f31128fcc003a96e780e9f5ec129dee00e69e2f20a441b53",
+    "tools/build_waypoint_offline100.py": "edaa2a3172ea4690c8878091827be493b97089ba7cd2a56b67b441d9c046edf2"
+  },
+  "source_runs": [
+    {
+      "run_id": "wp-spoofing-4e272140182a",
+      "seed": 2201,
+      "family": "SPOOFING",
+      "file": "spoofing.json",
+      "count": 20
+    },
+    {
+      "run_id": "wp-fdi-0eebdf3fbdff",
+      "seed": 2202,
+      "family": "FDI",
+      "file": "fdi.json",
+      "count": 20
+    },
+    {
+      "run_id": "wp-dos-93385b285701",
+      "seed": 2203,
+      "family": "DOS",
+      "file": "dos.json",
+      "count": 20
+    },
+    {
+      "run_id": "wp-eavesdropping-e5afbfbba0a1-operator-hold-v1.1",
+      "seed": 2204,
+      "family": "EAVESDROPPING",
+      "file": "eavesdropping.json",
+      "count": 20
+    },
+    {
+      "run_id": "wp-replay-c9a501819aaa",
+      "seed": 2205,
+      "family": "REPLAY",
+      "file": "replay.json",
+      "count": 20
+    }
+  ],
+  "files": {
+    "spoofing.json": "c497d2ce287b0f58ad37992701135376d2a2471fabf0db818ac4ea726def31f6",
+    "fdi.json": "1917f4f2507ee4442761b0ebe968a34b2d462fa9babdf2d00cb3e7bae6a41760",
+    "dos.json": "c86e69e195666bff715dc2fb36bee34abcd20770e3c246288e4b1522ed652c96",
+    "eavesdropping.json": "e711f26a5e131a4f38702c274baad9f2c610aaa9464e0410025495f844124bec",
+    "replay.json": "299b35626d3c2741bd73add2d2ef6424e90c958d5fb07b7151e1c6329b865d25",
+    "records.json": "30ea492fb3f9db53b022a01ec2d43c43739e6a8fb3c6f5815a08929ecc7e9582"
+  },
+  "dictionary": "OFFLINE100_DATA_DICTIONARY.md",
+  "selection_rule": "First 20 step_demo main emissions per independent run; phases 4/6/6/4",
+  "security_scope": "Synthetic simulator keys; no keys exported. Public evidence is observer truth, not attacker knowledge.",
+  "network_model": "Deterministic direct links; binary DoS with configurable simulated communication-loss HOLD, released only by a trusted accepted task; no real RF or SDK claim.",
+  "regeneration_reason": "V24 role-based initial positions affect all five runs; DoS mid-flight HOLD; V23 data archived unchanged."
+}

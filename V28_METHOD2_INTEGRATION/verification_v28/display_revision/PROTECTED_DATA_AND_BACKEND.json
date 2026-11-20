@@ -1,0 +1,20 @@
+{
+  "result": "PASS",
+  "protected_files": 183,
+  "changes": [],
+  "static_files": {
+    "v8_platform/UAV-project/UAV-project/public/waypoint-offline/method2/dos.json": "37a681acdaa8a4b19d7df467054ab613feaf65ebc6175603f3630b6c8958843e",
+    "v8_platform/UAV-project/UAV-project/public/waypoint-offline/method2/fdi.json": "1b8ca8d23d48fae453c33d03d7ec83cbd12a878042583ac21b73ea76bcef5bfb",
+    "v8_platform/UAV-project/UAV-project/public/waypoint-offline/method2/manifest.json": "21bf0cd703133a061aad4bb156288d0a0a274f3c9e0c7e2fca578a5770258432",
+    "v8_platform/UAV-project/UAV-project/public/waypoint-offline/method2/records.json": "d2f2e112f716ab18caa1da2d85d7aadf4aa3e9f4b93c7d13a0ddbcfb83d0ed03",
+    "v8_platform/UAV-project/UAV-project/public/waypoint-offline/method2/replay.json": "84dae9816d3c1811fe87fdd77dcae43f0a32f2235812094676f71d06b82f2f39",
+    "v8_platform/UAV-project/UAV-project/public/waypoint-offline/method2/spoofing.json": "2ee01806b12d19527d28b44bb66f2025d72337406fd9a785dcc3b9983ae6a91e",
+    "v8_platform/UAV-project/UAV-project/public/waypoint-offline/v1/dos.json": "c86e69e195666bff715dc2fb36bee34abcd20770e3c246288e4b1522ed652c96",
+    "v8_platform/UAV-project/UAV-project/public/waypoint-offline/v1/eavesdropping.json": "e711f26a5e131a4f38702c274baad9f2c610aaa9464e0410025495f844124bec",
+    "v8_platform/UAV-project/UAV-project/public/waypoint-offline/v1/fdi.json": "1917f4f2507ee4442761b0ebe968a34b2d462fa9babdf2d00cb3e7bae6a41760",
+    "v8_platform/UAV-project/UAV-project/public/waypoint-offline/v1/manifest.json": "b0d1452a87088a8adce0de4b5a24c9dc8e24fea9f753a9eccd7e3cc6fc932902",
+    "v8_platform/UAV-project/UAV-project/public/waypoint-offline/v1/records.json": "30ea492fb3f9db53b022a01ec2d43c43739e6a8fb3c6f5815a08929ecc7e9582",
+    "v8_platform/UAV-project/UAV-project/public/waypoint-offline/v1/replay.json": "299b35626d3c2741bd73add2d2ef6424e90c958d5fb07b7151e1c6329b865d25",
+    "v8_platform/UAV-project/UAV-project/public/waypoint-offline/v1/spoofing.json": "c497d2ce287b0f58ad37992701135376d2a2471fabf0db818ac4ea726def31f6"
+  }
+}

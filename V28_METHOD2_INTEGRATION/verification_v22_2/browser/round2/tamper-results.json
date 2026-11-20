@@ -1,0 +1,30 @@
+{
+  "result": "PASS",
+  "environment": {
+    "chrome": "156.0.8078.48",
+    "node": "v24.19.0",
+    "production_index_sha256": "a5416b294735637c6ef9e03100b6f14cd6f238e95fca9556229460c0fe470c63"
+  },
+  "checks": [
+    {
+      "tamper": "records.json",
+      "error": "Error: 离线数据校验失败：records.json SHA-256不一致。播放已禁用。重试校验",
+      "result": "PASS"
+    },
+    {
+      "tamper": "eavesdropping.json",
+      "error": "Error: 离线数据校验失败：eavesdropping.json SHA-256不一致。播放已禁用。重试校验",
+      "result": "PASS"
+    },
+    {
+      "tamper": "references",
+      "error": "Error: 离线数据校验失败：事件引用 1。播放已禁用。重试校验",
+      "result": "PASS"
+    },
+    {
+      "tamper": "crypto",
+      "error": "Error: 离线数据校验失败：当前环境不支持Web Crypto；禁止未校验播放。播放已禁用。重试校验",
+      "result": "PASS"
+    }
+  ]
+}

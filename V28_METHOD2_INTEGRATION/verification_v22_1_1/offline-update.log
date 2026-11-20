@@ -1,0 +1,12 @@
+{
+  "result": "PASS",
+  "replaced_records": 20,
+  "unchanged_records": 80,
+  "unchanged_run_hashes": {
+    "dos.json": "124219b1e0d2dc74f68935f61f038100aafd2559f12c3d8f90c19f2ea3807834",
+    "fdi.json": "fb182b86778f61f795dd096921e1155f6dbd27b8b6528d031ea8ed7ccf6202a8",
+    "replay.json": "fcd8a36bab3bb6807ad2b9e1917530cd2cbf0e26532fea9d2e56182c2409120d",
+    "spoofing.json": "ce70b40183f7b563b97856ec5347f42026f6c85cc188c92d1f1b906c6d95030e"
+  },
+  "unchanged_80_sha256": "bb37668ebb7a0df804bc460501009e6dbf76e6abfab95dcf3eac5894ea06e82a"
+}

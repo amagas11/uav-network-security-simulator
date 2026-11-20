@@ -1,0 +1,2 @@
+COMMAND ['C:\\Program Files\\nodejs\\node.EXE', 'scripts/verify-v26-browser.mjs', 'interaction']
+CWD D:\PhD\项目\基础科研项目\无人机网络攻防仿真平台\V26_1_DISPLAY_TEXT_FIX\v8_platform\UAV-project\UAV-project

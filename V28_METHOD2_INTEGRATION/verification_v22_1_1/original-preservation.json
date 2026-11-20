@@ -1,0 +1,28 @@
+{
+  "result": "PASS",
+  "directories": {
+    "无人机网络攻防仿真平台_V21_FINAL": {
+      "files": 18500,
+      "added": 0,
+      "removed": 0,
+      "modified": 0
+    },
+    "V21_FINAL_WAYPOINT_OFFLINE100": {
+      "files": 11761,
+      "added": 0,
+      "removed": 0,
+      "modified": 0
+    },
+    "V22_EAVES_OPERATOR_HOLD_FIX": {
+      "files": 12109,
+      "added": 0,
+      "removed": 0,
+      "modified": 0
+    }
+  },
+  "zip_hashes": {
+    "无人机网络攻防仿真平台_V21_FINAL.zip": "46927a95a786b0c1f77f06d4ad837e113f0bf4672c0a892ac19f3b1937b8e871",
+    "无人机网络攻防仿真平台_V22.zip": "668e4d070526e1d67c9e8bc5a4354a8d79f789b27c74189b9ec7e8b811087da5",
+    "无人机网络攻防仿真平台_V22.1.zip": "9d5af6579da8e3eac6adcac870381907ded3b0a860875a3f37394e785e6f69e4"
+  }
+}

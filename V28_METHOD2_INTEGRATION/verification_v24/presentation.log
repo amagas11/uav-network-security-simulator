@@ -1,0 +1,57 @@
+
+> uav-project@0.0.0 test:presentation
+> node scripts/run-presentation-tests.mjs
+
+✔ east north west south use SVG positive-X nose and inverted Y (0.9364ms)
+✔ HOLD keeps last valid heading; future and other-node samples cannot leak in (0.6958ms)
+✔ never-moved neutral node has a display-only default heading (0.1203ms)
+✔ all role combinations distinguish passive listener from active attacker (0.1927ms)
+✔ event descriptions use dynamic nodes and waypoint fields (0.2239ms)
+✔ operator attribution and accessible role/status descriptions are explicit (0.2302ms)
+✔ browser loader verifies all six original byte streams before accepting 100 records (82.3705ms)
+✔ unchanged numbering does not hide byte tampering: records.json (25.9192ms)
+✔ unchanged numbering does not hide byte tampering: eavesdropping.json (65.8879ms)
+✔ no Web Crypto means explicit failure, never unverified playback (0.3347ms)
+✔ source Run, family ranges and event associations are enforced (39.6389ms)
+✔ matching duplicated record cannot hide wrong emission/frame association (44.9462ms)
+✔ missing phase and duplicate IDs are rejected (0.3233ms)
+✔ all 100 start/end snapshots retain source state and never mutate data (37.9354ms)
+✔ new packet result is not revealed before its receive decision (2.6209ms)
+✔ HOLD and target changes are discrete while normal positions interpolate (0.2647ms)
+✔ spoofing and replay rejected new packets do not erase active old tasks (0.5379ms)
+✖ DoS summary identifies legitimate blocked B and preserved A (0.7252ms)
+✔ Eaves separates operator HOLD from encryption and never gives C to listener (0.2083ms)
+✔ stable full extent includes all waypoint positions and every recorded node (5.1863ms)
+✔ label placement changes only labels, is deterministic and keeps them in viewport (0.5341ms)
+✔ Eaves recovery does not invent new ciphertext capture after listening stops (0.2432ms)
+ℹ tests 22
+ℹ suites 0
+ℹ pass 21
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 536.6
+
+✖ failing tests:
+
+test at node_modules\.cache\waypoint-tests-ZdGgmZ\scripts\test-v222-presentation.mjs:35:1
+✖ DoS summary identifies legitimate blocked B and preserved A (0.7252ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /合法B业务被阻断/. Input:
+  
+  '当前位置为中途悬停点M，旧A已暂停；合法B未取得执行权。等待可信新任务真实接受后恢复飞行。'
+  
+      at TestContext.<anonymous> (file:///D:/PhD/%E9%A1%B9%E7%9B%AE/%E5%9F%BA%E7%A1%80%E7%A7%91%E7%A0%94%E9%A1%B9%E7%9B%AE/%E6%97%A0%E4%BA%BA%E6%9C%BA%E7%BD%91%E7%BB%9C%E6%94%BB%E9%98%B2%E4%BB%BF%E7%9C%9F%E5%B9%B3%E5%8F%B0/V24_FINAL_DEMO/v8_platform/UAV-project/UAV-project/node_modules/.cache/waypoint-tests-ZdGgmZ/scripts/test-v222-presentation.mjs:35:297)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '当前位置为中途悬停点M，旧A已暂停；合法B未取得执行权。等待可信新任务真实接受后恢复飞行。',
+    expected: /合法B业务被阻断/,
+    operator: 'match',
+    diff: 'simple'
+  }

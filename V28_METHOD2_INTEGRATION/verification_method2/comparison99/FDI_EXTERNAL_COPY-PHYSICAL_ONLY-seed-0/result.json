@@ -1,0 +1,541 @@
+{
+  "case_id": "FDI_EXTERNAL_COPY",
+  "name_zh": "外部修改载荷并额外注入",
+  "purpose_zh": "合法原帧继续发送，外部设备注入保留旧认证字段的修改副本。",
+  "mode": "PHYSICAL_ONLY",
+  "seed": 0,
+  "run_id": "run-4d4a34dd10e84e0db2be8d69c27083bb",
+  "scenario_fingerprint": "0d83b41b362e8f4ff6967c7f2ee787211e7db4bc9572640afc4cd42c43ad5537",
+  "detection_configuration": {
+    "mode": "PHYSICAL_ONLY",
+    "requested_mode": "PHYSICAL_ONLY",
+    "application_hmac": {
+      "enabled": false,
+      "scope": "BASE_SECURITY"
+    },
+    "replay_protection": {
+      "enabled": false,
+      "scope": "BASE_SECURITY"
+    },
+    "management_authentication": {
+      "enabled": true,
+      "scope": "PLATFORM_MANAGEMENT"
+    },
+    "rff": {
+      "enabled": true,
+      "enforcing": true,
+      "policy_mode": "ENFORCE"
+    },
+    "flooding": {
+      "enabled": false,
+      "scope": "RECEIVER_TOTAL_DECODED_ARRIVALS",
+      "window_s": 1.0,
+      "threshold_pps": 500
+    },
+    "direct_eaves_detection": {
+      "enabled": false,
+      "applicable": false
+    }
+  },
+  "application_layer": {
+    "enabled": false,
+    "business_auth_samples": 0,
+    "hmac_failure_samples": 0,
+    "crypto_failure_samples": 0,
+    "replay_rejection_samples": 0
+  },
+  "physical_layer": {
+    "scope": "OFFLINE_CAUSAL_PHYSICAL_IDENTITY_EVALUATION",
+    "enabled": true,
+    "policy_mode": "ENFORCE",
+    "classification": "GENERIC_PHYSICAL_IDENTITY_ONLY",
+    "by_family": {
+      "SPOOFING": {
+        "episodes": 0,
+        "observable_episodes": 0,
+        "detected_episodes": 0,
+        "detection_rate": null,
+        "qualified_attack_samples": 0,
+        "confirmed_samples": 0,
+        "defense_opportunities": 0,
+        "blocked_samples": 0,
+        "block_rate": null,
+        "mean_detection_delay_s": null
+      },
+      "FDI": {
+        "episodes": 1,
+        "observable_episodes": 1,
+        "detected_episodes": 1,
+        "detection_rate": 1.0,
+        "qualified_attack_samples": 5,
+        "confirmed_samples": 5,
+        "defense_opportunities": 5,
+        "blocked_samples": 5,
+        "block_rate": 1.0,
+        "mean_detection_delay_s": 0.4
+      },
+      "DOS": {
+        "episodes": 0,
+        "observable_episodes": 0,
+        "detected_episodes": 0,
+        "detection_rate": null,
+        "qualified_attack_samples": 0,
+        "confirmed_samples": 0,
+        "defense_opportunities": 0,
+        "blocked_samples": 0,
+        "block_rate": null,
+        "mean_detection_delay_s": null
+      },
+      "REPLAY": {
+        "episodes": 0,
+        "observable_episodes": 0,
+        "detected_episodes": 0,
+        "detection_rate": null,
+        "qualified_attack_samples": 0,
+        "confirmed_samples": 0,
+        "defense_opportunities": 0,
+        "blocked_samples": 0,
+        "block_rate": null,
+        "mean_detection_delay_s": null
+      },
+      "EAVESDROPPING": {
+        "episodes": 0,
+        "observable_episodes": 0,
+        "detected_episodes": 0,
+        "detection_rate": null,
+        "qualified_attack_samples": 0,
+        "confirmed_samples": 0,
+        "defense_opportunities": 0,
+        "blocked_samples": 0,
+        "block_rate": null,
+        "mean_detection_delay_s": null
+      }
+    },
+    "episodes": [
+      {
+        "attack_id": "attack-spec-001-d7c5401ab1b8",
+        "attack_family": "FDI",
+        "observable": true,
+        "unavailable_reason": null,
+        "received_attack_samples": 5,
+        "qualified_attack_samples": 5,
+        "detected": true,
+        "confirmed_samples": 5,
+        "defense_opportunities": 5,
+        "blocked_samples": 5,
+        "detection_time_s": 0.8,
+        "detection_delay_s": 0.4
+      }
+    ],
+    "normal_qualified_samples": 9,
+    "false_positive_samples": 0,
+    "false_positive_rate": 0.0,
+    "protective_unverified_drops": 0
+  },
+  "physical_confirmed_samples": 5,
+  "physical_drops": 5,
+  "delivery": {
+    "executed_business_messages": 0,
+    "opaque_delivered_frames": 6
+  },
+  "reports": {
+    "received_count": 3,
+    "first_received_time_s": 1.8,
+    "by_category": {
+      "RFF_IDENTITY_MISMATCH": 3
+    },
+    "records": [
+      {
+        "schema_version": "3.2.0",
+        "run_id": "run-4d4a34dd10e84e0db2be8d69c27083bb",
+        "report_type": "SECURITY_SUMMARY",
+        "summary_id": "summary-1449f0656ee6-00000001",
+        "report_id": "summary-1449f0656ee6-00000001",
+        "source_node_id": 1,
+        "leader_node_id": 1,
+        "category": "RFF_IDENTITY_MISMATCH",
+        "severity": "MEDIUM",
+        "window_start_s": 0.8,
+        "window_end_s": 1.3,
+        "count": 1,
+        "source_report_ids": [
+          "report-1449f0656ee6-00000001"
+        ],
+        "source_event_ids": [
+          "evt-1449f0656ee6-00000053",
+          "evt-1449f0656ee6-00000054"
+        ],
+        "first_event_time_s": 0.8,
+        "first_detection_time_s": 0.8,
+        "latest_detection_time_s": 0.8,
+        "latest_timestamp_s": 0.8,
+        "action_time_s": 0.8,
+        "report_received_time_s": 1.8,
+        "delivery_mode": "LEADER_AGGREGATED",
+        "evidence": {
+          "auth_result": "UNAVAILABLE",
+          "auth_failure_reason": null,
+          "application_hmac_result": "UNAVAILABLE",
+          "application_hmac_failure_reason": null,
+          "application_hmac_key_id": null,
+          "replay_check_result": "UNAVAILABLE",
+          "key_state": "UNAVAILABLE",
+          "rff_identity_result": "UNKNOWN",
+          "rff_identity_confidence": 0.0,
+          "rff_quality": 0.9316,
+          "rff_last_update_s": 0.8,
+          "rff_predicted_device_id": null,
+          "rff_claimed_link_sender_id": 2,
+          "rff_distance": 32.534751883816995,
+          "rff_threshold": 3.0,
+          "rff_reason": "NO_TEMPLATE_WITHIN_THRESHOLD",
+          "rff_policy_state": "NORMAL",
+          "rff_strict_since_s": null,
+          "rff_clear_since_s": null,
+          "identity_result": "UNKNOWN",
+          "policy_state": "NORMAL",
+          "would_drop": true,
+          "drop": true,
+          "confirmed_identity_anomaly": true,
+          "reason": "RFF_IDENTITY_MISMATCH",
+          "transition": null,
+          "decision_time_s": 0.8,
+          "quality": 0.9316,
+          "packet_rate_pps": 3.0,
+          "queue_ratio": 0.0078125,
+          "detector_node_id": 1,
+          "detection_time_s": 0.8,
+          "source_report_id": "report-1449f0656ee6-00000001",
+          "observed_packet_rate_pps": 3.0,
+          "flooding_threshold_pps": null,
+          "statistics_window_s": null
+        },
+        "action_result": {
+          "request": {
+            "request_id": "defense-request-1449f0656ee6-00000001",
+            "action": "DROP_PACKET",
+            "requester_node_id": 1,
+            "reason": "RFF_IDENTITY_MISMATCH",
+            "session_id": null
+          },
+          "permission": "LOCAL_NODE_POLICY",
+          "target": {
+            "node_id": 1,
+            "link_id": null,
+            "peer_id": null
+          },
+          "requested_time_s": 0.8,
+          "executed_time_s": 0.8,
+          "allowed": true,
+          "executed": true,
+          "failure_reason": null,
+          "outcome": {
+            "attack_impact": null,
+            "malicious_traffic_blocked": null,
+            "legitimate_traffic_harmed": null,
+            "time_to_action_s": 0.0,
+            "throughput_mbps": null,
+            "latency_ms": null,
+            "mission_impact": null,
+            "communication_overhead_bytes": null,
+            "compute_overhead_ms": null,
+            "availability": {
+              "attack_impact": false,
+              "malicious_traffic_blocked": false,
+              "legitimate_traffic_harmed": false,
+              "throughput_mbps": false,
+              "latency_ms": false,
+              "mission_impact": false,
+              "communication_overhead_bytes": false,
+              "compute_overhead_ms": false,
+              "missing_reason": "RUNTIME_OUTCOME_NOT_ATTACHED"
+            }
+          }
+        },
+        "report_delay_s": 1.0
+      },
+      {
+        "schema_version": "3.2.0",
+        "run_id": "run-4d4a34dd10e84e0db2be8d69c27083bb",
+        "report_type": "SECURITY_SUMMARY",
+        "summary_id": "summary-1449f0656ee6-00000002",
+        "report_id": "summary-1449f0656ee6-00000002",
+        "source_node_id": 1,
+        "leader_node_id": 1,
+        "category": "RFF_IDENTITY_MISMATCH",
+        "severity": "MEDIUM",
+        "window_start_s": 1.6,
+        "window_end_s": 2.1,
+        "count": 1,
+        "source_report_ids": [
+          "report-1449f0656ee6-00000002"
+        ],
+        "source_event_ids": [
+          "evt-1449f0656ee6-00000115",
+          "evt-1449f0656ee6-00000116"
+        ],
+        "first_event_time_s": 1.6,
+        "first_detection_time_s": 1.6,
+        "latest_detection_time_s": 1.6,
+        "latest_timestamp_s": 1.6,
+        "action_time_s": 1.6,
+        "report_received_time_s": 2.6,
+        "delivery_mode": "LEADER_AGGREGATED",
+        "evidence": {
+          "auth_result": "UNAVAILABLE",
+          "auth_failure_reason": null,
+          "application_hmac_result": "UNAVAILABLE",
+          "application_hmac_failure_reason": null,
+          "application_hmac_key_id": null,
+          "replay_check_result": "UNAVAILABLE",
+          "key_state": "UNAVAILABLE",
+          "rff_identity_result": "UNKNOWN",
+          "rff_identity_confidence": 0.0,
+          "rff_quality": 0.95779,
+          "rff_last_update_s": 1.6,
+          "rff_predicted_device_id": null,
+          "rff_claimed_link_sender_id": 2,
+          "rff_distance": 32.572434983941434,
+          "rff_threshold": 3.0,
+          "rff_reason": "NO_TEMPLATE_WITHIN_THRESHOLD",
+          "rff_policy_state": "NORMAL",
+          "rff_strict_since_s": null,
+          "rff_clear_since_s": null,
+          "identity_result": "UNKNOWN",
+          "policy_state": "NORMAL",
+          "would_drop": true,
+          "drop": true,
+          "confirmed_identity_anomaly": true,
+          "reason": "RFF_IDENTITY_MISMATCH",
+          "transition": null,
+          "decision_time_s": 1.6,
+          "quality": 0.95779,
+          "packet_rate_pps": 5.0,
+          "queue_ratio": 0.0078125,
+          "detector_node_id": 1,
+          "detection_time_s": 1.6,
+          "source_report_id": "report-1449f0656ee6-00000002",
+          "observed_packet_rate_pps": 5.0,
+          "flooding_threshold_pps": null,
+          "statistics_window_s": null
+        },
+        "action_result": {
+          "request": {
+            "request_id": "defense-request-1449f0656ee6-00000003",
+            "action": "DROP_PACKET",
+            "requester_node_id": 1,
+            "reason": "RFF_IDENTITY_MISMATCH",
+            "session_id": null
+          },
+          "permission": "LOCAL_NODE_POLICY",
+          "target": {
+            "node_id": 1,
+            "link_id": null,
+            "peer_id": null
+          },
+          "requested_time_s": 1.6,
+          "executed_time_s": 1.6,
+          "allowed": true,
+          "executed": true,
+          "failure_reason": null,
+          "outcome": {
+            "attack_impact": null,
+            "malicious_traffic_blocked": null,
+            "legitimate_traffic_harmed": null,
+            "time_to_action_s": 0.0,
+            "throughput_mbps": null,
+            "latency_ms": null,
+            "mission_impact": null,
+            "communication_overhead_bytes": null,
+            "compute_overhead_ms": null,
+            "availability": {
+              "attack_impact": false,
+              "malicious_traffic_blocked": false,
+              "legitimate_traffic_harmed": false,
+              "throughput_mbps": false,
+              "latency_ms": false,
+              "mission_impact": false,
+              "communication_overhead_bytes": false,
+              "compute_overhead_ms": false,
+              "missing_reason": "RUNTIME_OUTCOME_NOT_ATTACHED"
+            }
+          }
+        },
+        "report_delay_s": 1.0
+      },
+      {
+        "schema_version": "3.2.0",
+        "run_id": "run-4d4a34dd10e84e0db2be8d69c27083bb",
+        "report_type": "SECURITY_SUMMARY",
+        "summary_id": "summary-1449f0656ee6-00000003",
+        "report_id": "summary-1449f0656ee6-00000003",
+        "source_node_id": 1,
+        "leader_node_id": 1,
+        "category": "RFF_IDENTITY_MISMATCH",
+        "severity": "MEDIUM",
+        "window_start_s": 2.4,
+        "window_end_s": 2.9,
+        "count": 1,
+        "source_report_ids": [
+          "report-1449f0656ee6-00000003"
+        ],
+        "source_event_ids": [
+          "evt-1449f0656ee6-00000180",
+          "evt-1449f0656ee6-00000181"
+        ],
+        "first_event_time_s": 2.4,
+        "first_detection_time_s": 2.4,
+        "latest_detection_time_s": 2.4,
+        "latest_timestamp_s": 2.4,
+        "action_time_s": 2.4,
+        "report_received_time_s": 3.4,
+        "delivery_mode": "LEADER_AGGREGATED",
+        "evidence": {
+          "auth_result": "UNAVAILABLE",
+          "auth_failure_reason": null,
+          "application_hmac_result": "UNAVAILABLE",
+          "application_hmac_failure_reason": null,
+          "application_hmac_key_id": null,
+          "replay_check_result": "UNAVAILABLE",
+          "key_state": "UNAVAILABLE",
+          "rff_identity_result": "UNKNOWN",
+          "rff_identity_confidence": 0.0,
+          "rff_quality": 0.91625,
+          "rff_last_update_s": 2.4,
+          "rff_predicted_device_id": null,
+          "rff_claimed_link_sender_id": 2,
+          "rff_distance": 32.15213460330746,
+          "rff_threshold": 3.0,
+          "rff_reason": "NO_TEMPLATE_WITHIN_THRESHOLD",
+          "rff_policy_state": "NORMAL",
+          "rff_strict_since_s": null,
+          "rff_clear_since_s": null,
+          "identity_result": "UNKNOWN",
+          "policy_state": "NORMAL",
+          "would_drop": true,
+          "drop": true,
+          "confirmed_identity_anomaly": true,
+          "reason": "RFF_IDENTITY_MISMATCH",
+          "transition": null,
+          "decision_time_s": 2.4,
+          "quality": 0.91625,
+          "packet_rate_pps": 6.0,
+          "queue_ratio": 0.0078125,
+          "detector_node_id": 1,
+          "detection_time_s": 2.4,
+          "source_report_id": "report-1449f0656ee6-00000003",
+          "observed_packet_rate_pps": 6.0,
+          "flooding_threshold_pps": null,
+          "statistics_window_s": null
+        },
+        "action_result": {
+          "request": {
+            "request_id": "defense-request-1449f0656ee6-00000005",
+            "action": "DROP_PACKET",
+            "requester_node_id": 1,
+            "reason": "RFF_IDENTITY_MISMATCH",
+            "session_id": null
+          },
+          "permission": "LOCAL_NODE_POLICY",
+          "target": {
+            "node_id": 1,
+            "link_id": null,
+            "peer_id": null
+          },
+          "requested_time_s": 2.4,
+          "executed_time_s": 2.4,
+          "allowed": true,
+          "executed": true,
+          "failure_reason": null,
+          "outcome": {
+            "attack_impact": null,
+            "malicious_traffic_blocked": null,
+            "legitimate_traffic_harmed": null,
+            "time_to_action_s": 0.0,
+            "throughput_mbps": null,
+            "latency_ms": null,
+            "mission_impact": null,
+            "communication_overhead_bytes": null,
+            "compute_overhead_ms": null,
+            "availability": {
+              "attack_impact": false,
+              "malicious_traffic_blocked": false,
+              "legitimate_traffic_harmed": false,
+              "throughput_mbps": false,
+              "latency_ms": false,
+              "mission_impact": false,
+              "communication_overhead_bytes": false,
+              "compute_overhead_ms": false,
+              "missing_reason": "RUNTIME_OUTCOME_NOT_ATTACHED"
+            }
+          }
+        },
+        "report_delay_s": 1.0
+      }
+    ]
+  },
+  "link_checkpoints": [],
+  "capability_gap": null,
+  "checks": {
+    "passed": true,
+    "items": [
+      {
+        "name": "radio_path_executed",
+        "passed": true,
+        "evidence": 14
+      },
+      {
+        "name": "business_visibility_respected",
+        "passed": true,
+        "evidence": null
+      },
+      {
+        "name": "disabled_rff_has_no_decisions",
+        "passed": true,
+        "evidence": null
+      },
+      {
+        "name": "external_attack_reached_configured_target",
+        "passed": true,
+        "evidence": 5
+      },
+      {
+        "name": "qualified_external_samples_exist",
+        "passed": true,
+        "evidence": 5
+      },
+      {
+        "name": "physical_ingress_rejects_external_samples",
+        "passed": true,
+        "evidence": null
+      },
+      {
+        "name": "fdi_capture_and_payload_mutation_exist",
+        "passed": true,
+        "evidence": {
+          "captures": 5,
+          "mutations": 5
+        }
+      },
+      {
+        "name": "fdi_copy_preserves_auth_and_original_continues",
+        "passed": true,
+        "evidence": 5
+      }
+    ]
+  },
+  "schema_validation": {
+    "valid": true,
+    "errors": [],
+    "warnings": [
+      "RF manifest is empty; no IQ/model claims may be made"
+    ],
+    "counts": {
+      "runs": 1,
+      "events": 434,
+      "labels": 1,
+      "rf_manifest": 0
+    }
+  },
+  "result_path": "FDI_EXTERNAL_COPY-PHYSICAL_ONLY-seed-0/result.json"
+}

@@ -1,0 +1,2082 @@
+{
+  "case_id": "REPORT_LINK_RECOVERY",
+  "name_zh": "上报链路断开后恢复",
+  "purpose_zh": "成员2检测洪泛并缓存报告，领航到中心链路恢复后才允许报告到达中心。",
+  "mode": "APPLICATION_ONLY",
+  "seed": 42,
+  "run_id": "run-8870ea707f0d4076820053b2df4e794e",
+  "scenario_fingerprint": "17d8bb921b138e9b823b011f1cb9e0deffda86a82066b0eba085e6fbb1f54551",
+  "detection_configuration": {
+    "mode": "APPLICATION_ONLY",
+    "requested_mode": "APPLICATION_ONLY",
+    "application_hmac": {
+      "enabled": true,
+      "scope": "BASE_SECURITY"
+    },
+    "replay_protection": {
+      "enabled": true,
+      "scope": "BASE_SECURITY"
+    },
+    "management_authentication": {
+      "enabled": true,
+      "scope": "PLATFORM_MANAGEMENT"
+    },
+    "rff": {
+      "enabled": false,
+      "enforcing": false,
+      "policy_mode": "OBSERVE_ONLY"
+    },
+    "flooding": {
+      "enabled": true,
+      "scope": "RECEIVER_TOTAL_DECODED_ARRIVALS",
+      "window_s": 1.0,
+      "threshold_pps": 8
+    },
+    "direct_eaves_detection": {
+      "enabled": false,
+      "applicable": false
+    }
+  },
+  "application_layer": {
+    "enabled": true,
+    "business_auth_samples": 28,
+    "hmac_failure_samples": 0,
+    "crypto_failure_samples": 20,
+    "replay_rejection_samples": 0
+  },
+  "physical_layer": {
+    "scope": "OFFLINE_CAUSAL_PHYSICAL_IDENTITY_EVALUATION",
+    "enabled": false,
+    "policy_mode": "OBSERVE_ONLY",
+    "classification": "GENERIC_PHYSICAL_IDENTITY_ONLY",
+    "by_family": {
+      "SPOOFING": {
+        "episodes": 0,
+        "observable_episodes": 0,
+        "detected_episodes": 0,
+        "detection_rate": null,
+        "qualified_attack_samples": 0,
+        "confirmed_samples": 0,
+        "defense_opportunities": 0,
+        "blocked_samples": 0,
+        "block_rate": null,
+        "mean_detection_delay_s": null
+      },
+      "FDI": {
+        "episodes": 0,
+        "observable_episodes": 0,
+        "detected_episodes": 0,
+        "detection_rate": null,
+        "qualified_attack_samples": 0,
+        "confirmed_samples": 0,
+        "defense_opportunities": 0,
+        "blocked_samples": 0,
+        "block_rate": null,
+        "mean_detection_delay_s": null
+      },
+      "DOS": {
+        "episodes": 1,
+        "observable_episodes": 0,
+        "detected_episodes": 0,
+        "detection_rate": null,
+        "qualified_attack_samples": 0,
+        "confirmed_samples": 0,
+        "defense_opportunities": 0,
+        "blocked_samples": 0,
+        "block_rate": null,
+        "mean_detection_delay_s": null
+      },
+      "REPLAY": {
+        "episodes": 0,
+        "observable_episodes": 0,
+        "detected_episodes": 0,
+        "detection_rate": null,
+        "qualified_attack_samples": 0,
+        "confirmed_samples": 0,
+        "defense_opportunities": 0,
+        "blocked_samples": 0,
+        "block_rate": null,
+        "mean_detection_delay_s": null
+      },
+      "EAVESDROPPING": {
+        "episodes": 0,
+        "observable_episodes": 0,
+        "detected_episodes": 0,
+        "detection_rate": null,
+        "qualified_attack_samples": 0,
+        "confirmed_samples": 0,
+        "defense_opportunities": 0,
+        "blocked_samples": 0,
+        "block_rate": null,
+        "mean_detection_delay_s": null
+      }
+    },
+    "episodes": [
+      {
+        "attack_id": "attack-spec-001-5dd3bda937a7",
+        "attack_family": "DOS",
+        "observable": false,
+        "unavailable_reason": "RFF_DISABLED",
+        "received_attack_samples": 0,
+        "qualified_attack_samples": 0,
+        "detected": false,
+        "confirmed_samples": 0,
+        "defense_opportunities": 0,
+        "blocked_samples": 0,
+        "detection_time_s": null,
+        "detection_delay_s": null
+      }
+    ],
+    "normal_qualified_samples": 0,
+    "false_positive_samples": 0,
+    "false_positive_rate": null,
+    "protective_unverified_drops": 0
+  },
+  "physical_confirmed_samples": 0,
+  "physical_drops": 0,
+  "delivery": {
+    "executed_business_messages": 8,
+    "opaque_delivered_frames": 0
+  },
+  "reports": {
+    "received_count": 23,
+    "first_received_time_s": 2.4,
+    "by_category": {
+      "DOS": 3,
+      "AUTH_FAILURE": 20
+    },
+    "records": [
+      {
+        "schema_version": "3.2.0",
+        "run_id": "run-8870ea707f0d4076820053b2df4e794e",
+        "report_id": "report-bc63077df471-00000023",
+        "source_node_id": 0,
+        "event_time_s": 2.2,
+        "detection_time_s": 2.4,
+        "action_time_s": 2.4,
+        "report_received_time_s": 2.4,
+        "category": "DOS",
+        "severity": "MEDIUM",
+        "source_event_ids": [
+          "evt-bc63077df471-00000370",
+          "evt-bc63077df471-00000372",
+          "evt-bc63077df471-00000373"
+        ],
+        "evidence": {
+          "observable_subtype": "FLOODING",
+          "packet_rate_pps": 8.0,
+          "total_packet_count": 8,
+          "statistics_window_s": 1.0,
+          "flooding_threshold_pps": 8.0,
+          "window_s": 1.0,
+          "threshold_pps": 8.0,
+          "scope": "RECEIVER_TOTAL_ARRIVALS"
+        },
+        "action_result": {
+          "request": {
+            "request_id": "defense-request-bc63077df471-00000023",
+            "action": "INCREASE_MONITORING",
+            "requester_node_id": 0,
+            "reason": "DOS",
+            "session_id": "session-1-0-1"
+          },
+          "permission": "LOCAL_NODE_POLICY",
+          "target": {
+            "node_id": 0,
+            "link_id": "link-1-0",
+            "peer_id": 1
+          },
+          "requested_time_s": 2.4,
+          "executed_time_s": 2.4,
+          "allowed": true,
+          "executed": true,
+          "failure_reason": null,
+          "outcome": {
+            "attack_impact": null,
+            "malicious_traffic_blocked": null,
+            "legitimate_traffic_harmed": null,
+            "time_to_action_s": 0.0,
+            "throughput_mbps": 0.101032,
+            "latency_ms": 0.2697735,
+            "mission_impact": null,
+            "communication_overhead_bytes": null,
+            "compute_overhead_ms": null,
+            "availability": {
+              "attack_impact": false,
+              "malicious_traffic_blocked": false,
+              "legitimate_traffic_harmed": false,
+              "throughput_mbps": true,
+              "latency_ms": true,
+              "mission_impact": false,
+              "communication_overhead_bytes": false,
+              "compute_overhead_ms": false,
+              "missing_reason": null,
+              "communication_overhead": false
+            },
+            "communication_overhead": null
+          }
+        },
+        "report_type": "SECURITY_REPORT",
+        "delivery_mode": "LOCAL_GCS",
+        "decision_source": "RULE",
+        "correlation_id": "result-bc63077df471-00000023",
+        "model_result_id": "result-bc63077df471-00000023",
+        "model_name": "deterministic-rule",
+        "model_version": "1.0.0",
+        "predicted_label": "DOS",
+        "confidence": 0.75,
+        "quality": 1.0,
+        "decision_time_s": 2.4,
+        "report_delay_s": 0.0
+      },
+      {
+        "schema_version": "3.2.0",
+        "run_id": "run-8870ea707f0d4076820053b2df4e794e",
+        "report_id": "report-bc63077df471-00000001",
+        "source_node_id": 2,
+        "event_time_s": 0.2,
+        "detection_time_s": 0.2,
+        "action_time_s": 0.2,
+        "report_received_time_s": 2.6,
+        "category": "AUTH_FAILURE",
+        "severity": "HIGH",
+        "source_event_ids": [
+          "evt-bc63077df471-00000021",
+          "evt-bc63077df471-00000023",
+          "evt-bc63077df471-00000024"
+        ],
+        "evidence": {
+          "application_hmac_result": "UNKNOWN_DEVICE",
+          "reason": "UNKNOWN_DEVICE_KEY",
+          "authentication_layer": "APPLICATION_HMAC"
+        },
+        "action_result": {
+          "request": {
+            "request_id": "defense-request-bc63077df471-00000001",
+            "action": "DROP_PACKET",
+            "requester_node_id": 2,
+            "reason": "AUTH_FAILURE",
+            "session_id": "session--1-2-1"
+          },
+          "permission": "LOCAL_NODE_POLICY",
+          "target": {
+            "node_id": 2,
+            "link_id": "link--1-2",
+            "peer_id": -1
+          },
+          "requested_time_s": 0.2,
+          "executed_time_s": 0.2,
+          "allowed": true,
+          "executed": true,
+          "failure_reason": null,
+          "outcome": {
+            "attack_impact": null,
+            "malicious_traffic_blocked": null,
+            "legitimate_traffic_harmed": null,
+            "time_to_action_s": 0.0,
+            "throughput_mbps": 0.002048,
+            "latency_ms": 0.114807,
+            "mission_impact": null,
+            "communication_overhead_bytes": null,
+            "compute_overhead_ms": null,
+            "availability": {
+              "attack_impact": false,
+              "malicious_traffic_blocked": false,
+              "legitimate_traffic_harmed": false,
+              "throughput_mbps": true,
+              "latency_ms": true,
+              "mission_impact": false,
+              "communication_overhead_bytes": false,
+              "compute_overhead_ms": false,
+              "missing_reason": null,
+              "communication_overhead": false
+            },
+            "communication_overhead": null
+          }
+        },
+        "report_type": "SECURITY_REPORT",
+        "delivery_mode": "EMERGENCY_BYPASS",
+        "decision_source": "RULE",
+        "correlation_id": "result-bc63077df471-00000001",
+        "model_result_id": "result-bc63077df471-00000001",
+        "model_name": "deterministic-rule",
+        "model_version": "1.0.0",
+        "predicted_label": "AUTH_FAILURE",
+        "confidence": 1.0,
+        "quality": 1.0,
+        "decision_time_s": 0.2,
+        "report_delay_s": 2.4
+      },
+      {
+        "schema_version": "3.2.0",
+        "run_id": "run-8870ea707f0d4076820053b2df4e794e",
+        "report_id": "report-bc63077df471-00000002",
+        "source_node_id": 2,
+        "event_time_s": 0.2,
+        "detection_time_s": 0.2,
+        "action_time_s": 0.2,
+        "report_received_time_s": 2.6,
+        "category": "AUTH_FAILURE",
+        "severity": "HIGH",
+        "source_event_ids": [
+          "evt-bc63077df471-00000027",
+          "evt-bc63077df471-00000029",
+          "evt-bc63077df471-00000030"
+        ],
+        "evidence": {
+          "application_hmac_result": "UNKNOWN_DEVICE",
+          "reason": "UNKNOWN_DEVICE_KEY",
+          "authentication_layer": "APPLICATION_HMAC"
+        },
+        "action_result": {
+          "request": {
+            "request_id": "defense-request-bc63077df471-00000002",
+            "action": "DROP_PACKET",
+            "requester_node_id": 2,
+            "reason": "AUTH_FAILURE",
+            "session_id": "session--1-2-1"
+          },
+          "permission": "LOCAL_NODE_POLICY",
+          "target": {
+            "node_id": 2,
+            "link_id": "link--1-2",
+            "peer_id": -1
+          },
+          "requested_time_s": 0.2,
+          "executed_time_s": 0.2,
+          "allowed": true,
+          "executed": true,
+          "failure_reason": null,
+          "outcome": {
+            "attack_impact": null,
+            "malicious_traffic_blocked": null,
+            "legitimate_traffic_harmed": null,
+            "time_to_action_s": 0.0,
+            "throughput_mbps": 0.004096,
+            "latency_ms": 0.1208275,
+            "mission_impact": null,
+            "communication_overhead_bytes": null,
+            "compute_overhead_ms": null,
+            "availability": {
+              "attack_impact": false,
+              "malicious_traffic_blocked": false,
+              "legitimate_traffic_harmed": false,
+              "throughput_mbps": true,
+              "latency_ms": true,
+              "mission_impact": false,
+              "communication_overhead_bytes": false,
+              "compute_overhead_ms": false,
+              "missing_reason": null,
+              "communication_overhead": false
+            },
+            "communication_overhead": null
+          }
+        },
+        "report_type": "SECURITY_REPORT",
+        "delivery_mode": "EMERGENCY_BYPASS",
+        "decision_source": "RULE",
+        "correlation_id": "result-bc63077df471-00000002",
+        "model_result_id": "result-bc63077df471-00000002",
+        "model_name": "deterministic-rule",
+        "model_version": "1.0.0",
+        "predicted_label": "AUTH_FAILURE",
+        "confidence": 1.0,
+        "quality": 1.0,
+        "decision_time_s": 0.2,
+        "report_delay_s": 2.4
+      },
+      {
+        "schema_version": "3.2.0",
+        "run_id": "run-8870ea707f0d4076820053b2df4e794e",
+        "report_id": "report-bc63077df471-00000003",
+        "source_node_id": 2,
+        "event_time_s": 0.2,
+        "detection_time_s": 0.2,
+        "action_time_s": 0.2,
+        "report_received_time_s": 2.6,
+        "category": "AUTH_FAILURE",
+        "severity": "HIGH",
+        "source_event_ids": [
+          "evt-bc63077df471-00000033",
+          "evt-bc63077df471-00000035",
+          "evt-bc63077df471-00000036"
+        ],
+        "evidence": {
+          "application_hmac_result": "UNKNOWN_DEVICE",
+          "reason": "UNKNOWN_DEVICE_KEY",
+          "authentication_layer": "APPLICATION_HMAC"
+        },
+        "action_result": {
+          "request": {
+            "request_id": "defense-request-bc63077df471-00000003",
+            "action": "DROP_PACKET",
+            "requester_node_id": 2,
+            "reason": "AUTH_FAILURE",
+            "session_id": "session--1-2-1"
+          },
+          "permission": "LOCAL_NODE_POLICY",
+          "target": {
+            "node_id": 2,
+            "link_id": "link--1-2",
+            "peer_id": -1
+          },
+          "requested_time_s": 0.2,
+          "executed_time_s": 0.2,
+          "allowed": true,
+          "executed": true,
+          "failure_reason": null,
+          "outcome": {
+            "attack_impact": null,
+            "malicious_traffic_blocked": null,
+            "legitimate_traffic_harmed": null,
+            "time_to_action_s": 0.0,
+            "throughput_mbps": 0.006144,
+            "latency_ms": 0.12392399999999999,
+            "mission_impact": null,
+            "communication_overhead_bytes": null,
+            "compute_overhead_ms": null,
+            "availability": {
+              "attack_impact": false,
+              "malicious_traffic_blocked": false,
+              "legitimate_traffic_harmed": false,
+              "throughput_mbps": true,
+              "latency_ms": true,
+              "mission_impact": false,
+              "communication_overhead_bytes": false,
+              "compute_overhead_ms": false,
+              "missing_reason": null,
+              "communication_overhead": false
+            },
+            "communication_overhead": null
+          }
+        },
+        "report_type": "SECURITY_REPORT",
+        "delivery_mode": "EMERGENCY_BYPASS",
+        "decision_source": "RULE",
+        "correlation_id": "result-bc63077df471-00000003",
+        "model_result_id": "result-bc63077df471-00000003",
+        "model_name": "deterministic-rule",
+        "model_version": "1.0.0",
+        "predicted_label": "AUTH_FAILURE",
+        "confidence": 1.0,
+        "quality": 1.0,
+        "decision_time_s": 0.2,
+        "report_delay_s": 2.4
+      },
+      {
+        "schema_version": "3.2.0",
+        "run_id": "run-8870ea707f0d4076820053b2df4e794e",
+        "report_id": "report-bc63077df471-00000004",
+        "source_node_id": 2,
+        "event_time_s": 0.2,
+        "detection_time_s": 0.2,
+        "action_time_s": 0.2,
+        "report_received_time_s": 2.6,
+        "category": "AUTH_FAILURE",
+        "severity": "HIGH",
+        "source_event_ids": [
+          "evt-bc63077df471-00000039",
+          "evt-bc63077df471-00000041",
+          "evt-bc63077df471-00000042"
+        ],
+        "evidence": {
+          "application_hmac_result": "UNKNOWN_DEVICE",
+          "reason": "UNKNOWN_DEVICE_KEY",
+          "authentication_layer": "APPLICATION_HMAC"
+        },
+        "action_result": {
+          "request": {
+            "request_id": "defense-request-bc63077df471-00000004",
+            "action": "DROP_PACKET",
+            "requester_node_id": 2,
+            "reason": "AUTH_FAILURE",
+            "session_id": "session--1-2-1"
+          },
+          "permission": "LOCAL_NODE_POLICY",
+          "target": {
+            "node_id": 2,
+            "link_id": "link--1-2",
+            "peer_id": -1
+          },
+          "requested_time_s": 0.2,
+          "executed_time_s": 0.2,
+          "allowed": true,
+          "executed": true,
+          "failure_reason": null,
+          "outcome": {
+            "attack_impact": null,
+            "malicious_traffic_blocked": null,
+            "legitimate_traffic_harmed": null,
+            "time_to_action_s": 0.0,
+            "throughput_mbps": 0.008192,
+            "latency_ms": 0.1270925,
+            "mission_impact": null,
+            "communication_overhead_bytes": null,
+            "compute_overhead_ms": null,
+            "availability": {
+              "attack_impact": false,
+              "malicious_traffic_blocked": false,
+              "legitimate_traffic_harmed": false,
+              "throughput_mbps": true,
+              "latency_ms": true,
+              "mission_impact": false,
+              "communication_overhead_bytes": false,
+              "compute_overhead_ms": false,
+              "missing_reason": null,
+              "communication_overhead": false
+            },
+            "communication_overhead": null
+          }
+        },
+        "report_type": "SECURITY_REPORT",
+        "delivery_mode": "EMERGENCY_BYPASS",
+        "decision_source": "RULE",
+        "correlation_id": "result-bc63077df471-00000004",
+        "model_result_id": "result-bc63077df471-00000004",
+        "model_name": "deterministic-rule",
+        "model_version": "1.0.0",
+        "predicted_label": "AUTH_FAILURE",
+        "confidence": 1.0,
+        "quality": 1.0,
+        "decision_time_s": 0.2,
+        "report_delay_s": 2.4
+      },
+      {
+        "schema_version": "3.2.0",
+        "run_id": "run-8870ea707f0d4076820053b2df4e794e",
+        "report_id": "report-bc63077df471-00000005",
+        "source_node_id": 2,
+        "event_time_s": 0.4,
+        "detection_time_s": 0.4,
+        "action_time_s": 0.4,
+        "report_received_time_s": 2.6,
+        "category": "AUTH_FAILURE",
+        "severity": "HIGH",
+        "source_event_ids": [
+          "evt-bc63077df471-00000058",
+          "evt-bc63077df471-00000060",
+          "evt-bc63077df471-00000061"
+        ],
+        "evidence": {
+          "application_hmac_result": "UNKNOWN_DEVICE",
+          "reason": "UNKNOWN_DEVICE_KEY",
+          "authentication_layer": "APPLICATION_HMAC"
+        },
+        "action_result": {
+          "request": {
+            "request_id": "defense-request-bc63077df471-00000005",
+            "action": "DROP_PACKET",
+            "requester_node_id": 2,
+            "reason": "AUTH_FAILURE",
+            "session_id": "session--1-2-1"
+          },
+          "permission": "LOCAL_NODE_POLICY",
+          "target": {
+            "node_id": 2,
+            "link_id": "link--1-2",
+            "peer_id": -1
+          },
+          "requested_time_s": 0.4,
+          "executed_time_s": 0.4,
+          "allowed": true,
+          "executed": true,
+          "failure_reason": null,
+          "outcome": {
+            "attack_impact": null,
+            "malicious_traffic_blocked": null,
+            "legitimate_traffic_harmed": null,
+            "time_to_action_s": 0.0,
+            "throughput_mbps": 0.01024,
+            "latency_ms": 0.1277432,
+            "mission_impact": null,
+            "communication_overhead_bytes": null,
+            "compute_overhead_ms": null,
+            "availability": {
+              "attack_impact": false,
+              "malicious_traffic_blocked": false,
+              "legitimate_traffic_harmed": false,
+              "throughput_mbps": true,
+              "latency_ms": true,
+              "mission_impact": false,
+              "communication_overhead_bytes": false,
+              "compute_overhead_ms": false,
+              "missing_reason": null,
+              "communication_overhead": false
+            },
+            "communication_overhead": null
+          }
+        },
+        "report_type": "SECURITY_REPORT",
+        "delivery_mode": "EMERGENCY_BYPASS",
+        "decision_source": "RULE",
+        "correlation_id": "result-bc63077df471-00000005",
+        "model_result_id": "result-bc63077df471-00000005",
+        "model_name": "deterministic-rule",
+        "model_version": "1.0.0",
+        "predicted_label": "AUTH_FAILURE",
+        "confidence": 1.0,
+        "quality": 1.0,
+        "decision_time_s": 0.4,
+        "report_delay_s": 2.2
+      },
+      {
+        "schema_version": "3.2.0",
+        "run_id": "run-8870ea707f0d4076820053b2df4e794e",
+        "report_id": "report-bc63077df471-00000006",
+        "source_node_id": 2,
+        "event_time_s": 0.4,
+        "detection_time_s": 0.4,
+        "action_time_s": 0.4,
+        "report_received_time_s": 2.6,
+        "category": "AUTH_FAILURE",
+        "severity": "HIGH",
+        "source_event_ids": [
+          "evt-bc63077df471-00000064",
+          "evt-bc63077df471-00000066",
+          "evt-bc63077df471-00000067"
+        ],
+        "evidence": {
+          "application_hmac_result": "UNKNOWN_DEVICE",
+          "reason": "UNKNOWN_DEVICE_KEY",
+          "authentication_layer": "APPLICATION_HMAC"
+        },
+        "action_result": {
+          "request": {
+            "request_id": "defense-request-bc63077df471-00000006",
+            "action": "DROP_PACKET",
+            "requester_node_id": 2,
+            "reason": "AUTH_FAILURE",
+            "session_id": "session--1-2-1"
+          },
+          "permission": "LOCAL_NODE_POLICY",
+          "target": {
+            "node_id": 2,
+            "link_id": "link--1-2",
+            "peer_id": -1
+          },
+          "requested_time_s": 0.4,
+          "executed_time_s": 0.4,
+          "allowed": true,
+          "executed": true,
+          "failure_reason": null,
+          "outcome": {
+            "attack_impact": null,
+            "malicious_traffic_blocked": null,
+            "legitimate_traffic_harmed": null,
+            "time_to_action_s": 0.0,
+            "throughput_mbps": 0.012288,
+            "latency_ms": 0.12980816666666667,
+            "mission_impact": null,
+            "communication_overhead_bytes": null,
+            "compute_overhead_ms": null,
+            "availability": {
+              "attack_impact": false,
+              "malicious_traffic_blocked": false,
+              "legitimate_traffic_harmed": false,
+              "throughput_mbps": true,
+              "latency_ms": true,
+              "mission_impact": false,
+              "communication_overhead_bytes": false,
+              "compute_overhead_ms": false,
+              "missing_reason": null,
+              "communication_overhead": false
+            },
+            "communication_overhead": null
+          }
+        },
+        "report_type": "SECURITY_REPORT",
+        "delivery_mode": "EMERGENCY_BYPASS",
+        "decision_source": "RULE",
+        "correlation_id": "result-bc63077df471-00000006",
+        "model_result_id": "result-bc63077df471-00000006",
+        "model_name": "deterministic-rule",
+        "model_version": "1.0.0",
+        "predicted_label": "AUTH_FAILURE",
+        "confidence": 1.0,
+        "quality": 1.0,
+        "decision_time_s": 0.4,
+        "report_delay_s": 2.2
+      },
+      {
+        "schema_version": "3.2.0",
+        "run_id": "run-8870ea707f0d4076820053b2df4e794e",
+        "report_id": "report-bc63077df471-00000007",
+        "source_node_id": 2,
+        "event_time_s": 0.4,
+        "detection_time_s": 0.4,
+        "action_time_s": 0.4,
+        "report_received_time_s": 2.6,
+        "category": "AUTH_FAILURE",
+        "severity": "HIGH",
+        "source_event_ids": [
+          "evt-bc63077df471-00000070",
+          "evt-bc63077df471-00000072",
+          "evt-bc63077df471-00000073"
+        ],
+        "evidence": {
+          "application_hmac_result": "UNKNOWN_DEVICE",
+          "reason": "UNKNOWN_DEVICE_KEY",
+          "authentication_layer": "APPLICATION_HMAC"
+        },
+        "action_result": {
+          "request": {
+            "request_id": "defense-request-bc63077df471-00000007",
+            "action": "DROP_PACKET",
+            "requester_node_id": 2,
+            "reason": "AUTH_FAILURE",
+            "session_id": "session--1-2-1"
+          },
+          "permission": "LOCAL_NODE_POLICY",
+          "target": {
+            "node_id": 2,
+            "link_id": "link--1-2",
+            "peer_id": -1
+          },
+          "requested_time_s": 0.4,
+          "executed_time_s": 0.4,
+          "allowed": true,
+          "executed": true,
+          "failure_reason": null,
+          "outcome": {
+            "attack_impact": null,
+            "malicious_traffic_blocked": null,
+            "legitimate_traffic_harmed": null,
+            "time_to_action_s": 0.0,
+            "throughput_mbps": 0.014336,
+            "latency_ms": 0.13182514285714286,
+            "mission_impact": null,
+            "communication_overhead_bytes": null,
+            "compute_overhead_ms": null,
+            "availability": {
+              "attack_impact": false,
+              "malicious_traffic_blocked": false,
+              "legitimate_traffic_harmed": false,
+              "throughput_mbps": true,
+              "latency_ms": true,
+              "mission_impact": false,
+              "communication_overhead_bytes": false,
+              "compute_overhead_ms": false,
+              "missing_reason": null,
+              "communication_overhead": false
+            },
+            "communication_overhead": null
+          }
+        },
+        "report_type": "SECURITY_REPORT",
+        "delivery_mode": "EMERGENCY_BYPASS",
+        "decision_source": "RULE",
+        "correlation_id": "result-bc63077df471-00000007",
+        "model_result_id": "result-bc63077df471-00000007",
+        "model_name": "deterministic-rule",
+        "model_version": "1.0.0",
+        "predicted_label": "AUTH_FAILURE",
+        "confidence": 1.0,
+        "quality": 1.0,
+        "decision_time_s": 0.4,
+        "report_delay_s": 2.2
+      },
+      {
+        "schema_version": "3.2.0",
+        "run_id": "run-8870ea707f0d4076820053b2df4e794e",
+        "report_id": "report-bc63077df471-00000009",
+        "source_node_id": 2,
+        "event_time_s": 0.4,
+        "detection_time_s": 0.4,
+        "action_time_s": 0.4,
+        "report_received_time_s": 2.6,
+        "category": "AUTH_FAILURE",
+        "severity": "HIGH",
+        "source_event_ids": [
+          "evt-bc63077df471-00000079",
+          "evt-bc63077df471-00000081",
+          "evt-bc63077df471-00000082"
+        ],
+        "evidence": {
+          "application_hmac_result": "UNKNOWN_DEVICE",
+          "reason": "UNKNOWN_DEVICE_KEY",
+          "authentication_layer": "APPLICATION_HMAC"
+        },
+        "action_result": {
+          "request": {
+            "request_id": "defense-request-bc63077df471-00000009",
+            "action": "DROP_PACKET",
+            "requester_node_id": 2,
+            "reason": "AUTH_FAILURE",
+            "session_id": "session--1-2-1"
+          },
+          "permission": "LOCAL_NODE_POLICY",
+          "target": {
+            "node_id": 2,
+            "link_id": "link--1-2",
+            "peer_id": -1
+          },
+          "requested_time_s": 0.4,
+          "executed_time_s": 0.4,
+          "allowed": true,
+          "executed": true,
+          "failure_reason": null,
+          "outcome": {
+            "attack_impact": null,
+            "malicious_traffic_blocked": null,
+            "legitimate_traffic_harmed": null,
+            "time_to_action_s": 0.0,
+            "throughput_mbps": 0.016384,
+            "latency_ms": 0.13360687499999999,
+            "mission_impact": null,
+            "communication_overhead_bytes": null,
+            "compute_overhead_ms": null,
+            "availability": {
+              "attack_impact": false,
+              "malicious_traffic_blocked": false,
+              "legitimate_traffic_harmed": false,
+              "throughput_mbps": true,
+              "latency_ms": true,
+              "mission_impact": false,
+              "communication_overhead_bytes": false,
+              "compute_overhead_ms": false,
+              "missing_reason": null,
+              "communication_overhead": false
+            },
+            "communication_overhead": null
+          }
+        },
+        "report_type": "SECURITY_REPORT",
+        "delivery_mode": "EMERGENCY_BYPASS",
+        "decision_source": "RULE",
+        "correlation_id": "result-bc63077df471-00000009",
+        "model_result_id": "result-bc63077df471-00000009",
+        "model_name": "deterministic-rule",
+        "model_version": "1.0.0",
+        "predicted_label": "AUTH_FAILURE",
+        "confidence": 1.0,
+        "quality": 1.0,
+        "decision_time_s": 0.4,
+        "report_delay_s": 2.2
+      },
+      {
+        "schema_version": "3.2.0",
+        "run_id": "run-8870ea707f0d4076820053b2df4e794e",
+        "report_id": "report-bc63077df471-00000010",
+        "source_node_id": 2,
+        "event_time_s": 0.6,
+        "detection_time_s": 0.6,
+        "action_time_s": 0.6,
+        "report_received_time_s": 2.6,
+        "category": "AUTH_FAILURE",
+        "severity": "HIGH",
+        "source_event_ids": [
+          "evt-bc63077df471-00000105",
+          "evt-bc63077df471-00000107",
+          "evt-bc63077df471-00000108"
+        ],
+        "evidence": {
+          "application_hmac_result": "UNKNOWN_DEVICE",
+          "reason": "UNKNOWN_DEVICE_KEY",
+          "authentication_layer": "APPLICATION_HMAC"
+        },
+        "action_result": {
+          "request": {
+            "request_id": "defense-request-bc63077df471-00000010",
+            "action": "DROP_PACKET",
+            "requester_node_id": 2,
+            "reason": "AUTH_FAILURE",
+            "session_id": "session--1-2-1"
+          },
+          "permission": "LOCAL_NODE_POLICY",
+          "target": {
+            "node_id": 2,
+            "link_id": "link--1-2",
+            "peer_id": -1
+          },
+          "requested_time_s": 0.6,
+          "executed_time_s": 0.6,
+          "allowed": true,
+          "executed": true,
+          "failure_reason": null,
+          "outcome": {
+            "attack_impact": null,
+            "malicious_traffic_blocked": null,
+            "legitimate_traffic_harmed": null,
+            "time_to_action_s": 0.0,
+            "throughput_mbps": 0.018432,
+            "latency_ms": 0.137766,
+            "mission_impact": null,
+            "communication_overhead_bytes": null,
+            "compute_overhead_ms": null,
+            "availability": {
+              "attack_impact": false,
+              "malicious_traffic_blocked": false,
+              "legitimate_traffic_harmed": false,
+              "throughput_mbps": true,
+              "latency_ms": true,
+              "mission_impact": false,
+              "communication_overhead_bytes": false,
+              "compute_overhead_ms": false,
+              "missing_reason": null,
+              "communication_overhead": false
+            },
+            "communication_overhead": null
+          }
+        },
+        "report_type": "SECURITY_REPORT",
+        "delivery_mode": "EMERGENCY_BYPASS",
+        "decision_source": "RULE",
+        "correlation_id": "result-bc63077df471-00000010",
+        "model_result_id": "result-bc63077df471-00000010",
+        "model_name": "deterministic-rule",
+        "model_version": "1.0.0",
+        "predicted_label": "AUTH_FAILURE",
+        "confidence": 1.0,
+        "quality": 1.0,
+        "decision_time_s": 0.6,
+        "report_delay_s": 2.0
+      },
+      {
+        "schema_version": "3.2.0",
+        "run_id": "run-8870ea707f0d4076820053b2df4e794e",
+        "report_id": "report-bc63077df471-00000011",
+        "source_node_id": 2,
+        "event_time_s": 0.6,
+        "detection_time_s": 0.6,
+        "action_time_s": 0.6,
+        "report_received_time_s": 2.6,
+        "category": "AUTH_FAILURE",
+        "severity": "HIGH",
+        "source_event_ids": [
+          "evt-bc63077df471-00000111",
+          "evt-bc63077df471-00000113",
+          "evt-bc63077df471-00000114"
+        ],
+        "evidence": {
+          "application_hmac_result": "UNKNOWN_DEVICE",
+          "reason": "UNKNOWN_DEVICE_KEY",
+          "authentication_layer": "APPLICATION_HMAC"
+        },
+        "action_result": {
+          "request": {
+            "request_id": "defense-request-bc63077df471-00000011",
+            "action": "DROP_PACKET",
+            "requester_node_id": 2,
+            "reason": "AUTH_FAILURE",
+            "session_id": "session--1-2-1"
+          },
+          "permission": "LOCAL_NODE_POLICY",
+          "target": {
+            "node_id": 2,
+            "link_id": "link--1-2",
+            "peer_id": -1
+          },
+          "requested_time_s": 0.6,
+          "executed_time_s": 0.6,
+          "allowed": true,
+          "executed": true,
+          "failure_reason": null,
+          "outcome": {
+            "attack_impact": null,
+            "malicious_traffic_blocked": null,
+            "legitimate_traffic_harmed": null,
+            "time_to_action_s": 0.0,
+            "throughput_mbps": 0.02048,
+            "latency_ms": 0.1403357,
+            "mission_impact": null,
+            "communication_overhead_bytes": null,
+            "compute_overhead_ms": null,
+            "availability": {
+              "attack_impact": false,
+              "malicious_traffic_blocked": false,
+              "legitimate_traffic_harmed": false,
+              "throughput_mbps": true,
+              "latency_ms": true,
+              "mission_impact": false,
+              "communication_overhead_bytes": false,
+              "compute_overhead_ms": false,
+              "missing_reason": null,
+              "communication_overhead": false
+            },
+            "communication_overhead": null
+          }
+        },
+        "report_type": "SECURITY_REPORT",
+        "delivery_mode": "EMERGENCY_BYPASS",
+        "decision_source": "RULE",
+        "correlation_id": "result-bc63077df471-00000011",
+        "model_result_id": "result-bc63077df471-00000011",
+        "model_name": "deterministic-rule",
+        "model_version": "1.0.0",
+        "predicted_label": "AUTH_FAILURE",
+        "confidence": 1.0,
+        "quality": 1.0,
+        "decision_time_s": 0.6,
+        "report_delay_s": 2.0
+      },
+      {
+        "schema_version": "3.2.0",
+        "run_id": "run-8870ea707f0d4076820053b2df4e794e",
+        "report_id": "report-bc63077df471-00000012",
+        "source_node_id": 2,
+        "event_time_s": 0.6,
+        "detection_time_s": 0.6,
+        "action_time_s": 0.6,
+        "report_received_time_s": 2.6,
+        "category": "AUTH_FAILURE",
+        "severity": "HIGH",
+        "source_event_ids": [
+          "evt-bc63077df471-00000117",
+          "evt-bc63077df471-00000119",
+          "evt-bc63077df471-00000120"
+        ],
+        "evidence": {
+          "application_hmac_result": "UNKNOWN_DEVICE",
+          "reason": "UNKNOWN_DEVICE_KEY",
+          "authentication_layer": "APPLICATION_HMAC"
+        },
+        "action_result": {
+          "request": {
+            "request_id": "defense-request-bc63077df471-00000012",
+            "action": "DROP_PACKET",
+            "requester_node_id": 2,
+            "reason": "AUTH_FAILURE",
+            "session_id": "session--1-2-1"
+          },
+          "permission": "LOCAL_NODE_POLICY",
+          "target": {
+            "node_id": 2,
+            "link_id": "link--1-2",
+            "peer_id": -1
+          },
+          "requested_time_s": 0.6,
+          "executed_time_s": 0.6,
+          "allowed": true,
+          "executed": true,
+          "failure_reason": null,
+          "outcome": {
+            "attack_impact": null,
+            "malicious_traffic_blocked": null,
+            "legitimate_traffic_harmed": null,
+            "time_to_action_s": 0.0,
+            "throughput_mbps": 0.022528,
+            "latency_ms": 0.14191745454545454,
+            "mission_impact": null,
+            "communication_overhead_bytes": null,
+            "compute_overhead_ms": null,
+            "availability": {
+              "attack_impact": false,
+              "malicious_traffic_blocked": false,
+              "legitimate_traffic_harmed": false,
+              "throughput_mbps": true,
+              "latency_ms": true,
+              "mission_impact": false,
+              "communication_overhead_bytes": false,
+              "compute_overhead_ms": false,
+              "missing_reason": null,
+              "communication_overhead": false
+            },
+            "communication_overhead": null
+          }
+        },
+        "report_type": "SECURITY_REPORT",
+        "delivery_mode": "EMERGENCY_BYPASS",
+        "decision_source": "RULE",
+        "correlation_id": "result-bc63077df471-00000012",
+        "model_result_id": "result-bc63077df471-00000012",
+        "model_name": "deterministic-rule",
+        "model_version": "1.0.0",
+        "predicted_label": "AUTH_FAILURE",
+        "confidence": 1.0,
+        "quality": 1.0,
+        "decision_time_s": 0.6,
+        "report_delay_s": 2.0
+      },
+      {
+        "schema_version": "3.2.0",
+        "run_id": "run-8870ea707f0d4076820053b2df4e794e",
+        "report_id": "report-bc63077df471-00000013",
+        "source_node_id": 2,
+        "event_time_s": 0.6,
+        "detection_time_s": 0.6,
+        "action_time_s": 0.6,
+        "report_received_time_s": 2.6,
+        "category": "AUTH_FAILURE",
+        "severity": "HIGH",
+        "source_event_ids": [
+          "evt-bc63077df471-00000123",
+          "evt-bc63077df471-00000125",
+          "evt-bc63077df471-00000126"
+        ],
+        "evidence": {
+          "application_hmac_result": "UNKNOWN_DEVICE",
+          "reason": "UNKNOWN_DEVICE_KEY",
+          "authentication_layer": "APPLICATION_HMAC"
+        },
+        "action_result": {
+          "request": {
+            "request_id": "defense-request-bc63077df471-00000013",
+            "action": "DROP_PACKET",
+            "requester_node_id": 2,
+            "reason": "AUTH_FAILURE",
+            "session_id": "session--1-2-1"
+          },
+          "permission": "LOCAL_NODE_POLICY",
+          "target": {
+            "node_id": 2,
+            "link_id": "link--1-2",
+            "peer_id": -1
+          },
+          "requested_time_s": 0.6,
+          "executed_time_s": 0.6,
+          "allowed": true,
+          "executed": true,
+          "failure_reason": null,
+          "outcome": {
+            "attack_impact": null,
+            "malicious_traffic_blocked": null,
+            "legitimate_traffic_harmed": null,
+            "time_to_action_s": 0.0,
+            "throughput_mbps": 0.024576,
+            "latency_ms": 0.14296575,
+            "mission_impact": null,
+            "communication_overhead_bytes": null,
+            "compute_overhead_ms": null,
+            "availability": {
+              "attack_impact": false,
+              "malicious_traffic_blocked": false,
+              "legitimate_traffic_harmed": false,
+              "throughput_mbps": true,
+              "latency_ms": true,
+              "mission_impact": false,
+              "communication_overhead_bytes": false,
+              "compute_overhead_ms": false,
+              "missing_reason": null,
+              "communication_overhead": false
+            },
+            "communication_overhead": null
+          }
+        },
+        "report_type": "SECURITY_REPORT",
+        "delivery_mode": "EMERGENCY_BYPASS",
+        "decision_source": "RULE",
+        "correlation_id": "result-bc63077df471-00000013",
+        "model_result_id": "result-bc63077df471-00000013",
+        "model_name": "deterministic-rule",
+        "model_version": "1.0.0",
+        "predicted_label": "AUTH_FAILURE",
+        "confidence": 1.0,
+        "quality": 1.0,
+        "decision_time_s": 0.6,
+        "report_delay_s": 2.0
+      },
+      {
+        "schema_version": "3.2.0",
+        "run_id": "run-8870ea707f0d4076820053b2df4e794e",
+        "report_id": "report-bc63077df471-00000015",
+        "source_node_id": 2,
+        "event_time_s": 0.8,
+        "detection_time_s": 0.8,
+        "action_time_s": 0.8,
+        "report_received_time_s": 2.6,
+        "category": "AUTH_FAILURE",
+        "severity": "HIGH",
+        "source_event_ids": [
+          "evt-bc63077df471-00000159",
+          "evt-bc63077df471-00000161",
+          "evt-bc63077df471-00000162"
+        ],
+        "evidence": {
+          "application_hmac_result": "UNKNOWN_DEVICE",
+          "reason": "UNKNOWN_DEVICE_KEY",
+          "authentication_layer": "APPLICATION_HMAC"
+        },
+        "action_result": {
+          "request": {
+            "request_id": "defense-request-bc63077df471-00000015",
+            "action": "DROP_PACKET",
+            "requester_node_id": 2,
+            "reason": "AUTH_FAILURE",
+            "session_id": "session--1-2-1"
+          },
+          "permission": "LOCAL_NODE_POLICY",
+          "target": {
+            "node_id": 2,
+            "link_id": "link--1-2",
+            "peer_id": -1
+          },
+          "requested_time_s": 0.8,
+          "executed_time_s": 0.8,
+          "allowed": true,
+          "executed": true,
+          "failure_reason": null,
+          "outcome": {
+            "attack_impact": null,
+            "malicious_traffic_blocked": null,
+            "legitimate_traffic_harmed": null,
+            "time_to_action_s": 0.0,
+            "throughput_mbps": 0.026624,
+            "latency_ms": 0.1445900769230769,
+            "mission_impact": null,
+            "communication_overhead_bytes": null,
+            "compute_overhead_ms": null,
+            "availability": {
+              "attack_impact": false,
+              "malicious_traffic_blocked": false,
+              "legitimate_traffic_harmed": false,
+              "throughput_mbps": true,
+              "latency_ms": true,
+              "mission_impact": false,
+              "communication_overhead_bytes": false,
+              "compute_overhead_ms": false,
+              "missing_reason": null,
+              "communication_overhead": false
+            },
+            "communication_overhead": null
+          }
+        },
+        "report_type": "SECURITY_REPORT",
+        "delivery_mode": "EMERGENCY_BYPASS",
+        "decision_source": "RULE",
+        "correlation_id": "result-bc63077df471-00000015",
+        "model_result_id": "result-bc63077df471-00000015",
+        "model_name": "deterministic-rule",
+        "model_version": "1.0.0",
+        "predicted_label": "AUTH_FAILURE",
+        "confidence": 1.0,
+        "quality": 1.0,
+        "decision_time_s": 0.8,
+        "report_delay_s": 1.8
+      },
+      {
+        "schema_version": "3.2.0",
+        "run_id": "run-8870ea707f0d4076820053b2df4e794e",
+        "report_id": "report-bc63077df471-00000016",
+        "source_node_id": 2,
+        "event_time_s": 0.8,
+        "detection_time_s": 0.8,
+        "action_time_s": 0.8,
+        "report_received_time_s": 2.6,
+        "category": "AUTH_FAILURE",
+        "severity": "HIGH",
+        "source_event_ids": [
+          "evt-bc63077df471-00000165",
+          "evt-bc63077df471-00000167",
+          "evt-bc63077df471-00000168"
+        ],
+        "evidence": {
+          "application_hmac_result": "UNKNOWN_DEVICE",
+          "reason": "UNKNOWN_DEVICE_KEY",
+          "authentication_layer": "APPLICATION_HMAC"
+        },
+        "action_result": {
+          "request": {
+            "request_id": "defense-request-bc63077df471-00000016",
+            "action": "DROP_PACKET",
+            "requester_node_id": 2,
+            "reason": "AUTH_FAILURE",
+            "session_id": "session--1-2-1"
+          },
+          "permission": "LOCAL_NODE_POLICY",
+          "target": {
+            "node_id": 2,
+            "link_id": "link--1-2",
+            "peer_id": -1
+          },
+          "requested_time_s": 0.8,
+          "executed_time_s": 0.8,
+          "allowed": true,
+          "executed": true,
+          "failure_reason": null,
+          "outcome": {
+            "attack_impact": null,
+            "malicious_traffic_blocked": null,
+            "legitimate_traffic_harmed": null,
+            "time_to_action_s": 0.0,
+            "throughput_mbps": 0.028672,
+            "latency_ms": 0.1456427857142857,
+            "mission_impact": null,
+            "communication_overhead_bytes": null,
+            "compute_overhead_ms": null,
+            "availability": {
+              "attack_impact": false,
+              "malicious_traffic_blocked": false,
+              "legitimate_traffic_harmed": false,
+              "throughput_mbps": true,
+              "latency_ms": true,
+              "mission_impact": false,
+              "communication_overhead_bytes": false,
+              "compute_overhead_ms": false,
+              "missing_reason": null,
+              "communication_overhead": false
+            },
+            "communication_overhead": null
+          }
+        },
+        "report_type": "SECURITY_REPORT",
+        "delivery_mode": "EMERGENCY_BYPASS",
+        "decision_source": "RULE",
+        "correlation_id": "result-bc63077df471-00000016",
+        "model_result_id": "result-bc63077df471-00000016",
+        "model_name": "deterministic-rule",
+        "model_version": "1.0.0",
+        "predicted_label": "AUTH_FAILURE",
+        "confidence": 1.0,
+        "quality": 1.0,
+        "decision_time_s": 0.8,
+        "report_delay_s": 1.8
+      },
+      {
+        "schema_version": "3.2.0",
+        "run_id": "run-8870ea707f0d4076820053b2df4e794e",
+        "report_id": "report-bc63077df471-00000017",
+        "source_node_id": 2,
+        "event_time_s": 0.8,
+        "detection_time_s": 0.8,
+        "action_time_s": 0.8,
+        "report_received_time_s": 2.6,
+        "category": "AUTH_FAILURE",
+        "severity": "HIGH",
+        "source_event_ids": [
+          "evt-bc63077df471-00000171",
+          "evt-bc63077df471-00000173",
+          "evt-bc63077df471-00000174"
+        ],
+        "evidence": {
+          "application_hmac_result": "UNKNOWN_DEVICE",
+          "reason": "UNKNOWN_DEVICE_KEY",
+          "authentication_layer": "APPLICATION_HMAC"
+        },
+        "action_result": {
+          "request": {
+            "request_id": "defense-request-bc63077df471-00000017",
+            "action": "DROP_PACKET",
+            "requester_node_id": 2,
+            "reason": "AUTH_FAILURE",
+            "session_id": "session--1-2-1"
+          },
+          "permission": "LOCAL_NODE_POLICY",
+          "target": {
+            "node_id": 2,
+            "link_id": "link--1-2",
+            "peer_id": -1
+          },
+          "requested_time_s": 0.8,
+          "executed_time_s": 0.8,
+          "allowed": true,
+          "executed": true,
+          "failure_reason": null,
+          "outcome": {
+            "attack_impact": null,
+            "malicious_traffic_blocked": null,
+            "legitimate_traffic_harmed": null,
+            "time_to_action_s": 0.0,
+            "throughput_mbps": 0.03072,
+            "latency_ms": 0.1467972,
+            "mission_impact": null,
+            "communication_overhead_bytes": null,
+            "compute_overhead_ms": null,
+            "availability": {
+              "attack_impact": false,
+              "malicious_traffic_blocked": false,
+              "legitimate_traffic_harmed": false,
+              "throughput_mbps": true,
+              "latency_ms": true,
+              "mission_impact": false,
+              "communication_overhead_bytes": false,
+              "compute_overhead_ms": false,
+              "missing_reason": null,
+              "communication_overhead": false
+            },
+            "communication_overhead": null
+          }
+        },
+        "report_type": "SECURITY_REPORT",
+        "delivery_mode": "EMERGENCY_BYPASS",
+        "decision_source": "RULE",
+        "correlation_id": "result-bc63077df471-00000017",
+        "model_result_id": "result-bc63077df471-00000017",
+        "model_name": "deterministic-rule",
+        "model_version": "1.0.0",
+        "predicted_label": "AUTH_FAILURE",
+        "confidence": 1.0,
+        "quality": 1.0,
+        "decision_time_s": 0.8,
+        "report_delay_s": 1.8
+      },
+      {
+        "schema_version": "3.2.0",
+        "run_id": "run-8870ea707f0d4076820053b2df4e794e",
+        "report_id": "report-bc63077df471-00000018",
+        "source_node_id": 2,
+        "event_time_s": 0.8,
+        "detection_time_s": 0.8,
+        "action_time_s": 0.8,
+        "report_received_time_s": 2.6,
+        "category": "AUTH_FAILURE",
+        "severity": "HIGH",
+        "source_event_ids": [
+          "evt-bc63077df471-00000177",
+          "evt-bc63077df471-00000179",
+          "evt-bc63077df471-00000180"
+        ],
+        "evidence": {
+          "application_hmac_result": "UNKNOWN_DEVICE",
+          "reason": "UNKNOWN_DEVICE_KEY",
+          "authentication_layer": "APPLICATION_HMAC"
+        },
+        "action_result": {
+          "request": {
+            "request_id": "defense-request-bc63077df471-00000018",
+            "action": "DROP_PACKET",
+            "requester_node_id": 2,
+            "reason": "AUTH_FAILURE",
+            "session_id": "session--1-2-1"
+          },
+          "permission": "LOCAL_NODE_POLICY",
+          "target": {
+            "node_id": 2,
+            "link_id": "link--1-2",
+            "peer_id": -1
+          },
+          "requested_time_s": 0.8,
+          "executed_time_s": 0.8,
+          "allowed": true,
+          "executed": true,
+          "failure_reason": null,
+          "outcome": {
+            "attack_impact": null,
+            "malicious_traffic_blocked": null,
+            "legitimate_traffic_harmed": null,
+            "time_to_action_s": 0.0,
+            "throughput_mbps": 0.032768,
+            "latency_ms": 0.1480316875,
+            "mission_impact": null,
+            "communication_overhead_bytes": null,
+            "compute_overhead_ms": null,
+            "availability": {
+              "attack_impact": false,
+              "malicious_traffic_blocked": false,
+              "legitimate_traffic_harmed": false,
+              "throughput_mbps": true,
+              "latency_ms": true,
+              "mission_impact": false,
+              "communication_overhead_bytes": false,
+              "compute_overhead_ms": false,
+              "missing_reason": null,
+              "communication_overhead": false
+            },
+            "communication_overhead": null
+          }
+        },
+        "report_type": "SECURITY_REPORT",
+        "delivery_mode": "EMERGENCY_BYPASS",
+        "decision_source": "RULE",
+        "correlation_id": "result-bc63077df471-00000018",
+        "model_result_id": "result-bc63077df471-00000018",
+        "model_name": "deterministic-rule",
+        "model_version": "1.0.0",
+        "predicted_label": "AUTH_FAILURE",
+        "confidence": 1.0,
+        "quality": 1.0,
+        "decision_time_s": 0.8,
+        "report_delay_s": 1.8
+      },
+      {
+        "schema_version": "3.2.0",
+        "run_id": "run-8870ea707f0d4076820053b2df4e794e",
+        "report_type": "SECURITY_SUMMARY",
+        "summary_id": "summary-bc63077df471-00000001",
+        "report_id": "summary-bc63077df471-00000001",
+        "source_node_id": 1,
+        "leader_node_id": 1,
+        "category": "DOS",
+        "severity": "MEDIUM",
+        "window_start_s": 0.6,
+        "window_end_s": 1.1,
+        "count": 1,
+        "source_report_ids": [
+          "report-bc63077df471-00000014"
+        ],
+        "source_event_ids": [
+          "evt-bc63077df471-00000136",
+          "evt-bc63077df471-00000138",
+          "evt-bc63077df471-00000139"
+        ],
+        "first_event_time_s": 0.4,
+        "first_detection_time_s": 0.6,
+        "latest_detection_time_s": 0.6,
+        "latest_timestamp_s": 0.6,
+        "action_time_s": 0.6,
+        "report_received_time_s": 2.6,
+        "delivery_mode": "LEADER_AGGREGATED",
+        "evidence": {
+          "observable_subtype": "FLOODING",
+          "packet_rate_pps": 8.0,
+          "total_packet_count": 8,
+          "statistics_window_s": 1.0,
+          "flooding_threshold_pps": 8.0,
+          "window_s": 1.0,
+          "threshold_pps": 8.0,
+          "scope": "RECEIVER_TOTAL_ARRIVALS",
+          "detector_node_id": 1,
+          "detection_time_s": 0.6,
+          "source_report_id": "report-bc63077df471-00000014",
+          "observed_packet_rate_pps": 8.0
+        },
+        "action_result": {
+          "request": {
+            "request_id": "defense-request-bc63077df471-00000014",
+            "action": "INCREASE_MONITORING",
+            "requester_node_id": 1,
+            "reason": "DOS",
+            "session_id": "session-2-1-1"
+          },
+          "permission": "LOCAL_NODE_POLICY",
+          "target": {
+            "node_id": 1,
+            "link_id": "link-2-1",
+            "peer_id": 2
+          },
+          "requested_time_s": 0.6,
+          "executed_time_s": 0.6,
+          "allowed": true,
+          "executed": true,
+          "failure_reason": null,
+          "outcome": {
+            "attack_impact": null,
+            "malicious_traffic_blocked": null,
+            "legitimate_traffic_harmed": null,
+            "time_to_action_s": 0.0,
+            "throughput_mbps": 0.099936,
+            "latency_ms": 0.237829875,
+            "mission_impact": null,
+            "communication_overhead_bytes": null,
+            "compute_overhead_ms": null,
+            "availability": {
+              "attack_impact": false,
+              "malicious_traffic_blocked": false,
+              "legitimate_traffic_harmed": false,
+              "throughput_mbps": true,
+              "latency_ms": true,
+              "mission_impact": false,
+              "communication_overhead_bytes": false,
+              "compute_overhead_ms": false,
+              "missing_reason": null,
+              "communication_overhead": false
+            },
+            "communication_overhead": null
+          }
+        },
+        "report_delay_s": 2.0
+      },
+      {
+        "schema_version": "3.2.0",
+        "run_id": "run-8870ea707f0d4076820053b2df4e794e",
+        "report_id": "report-bc63077df471-00000019",
+        "source_node_id": 2,
+        "event_time_s": 1.0,
+        "detection_time_s": 1.0,
+        "action_time_s": 1.0,
+        "report_received_time_s": 2.6,
+        "category": "AUTH_FAILURE",
+        "severity": "HIGH",
+        "source_event_ids": [
+          "evt-bc63077df471-00000208",
+          "evt-bc63077df471-00000210",
+          "evt-bc63077df471-00000211"
+        ],
+        "evidence": {
+          "application_hmac_result": "UNKNOWN_DEVICE",
+          "reason": "UNKNOWN_DEVICE_KEY",
+          "authentication_layer": "APPLICATION_HMAC"
+        },
+        "action_result": {
+          "request": {
+            "request_id": "defense-request-bc63077df471-00000019",
+            "action": "DROP_PACKET",
+            "requester_node_id": 2,
+            "reason": "AUTH_FAILURE",
+            "session_id": "session--1-2-1"
+          },
+          "permission": "LOCAL_NODE_POLICY",
+          "target": {
+            "node_id": 2,
+            "link_id": "link--1-2",
+            "peer_id": -1
+          },
+          "requested_time_s": 1.0,
+          "executed_time_s": 1.0,
+          "allowed": true,
+          "executed": true,
+          "failure_reason": null,
+          "outcome": {
+            "attack_impact": null,
+            "malicious_traffic_blocked": null,
+            "legitimate_traffic_harmed": null,
+            "time_to_action_s": 0.0,
+            "throughput_mbps": 0.034816,
+            "latency_ms": 0.14841782352941177,
+            "mission_impact": null,
+            "communication_overhead_bytes": null,
+            "compute_overhead_ms": null,
+            "availability": {
+              "attack_impact": false,
+              "malicious_traffic_blocked": false,
+              "legitimate_traffic_harmed": false,
+              "throughput_mbps": true,
+              "latency_ms": true,
+              "mission_impact": false,
+              "communication_overhead_bytes": false,
+              "compute_overhead_ms": false,
+              "missing_reason": null,
+              "communication_overhead": false
+            },
+            "communication_overhead": null
+          }
+        },
+        "report_type": "SECURITY_REPORT",
+        "delivery_mode": "EMERGENCY_BYPASS",
+        "decision_source": "RULE",
+        "correlation_id": "result-bc63077df471-00000019",
+        "model_result_id": "result-bc63077df471-00000019",
+        "model_name": "deterministic-rule",
+        "model_version": "1.0.0",
+        "predicted_label": "AUTH_FAILURE",
+        "confidence": 1.0,
+        "quality": 1.0,
+        "decision_time_s": 1.0,
+        "report_delay_s": 1.6
+      },
+      {
+        "schema_version": "3.2.0",
+        "run_id": "run-8870ea707f0d4076820053b2df4e794e",
+        "report_id": "report-bc63077df471-00000020",
+        "source_node_id": 2,
+        "event_time_s": 1.0,
+        "detection_time_s": 1.0,
+        "action_time_s": 1.0,
+        "report_received_time_s": 2.6,
+        "category": "AUTH_FAILURE",
+        "severity": "HIGH",
+        "source_event_ids": [
+          "evt-bc63077df471-00000214",
+          "evt-bc63077df471-00000216",
+          "evt-bc63077df471-00000217"
+        ],
+        "evidence": {
+          "application_hmac_result": "UNKNOWN_DEVICE",
+          "reason": "UNKNOWN_DEVICE_KEY",
+          "authentication_layer": "APPLICATION_HMAC"
+        },
+        "action_result": {
+          "request": {
+            "request_id": "defense-request-bc63077df471-00000020",
+            "action": "DROP_PACKET",
+            "requester_node_id": 2,
+            "reason": "AUTH_FAILURE",
+            "session_id": "session--1-2-1"
+          },
+          "permission": "LOCAL_NODE_POLICY",
+          "target": {
+            "node_id": 2,
+            "link_id": "link--1-2",
+            "peer_id": -1
+          },
+          "requested_time_s": 1.0,
+          "executed_time_s": 1.0,
+          "allowed": true,
+          "executed": true,
+          "failure_reason": null,
+          "outcome": {
+            "attack_impact": null,
+            "malicious_traffic_blocked": null,
+            "legitimate_traffic_harmed": null,
+            "time_to_action_s": 0.0,
+            "throughput_mbps": 0.036864,
+            "latency_ms": 0.14894200000000002,
+            "mission_impact": null,
+            "communication_overhead_bytes": null,
+            "compute_overhead_ms": null,
+            "availability": {
+              "attack_impact": false,
+              "malicious_traffic_blocked": false,
+              "legitimate_traffic_harmed": false,
+              "throughput_mbps": true,
+              "latency_ms": true,
+              "mission_impact": false,
+              "communication_overhead_bytes": false,
+              "compute_overhead_ms": false,
+              "missing_reason": null,
+              "communication_overhead": false
+            },
+            "communication_overhead": null
+          }
+        },
+        "report_type": "SECURITY_REPORT",
+        "delivery_mode": "EMERGENCY_BYPASS",
+        "decision_source": "RULE",
+        "correlation_id": "result-bc63077df471-00000020",
+        "model_result_id": "result-bc63077df471-00000020",
+        "model_name": "deterministic-rule",
+        "model_version": "1.0.0",
+        "predicted_label": "AUTH_FAILURE",
+        "confidence": 1.0,
+        "quality": 1.0,
+        "decision_time_s": 1.0,
+        "report_delay_s": 1.6
+      },
+      {
+        "schema_version": "3.2.0",
+        "run_id": "run-8870ea707f0d4076820053b2df4e794e",
+        "report_id": "report-bc63077df471-00000021",
+        "source_node_id": 2,
+        "event_time_s": 1.0,
+        "detection_time_s": 1.0,
+        "action_time_s": 1.0,
+        "report_received_time_s": 2.6,
+        "category": "AUTH_FAILURE",
+        "severity": "HIGH",
+        "source_event_ids": [
+          "evt-bc63077df471-00000220",
+          "evt-bc63077df471-00000222",
+          "evt-bc63077df471-00000223"
+        ],
+        "evidence": {
+          "application_hmac_result": "UNKNOWN_DEVICE",
+          "reason": "UNKNOWN_DEVICE_KEY",
+          "authentication_layer": "APPLICATION_HMAC"
+        },
+        "action_result": {
+          "request": {
+            "request_id": "defense-request-bc63077df471-00000021",
+            "action": "DROP_PACKET",
+            "requester_node_id": 2,
+            "reason": "AUTH_FAILURE",
+            "session_id": "session--1-2-1"
+          },
+          "permission": "LOCAL_NODE_POLICY",
+          "target": {
+            "node_id": 2,
+            "link_id": "link--1-2",
+            "peer_id": -1
+          },
+          "requested_time_s": 1.0,
+          "executed_time_s": 1.0,
+          "allowed": true,
+          "executed": true,
+          "failure_reason": null,
+          "outcome": {
+            "attack_impact": null,
+            "malicious_traffic_blocked": null,
+            "legitimate_traffic_harmed": null,
+            "time_to_action_s": 0.0,
+            "throughput_mbps": 0.038912,
+            "latency_ms": 0.14920794736842105,
+            "mission_impact": null,
+            "communication_overhead_bytes": null,
+            "compute_overhead_ms": null,
+            "availability": {
+              "attack_impact": false,
+              "malicious_traffic_blocked": false,
+              "legitimate_traffic_harmed": false,
+              "throughput_mbps": true,
+              "latency_ms": true,
+              "mission_impact": false,
+              "communication_overhead_bytes": false,
+              "compute_overhead_ms": false,
+              "missing_reason": null,
+              "communication_overhead": false
+            },
+            "communication_overhead": null
+          }
+        },
+        "report_type": "SECURITY_REPORT",
+        "delivery_mode": "EMERGENCY_BYPASS",
+        "decision_source": "RULE",
+        "correlation_id": "result-bc63077df471-00000021",
+        "model_result_id": "result-bc63077df471-00000021",
+        "model_name": "deterministic-rule",
+        "model_version": "1.0.0",
+        "predicted_label": "AUTH_FAILURE",
+        "confidence": 1.0,
+        "quality": 1.0,
+        "decision_time_s": 1.0,
+        "report_delay_s": 1.6
+      },
+      {
+        "schema_version": "3.2.0",
+        "run_id": "run-8870ea707f0d4076820053b2df4e794e",
+        "report_id": "report-bc63077df471-00000022",
+        "source_node_id": 2,
+        "event_time_s": 1.0,
+        "detection_time_s": 1.0,
+        "action_time_s": 1.0,
+        "report_received_time_s": 2.6,
+        "category": "AUTH_FAILURE",
+        "severity": "HIGH",
+        "source_event_ids": [
+          "evt-bc63077df471-00000226",
+          "evt-bc63077df471-00000228",
+          "evt-bc63077df471-00000229"
+        ],
+        "evidence": {
+          "application_hmac_result": "UNKNOWN_DEVICE",
+          "reason": "UNKNOWN_DEVICE_KEY",
+          "authentication_layer": "APPLICATION_HMAC"
+        },
+        "action_result": {
+          "request": {
+            "request_id": "defense-request-bc63077df471-00000022",
+            "action": "DROP_PACKET",
+            "requester_node_id": 2,
+            "reason": "AUTH_FAILURE",
+            "session_id": "session--1-2-1"
+          },
+          "permission": "LOCAL_NODE_POLICY",
+          "target": {
+            "node_id": 2,
+            "link_id": "link--1-2",
+            "peer_id": -1
+          },
+          "requested_time_s": 1.0,
+          "executed_time_s": 1.0,
+          "allowed": true,
+          "executed": true,
+          "failure_reason": null,
+          "outcome": {
+            "attack_impact": null,
+            "malicious_traffic_blocked": null,
+            "legitimate_traffic_harmed": null,
+            "time_to_action_s": 0.0,
+            "throughput_mbps": 0.04096,
+            "latency_ms": 0.1493871,
+            "mission_impact": null,
+            "communication_overhead_bytes": null,
+            "compute_overhead_ms": null,
+            "availability": {
+              "attack_impact": false,
+              "malicious_traffic_blocked": false,
+              "legitimate_traffic_harmed": false,
+              "throughput_mbps": true,
+              "latency_ms": true,
+              "mission_impact": false,
+              "communication_overhead_bytes": false,
+              "compute_overhead_ms": false,
+              "missing_reason": null,
+              "communication_overhead": false
+            },
+            "communication_overhead": null
+          }
+        },
+        "report_type": "SECURITY_REPORT",
+        "delivery_mode": "EMERGENCY_BYPASS",
+        "decision_source": "RULE",
+        "correlation_id": "result-bc63077df471-00000022",
+        "model_result_id": "result-bc63077df471-00000022",
+        "model_name": "deterministic-rule",
+        "model_version": "1.0.0",
+        "predicted_label": "AUTH_FAILURE",
+        "confidence": 1.0,
+        "quality": 1.0,
+        "decision_time_s": 1.0,
+        "report_delay_s": 1.6
+      },
+      {
+        "schema_version": "3.2.0",
+        "run_id": "run-8870ea707f0d4076820053b2df4e794e",
+        "report_type": "SECURITY_SUMMARY",
+        "summary_id": "summary-bc63077df471-00000002",
+        "report_id": "summary-bc63077df471-00000002",
+        "source_node_id": 2,
+        "leader_node_id": 1,
+        "category": "DOS",
+        "severity": "MEDIUM",
+        "window_start_s": 0.8,
+        "window_end_s": 1.3,
+        "count": 1,
+        "source_report_ids": [
+          "report-bc63077df471-00000008"
+        ],
+        "source_event_ids": [
+          "evt-bc63077df471-00000075",
+          "evt-bc63077df471-00000077",
+          "evt-bc63077df471-00000078"
+        ],
+        "first_event_time_s": 0.4,
+        "first_detection_time_s": 0.4,
+        "latest_detection_time_s": 0.4,
+        "latest_timestamp_s": 0.4,
+        "action_time_s": 0.4,
+        "report_received_time_s": 2.6,
+        "delivery_mode": "LEADER_AGGREGATED",
+        "evidence": {
+          "observable_subtype": "FLOODING",
+          "packet_rate_pps": 8.0,
+          "total_packet_count": 8,
+          "statistics_window_s": 1.0,
+          "flooding_threshold_pps": 8.0,
+          "window_s": 1.0,
+          "threshold_pps": 8.0,
+          "scope": "RECEIVER_TOTAL_ARRIVALS",
+          "detector_node_id": 2,
+          "detection_time_s": 0.4,
+          "source_report_id": "report-bc63077df471-00000008",
+          "observed_packet_rate_pps": 8.0
+        },
+        "action_result": {
+          "request": {
+            "request_id": "defense-request-bc63077df471-00000008",
+            "action": "INCREASE_MONITORING",
+            "requester_node_id": 2,
+            "reason": "DOS",
+            "session_id": "session--1-2-1"
+          },
+          "permission": "LOCAL_NODE_POLICY",
+          "target": {
+            "node_id": 2,
+            "link_id": "link--1-2",
+            "peer_id": -1
+          },
+          "requested_time_s": 0.4,
+          "executed_time_s": 0.4,
+          "allowed": true,
+          "executed": true,
+          "failure_reason": null,
+          "outcome": {
+            "attack_impact": null,
+            "malicious_traffic_blocked": null,
+            "legitimate_traffic_harmed": null,
+            "time_to_action_s": 0.0,
+            "throughput_mbps": 0.016384,
+            "latency_ms": 0.13360687499999999,
+            "mission_impact": null,
+            "communication_overhead_bytes": null,
+            "compute_overhead_ms": null,
+            "availability": {
+              "attack_impact": false,
+              "malicious_traffic_blocked": false,
+              "legitimate_traffic_harmed": false,
+              "throughput_mbps": true,
+              "latency_ms": true,
+              "mission_impact": false,
+              "communication_overhead_bytes": false,
+              "compute_overhead_ms": false,
+              "missing_reason": null,
+              "communication_overhead": false
+            },
+            "communication_overhead": null
+          }
+        },
+        "report_delay_s": 2.2
+      }
+    ]
+  },
+  "link_checkpoints": [
+    {
+      "sim_time_s": 2.0,
+      "local_cached_reports": 21,
+      "gcs_reports": 0
+    }
+  ],
+  "capability_gap": null,
+  "checks": {
+    "passed": true,
+    "items": [
+      {
+        "name": "radio_path_executed",
+        "passed": true,
+        "evidence": 71
+      },
+      {
+        "name": "business_visibility_respected",
+        "passed": true,
+        "evidence": null
+      },
+      {
+        "name": "disabled_rff_has_no_decisions",
+        "passed": true,
+        "evidence": null
+      },
+      {
+        "name": "external_attack_reached_configured_target",
+        "passed": true,
+        "evidence": 20
+      },
+      {
+        "name": "application_auth_or_replay_rejects_attack",
+        "passed": true,
+        "evidence": {
+          "attack_rejection_auth_ids": [
+            "evt-bc63077df471-00000021",
+            "evt-bc63077df471-00000027",
+            "evt-bc63077df471-00000033",
+            "evt-bc63077df471-00000039",
+            "evt-bc63077df471-00000058",
+            "evt-bc63077df471-00000064",
+            "evt-bc63077df471-00000070",
+            "evt-bc63077df471-00000079",
+            "evt-bc63077df471-00000105",
+            "evt-bc63077df471-00000111",
+            "evt-bc63077df471-00000117",
+            "evt-bc63077df471-00000123",
+            "evt-bc63077df471-00000159",
+            "evt-bc63077df471-00000165",
+            "evt-bc63077df471-00000171",
+            "evt-bc63077df471-00000177",
+            "evt-bc63077df471-00000208",
+            "evt-bc63077df471-00000214",
+            "evt-bc63077df471-00000220",
+            "evt-bc63077df471-00000226"
+          ],
+          "attack_drop_event_ids": [
+            "evt-bc63077df471-00000024",
+            "evt-bc63077df471-00000030",
+            "evt-bc63077df471-00000036",
+            "evt-bc63077df471-00000042",
+            "evt-bc63077df471-00000061",
+            "evt-bc63077df471-00000067",
+            "evt-bc63077df471-00000073",
+            "evt-bc63077df471-00000082",
+            "evt-bc63077df471-00000108",
+            "evt-bc63077df471-00000114",
+            "evt-bc63077df471-00000120",
+            "evt-bc63077df471-00000126",
+            "evt-bc63077df471-00000162",
+            "evt-bc63077df471-00000168",
+            "evt-bc63077df471-00000174",
+            "evt-bc63077df471-00000180",
+            "evt-bc63077df471-00000211",
+            "evt-bc63077df471-00000217",
+            "evt-bc63077df471-00000223",
+            "evt-bc63077df471-00000229"
+          ]
+        }
+      },
+      {
+        "name": "receiver_cached_before_link_recovery",
+        "passed": true,
+        "evidence": null
+      },
+      {
+        "name": "center_had_no_teleported_reports",
+        "passed": true,
+        "evidence": null
+      },
+      {
+        "name": "source_reports_arrive_only_after_recovery",
+        "passed": true,
+        "evidence": null
+      }
+    ]
+  },
+  "schema_validation": {
+    "valid": true,
+    "errors": [],
+    "warnings": [
+      "RF manifest is empty; no IQ/model claims may be made"
+    ],
+    "counts": {
+      "runs": 1,
+      "events": 672,
+      "labels": 1,
+      "rf_manifest": 0
+    }
+  },
+  "result_path": "REPORT_LINK_RECOVERY-APPLICATION_ONLY-seed-42/result.json"
+}

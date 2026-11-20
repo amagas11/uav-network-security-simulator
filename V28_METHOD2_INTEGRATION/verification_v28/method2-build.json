@@ -1,0 +1,55 @@
+{
+  "dataset_version": "V28-RFF-1",
+  "detector_id": "RFF_METHOD2",
+  "source_commit": "94e8f15051ac897da7add4d3ebdd88d2d0c51655",
+  "record_count": 80,
+  "per_family": {
+    "SPOOFING": 20,
+    "FDI": 20,
+    "DOS": 20,
+    "REPLAY": 20
+  },
+  "source_runs": [
+    {
+      "run_id": "rff-spoofing-e6992236b25a",
+      "family": "SPOOFING",
+      "file": "spoofing.json",
+      "count": 20
+    },
+    {
+      "run_id": "rff-fdi-4212ec3cd44e",
+      "family": "FDI",
+      "file": "fdi.json",
+      "count": 20
+    },
+    {
+      "run_id": "rff-dos-4945812d4b98",
+      "family": "DOS",
+      "file": "dos.json",
+      "count": 20
+    },
+    {
+      "run_id": "rff-replay-0983f7248b3d",
+      "family": "REPLAY",
+      "file": "replay.json",
+      "count": 20
+    }
+  ],
+  "files": {
+    "spoofing.json": "89d23fa92a9a330894ebde79b63d43d33647a9aba9d83adc1410b8d3b5a8a21d",
+    "fdi.json": "6dc77a26c9378f9018c4af04e654f3049e512b3e7fc9493e08e0ba42b9b9bae9",
+    "dos.json": "f68661fc06c2124d3773407c5d3a02ceea02cd3a29fb399f5504df9aedb46f01",
+    "replay.json": "8cc382ad4fb55b336e30eb5ed80103750211cdbfeeedce26e429564970d02354",
+    "records.json": "7305580f12ad12f1280299cf10082fd35a4295f4c7cdab2e5750424ffd4f23c3"
+  },
+  "source_hashes": {
+    "swarm_sim/rff.py": "e2283dac3dd439c8b06b23a62bd96b8d965ca731664f4f86395ef75e0fd2b317",
+    "swarm_sim/rff_policy.py": "502cc63eb0af34890288a1768f522ab9a6d78033a2e83b5eff53ebbb6af46776",
+    "swarm_sim/waypoint_rff.py": "9a19a616e074a7d1728ebae985e4c349a30cc82427bb985eb74940a603d4a2d3",
+    "swarm_sim/waypoint_demo.py": "f0c768565521f953e428c19885304fe0333698c8c8dd3132bb4519d83465214e",
+    "swarm_sim/simulation.py": "d7f7550cbd51c160417867392963e14b0e7729992df2a2168b8b8452c398e638",
+    "tools/build_method2.py": "75f869ecef3820820d0efb625678fbfefe6ce7bad0a27f24012bbb3ca2431ee1"
+  },
+  "selection_rule": "First 20 actual step_demo main emissions per run: 4 NORMAL/6 ATTACK/6 PROTECTED/4 RECOVERY",
+  "limitations": "Feature-level simulation; all 15 radios enrolled; self-claiming trusted hardware floods may pass RFF; HMAC/freshness diagnostic only; no passive eaves RFF."
+}

@@ -1,0 +1,1 @@
+V25 ink bounding-box equality updated to V26 fixed viewport-size equality; rotation scale and rotor clipping checked independently. All original source XYZ/state/packet assertions retained.

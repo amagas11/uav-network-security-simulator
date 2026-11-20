@@ -1,0 +1,69 @@
+{
+  "dataset_version": "V22-WAYPOINT-1",
+  "record_count": 100,
+  "per_family": {
+    "SPOOFING": 20,
+    "FDI": 20,
+    "DOS": 20,
+    "EAVESDROPPING": 20,
+    "REPLAY": 20
+  },
+  "generated_at": "2026-11-01T18:05:29.077106+00:00",
+  "generator_version": "V22-WAYPOINT-1",
+  "source_hashes": {
+    "swarm_sim/waypoint_demo.py": "b6f0d3e7b3a343856b5355ffff3019b0bcb499e43d4c524dc86332b0ce0d20c4",
+    "swarm_sim/application_auth.py": "073f02d9a458d7a315b468cdcc1255c98aa0c0f6758030344d85d5681028c675",
+    "swarm_sim/domain.py": "431d2e9528aa769ad472d48ed02aef63ce210f7175f5f3e52a6ae5c73e092100",
+    "swarm_sim/security.py": "26a061df7db9bf05f31128fcc003a96e780e9f5ec129dee00e69e2f20a441b53",
+    "tools/build_waypoint_offline100.py": "637ff2bdb9569fa7eb10d080532bc2eb47c97101459252199c0ad3c89fdc54e9"
+  },
+  "source_runs": [
+    {
+      "run_id": "wp-spoofing-bfb4ae1b943a",
+      "seed": 2201,
+      "family": "SPOOFING",
+      "file": "spoofing.json",
+      "count": 20
+    },
+    {
+      "run_id": "wp-fdi-d9545a7033e2",
+      "seed": 2202,
+      "family": "FDI",
+      "file": "fdi.json",
+      "count": 20
+    },
+    {
+      "run_id": "wp-dos-4a9ee3fa17d5",
+      "seed": 2203,
+      "family": "DOS",
+      "file": "dos.json",
+      "count": 20
+    },
+    {
+      "run_id": "wp-eavesdropping-14d3387dce91",
+      "seed": 2204,
+      "family": "EAVESDROPPING",
+      "file": "eavesdropping.json",
+      "count": 20
+    },
+    {
+      "run_id": "wp-replay-26c996ba6b2b",
+      "seed": 2205,
+      "family": "REPLAY",
+      "file": "replay.json",
+      "count": 20
+    }
+  ],
+  "files": {
+    "spoofing.json": "ce70b40183f7b563b97856ec5347f42026f6c85cc188c92d1f1b906c6d95030e",
+    "fdi.json": "fb182b86778f61f795dd096921e1155f6dbd27b8b6528d031ea8ed7ccf6202a8",
+    "dos.json": "124219b1e0d2dc74f68935f61f038100aafd2559f12c3d8f90c19f2ea3807834",
+    "eavesdropping.json": "f62aa997d640a9f17e727259bcdc0eac065aa50a657e14456c51cfbfb4b100ed",
+    "replay.json": "fcd8a36bab3bb6807ad2b9e1917530cd2cbf0e26532fea9d2e56182c2409120d",
+    "records.json": "71c51e8f3e81ac3e5cb3004aa18a521be3d82f30eb81f4ae194afabf5ed6f48e"
+  },
+  "dictionary": "OFFLINE100_DATA_DICTIONARY.md",
+  "selection_rule": "First 20 step_demo main emissions per independent run; phases 4/6/6/4",
+  "security_scope": "Synthetic simulator keys; no keys exported. Public evidence is observer truth, not attacker knowledge.",
+  "network_model": "Deterministic direct links; application-level binary DoS; no real RF or SDK claim."
+}

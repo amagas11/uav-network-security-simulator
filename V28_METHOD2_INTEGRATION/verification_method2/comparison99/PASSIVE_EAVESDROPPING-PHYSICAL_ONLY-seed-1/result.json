@@ -1,0 +1,198 @@
+{
+  "case_id": "PASSIVE_EAVESDROPPING",
+  "name_zh": "完全被动窃听的不可检测边界",
+  "purpose_zh": "监听者捕获合法无线流量但不发射，不产生射频身份攻击告警。",
+  "mode": "PHYSICAL_ONLY",
+  "seed": 1,
+  "run_id": "run-cc14bd16cc5741bea2ed5321b82575cf",
+  "scenario_fingerprint": "468b6ce3bc8a91d4b430eed22a20cba50c655a7470f904b1057593846c2291f4",
+  "detection_configuration": {
+    "mode": "PHYSICAL_ONLY",
+    "requested_mode": "PHYSICAL_ONLY",
+    "application_hmac": {
+      "enabled": false,
+      "scope": "BASE_SECURITY"
+    },
+    "replay_protection": {
+      "enabled": false,
+      "scope": "BASE_SECURITY"
+    },
+    "management_authentication": {
+      "enabled": true,
+      "scope": "PLATFORM_MANAGEMENT"
+    },
+    "rff": {
+      "enabled": true,
+      "enforcing": true,
+      "policy_mode": "ENFORCE"
+    },
+    "flooding": {
+      "enabled": false,
+      "scope": "RECEIVER_TOTAL_DECODED_ARRIVALS",
+      "window_s": 1.0,
+      "threshold_pps": 500
+    },
+    "direct_eaves_detection": {
+      "enabled": false,
+      "applicable": false
+    }
+  },
+  "application_layer": {
+    "enabled": false,
+    "business_auth_samples": 0,
+    "hmac_failure_samples": 0,
+    "crypto_failure_samples": 0,
+    "replay_rejection_samples": 0
+  },
+  "physical_layer": {
+    "scope": "OFFLINE_CAUSAL_PHYSICAL_IDENTITY_EVALUATION",
+    "enabled": true,
+    "policy_mode": "ENFORCE",
+    "classification": "GENERIC_PHYSICAL_IDENTITY_ONLY",
+    "by_family": {
+      "SPOOFING": {
+        "episodes": 0,
+        "observable_episodes": 0,
+        "detected_episodes": 0,
+        "detection_rate": null,
+        "qualified_attack_samples": 0,
+        "confirmed_samples": 0,
+        "defense_opportunities": 0,
+        "blocked_samples": 0,
+        "block_rate": null,
+        "mean_detection_delay_s": null
+      },
+      "FDI": {
+        "episodes": 0,
+        "observable_episodes": 0,
+        "detected_episodes": 0,
+        "detection_rate": null,
+        "qualified_attack_samples": 0,
+        "confirmed_samples": 0,
+        "defense_opportunities": 0,
+        "blocked_samples": 0,
+        "block_rate": null,
+        "mean_detection_delay_s": null
+      },
+      "DOS": {
+        "episodes": 0,
+        "observable_episodes": 0,
+        "detected_episodes": 0,
+        "detection_rate": null,
+        "qualified_attack_samples": 0,
+        "confirmed_samples": 0,
+        "defense_opportunities": 0,
+        "blocked_samples": 0,
+        "block_rate": null,
+        "mean_detection_delay_s": null
+      },
+      "REPLAY": {
+        "episodes": 0,
+        "observable_episodes": 0,
+        "detected_episodes": 0,
+        "detection_rate": null,
+        "qualified_attack_samples": 0,
+        "confirmed_samples": 0,
+        "defense_opportunities": 0,
+        "blocked_samples": 0,
+        "block_rate": null,
+        "mean_detection_delay_s": null
+      },
+      "EAVESDROPPING": {
+        "episodes": 1,
+        "observable_episodes": 0,
+        "detected_episodes": 0,
+        "detection_rate": null,
+        "qualified_attack_samples": 0,
+        "confirmed_samples": 0,
+        "defense_opportunities": 0,
+        "blocked_samples": 0,
+        "block_rate": null,
+        "mean_detection_delay_s": null
+      }
+    },
+    "episodes": [
+      {
+        "attack_id": "attack-spec-001-6e0a6baa47b8",
+        "attack_family": "EAVESDROPPING",
+        "observable": false,
+        "unavailable_reason": "PASSIVE_EAVESDROPPING_NOT_OBSERVABLE",
+        "received_attack_samples": 0,
+        "qualified_attack_samples": 0,
+        "detected": false,
+        "confirmed_samples": 0,
+        "defense_opportunities": 0,
+        "blocked_samples": 0,
+        "detection_time_s": null,
+        "detection_delay_s": null
+      }
+    ],
+    "normal_qualified_samples": 6,
+    "false_positive_samples": 0,
+    "false_positive_rate": 0.0,
+    "protective_unverified_drops": 0
+  },
+  "physical_confirmed_samples": 0,
+  "physical_drops": 0,
+  "delivery": {
+    "executed_business_messages": 0,
+    "opaque_delivered_frames": 6
+  },
+  "reports": {
+    "received_count": 0,
+    "first_received_time_s": null,
+    "by_category": {},
+    "records": []
+  },
+  "link_checkpoints": [],
+  "capability_gap": null,
+  "checks": {
+    "passed": true,
+    "items": [
+      {
+        "name": "radio_path_executed",
+        "passed": true,
+        "evidence": 6
+      },
+      {
+        "name": "business_visibility_respected",
+        "passed": true,
+        "evidence": null
+      },
+      {
+        "name": "disabled_rff_has_no_decisions",
+        "passed": true,
+        "evidence": null
+      },
+      {
+        "name": "passive_capture_actually_happened",
+        "passed": true,
+        "evidence": null
+      },
+      {
+        "name": "passive_listener_emitted_no_attack_frames",
+        "passed": true,
+        "evidence": null
+      },
+      {
+        "name": "passive_listener_not_claimed_rff_detection",
+        "passed": true,
+        "evidence": null
+      }
+    ]
+  },
+  "schema_validation": {
+    "valid": true,
+    "errors": [],
+    "warnings": [
+      "RF manifest is empty; no IQ/model claims may be made"
+    ],
+    "counts": {
+      "runs": 1,
+      "events": 358,
+      "labels": 1,
+      "rf_manifest": 0
+    }
+  },
+  "result_path": "PASSIVE_EAVESDROPPING-PHYSICAL_ONLY-seed-1/result.json"
+}

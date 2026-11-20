@@ -1,0 +1,79 @@
+{
+  "error": "TimeoutError: page.waitForFunction: Timeout 30000ms exceeded.",
+  "checks": [],
+  "requests": [
+    {
+      "url": "http://127.0.0.1:4190/",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4190/assets/index-DErfLRdl.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4190/assets/index-DLYiqXi6.css",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4190/assets/OverviewView-BTqoNDKn.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4190/assets/ReportScopeSummary-BZbu1tT5.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4190/assets/ReportScopeSummary-CjgJzpl3.css",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4190/assets/MetricCard-DGPxtgji.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4190/assets/MetricCard-BeO92Oxd.css",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4190/assets/TimeSeriesChart-CLs6t5Z2.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4190/assets/TimeSeriesChart-CUcTS6fv.css",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4190/assets/OverviewView-KI-FaFG_.css",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4190/waypoint-offline/v1/manifest.json",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4190/waypoint-offline/v1/records.json",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4190/waypoint-offline/v1/spoofing.json",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4190/waypoint-offline/v1/fdi.json",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4190/waypoint-offline/v1/dos.json",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4190/waypoint-offline/v1/eavesdropping.json",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4190/waypoint-offline/v1/replay.json",
+      "method": "GET"
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,34 @@
+
+> uav-project@0.0.0 test:presentation
+> node scripts/run-presentation-tests.mjs
+
+✔ east north west south use SVG positive-X nose and inverted Y (0.8157ms)
+✔ HOLD keeps last valid heading; future and other-node samples cannot leak in (17.6669ms)
+✔ never-moved neutral node has a display-only default heading (0.3082ms)
+✔ all role combinations distinguish passive listener from active attacker (0.2156ms)
+✔ event descriptions use dynamic nodes and waypoint fields (0.2428ms)
+✔ operator attribution and accessible role/status descriptions are explicit (0.2243ms)
+✔ browser loader verifies all six original byte streams before accepting 100 records (78.1923ms)
+✔ unchanged numbering does not hide byte tampering: records.json (30.0592ms)
+✔ unchanged numbering does not hide byte tampering: eavesdropping.json (51.9474ms)
+✔ no Web Crypto means explicit failure, never unverified playback (0.3652ms)
+✔ source Run, family ranges and event associations are enforced (36.4471ms)
+✔ matching duplicated record cannot hide wrong emission/frame association (41.7651ms)
+✔ missing phase and duplicate IDs are rejected (0.2951ms)
+✔ all 100 start/end snapshots retain source state and never mutate data (35.7583ms)
+✔ new packet result is not revealed before its receive decision (2.5139ms)
+✔ HOLD and target changes are discrete while normal positions interpolate (0.2596ms)
+✔ spoofing and replay rejected new packets do not erase active old tasks (0.5624ms)
+✔ DoS summary identifies legitimate blocked B and preserved A (0.1924ms)
+✔ Eaves separates operator HOLD from encryption and never gives C to listener (0.1779ms)
+✔ stable full extent includes all waypoint positions and every recorded node (4.9682ms)
+✔ label placement changes only labels, is deterministic and keeps them in viewport (0.5381ms)
+✔ Eaves recovery does not invent new ciphertext capture after listening stops (0.2029ms)
+ℹ tests 22
+ℹ suites 0
+ℹ pass 22
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 503.5903

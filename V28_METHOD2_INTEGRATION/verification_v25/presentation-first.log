@@ -1,0 +1,41 @@
+
+> uav-project@0.0.0 test:presentation
+> node scripts/run-presentation-tests.mjs
+
+✔ east north west south use SVG positive-X nose and inverted Y (0.7176ms)
+✔ HOLD keeps last valid heading; future and other-node samples cannot leak in (0.8854ms)
+✔ never-moved neutral node has a display-only default heading (0.1188ms)
+✔ all role combinations distinguish passive listener from active attacker (0.2126ms)
+✔ event descriptions use dynamic nodes and waypoint fields (0.2187ms)
+✔ operator attribution and accessible role/status descriptions are explicit (0.2073ms)
+✔ browser loader verifies all six original byte streams before accepting 100 records (82.6028ms)
+✔ unchanged numbering does not hide byte tampering: records.json (25.7009ms)
+✔ unchanged numbering does not hide byte tampering: eavesdropping.json (61.6075ms)
+✔ no Web Crypto means explicit failure, never unverified playback (0.3559ms)
+✔ source Run, family ranges and event associations are enforced (40.6855ms)
+✔ matching duplicated record cannot hide wrong emission/frame association (49.3465ms)
+✔ missing phase and duplicate IDs are rejected (0.289ms)
+✔ all 100 start/end snapshots retain source state and never mutate data (41.3595ms)
+✔ new packet result is not revealed before its receive decision (2.7866ms)
+✔ HOLD and target changes are discrete while normal positions interpolate (0.4533ms)
+✔ spoofing and replay rejected new packets do not erase active old tasks (0.8586ms)
+✔ DoS summary identifies legitimate blocked B and paused A at M (V24 revised policy) (0.193ms)
+✔ Eaves separates operator HOLD from encryption and never gives C to listener (0.177ms)
+✔ stable full extent includes all waypoint positions and every recorded node (5.8765ms)
+✔ label placement changes only labels, is deterministic and keeps them in viewport (0.6711ms)
+✔ Eaves recovery does not invent new ciphertext capture after listening stops (0.255ms)
+✔ new demonstration headers never display development identifiers (1.1674ms)
+✔ local glyph size depends only on viewport scale, never proximity (0.4397ms)
+✔ online six second default and choices are independent of offline three second default (0.4285ms)
+✔ phase buttons locate existing records rather than inventing phase state (0.3038ms)
+✔ DoS HOLD display freezes exact M and retains its heading at every attack record (2.0036ms)
+✔ no early DoS release or future B before its true acceptance (0.1827ms)
+✔ interpolation moves up to exact hold boundary and never past M (0.2556ms)
+ℹ tests 29
+ℹ suites 0
+ℹ pass 29
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 540.7806

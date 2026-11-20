@@ -1,0 +1,34 @@
+async function layout(){
+ const p=await newPage(),anchor={A:[150,250],B:[380,80],X:[610,250],C:[380,420]};
+ const distance=(a,b)=>Math.hypot(...a.map((v,i)=>v-b[i]));
+ async function capture(){return p.getByTestId('waypoint-map').evaluate(svg=>({time:Number(svg.dataset.simTime),nodes:[...svg.querySelectorAll('[data-node]')].map(g=>({id:g.dataset.node,source:g.dataset.sourcePositionXyz.split(',').map(Number),point:g.dataset.displayPositionXy.split(',').map(Number),heading:Number(g.querySelector('.drone-glyph').dataset.heading),state:g.dataset.motionState,transform:g.querySelector('.airframe').getAttribute('transform'),size:g.querySelector('.drone-glyph').getBoundingClientRect().width})),trail:svg.querySelector('[data-testid=receiver-trail]').getAttribute('points')}))}
+ const stored=new Map();
+ for(let route=0;route<routes.length;route++){
+  await open(p,routes[route]);const initial=await capture(),config=(await state(p)).config;
+  for(const [role,xy] of [['sender',[90,75]],['attacker',[665,425]],['receiver',[380,250]]])assert(distance(initial.nodes.find(n=>+n.id===config[role]).point,xy)<1e-7);
+  await shot(p,`v26-initial-${route}`);await cluster(p,`v26-fleet-${route}`);
+  const list=route?records.slice((route-1)*20,route*20):records;
+  for(let i=0;i<list.length;i++){
+   await seek(p,i,false);const r=list[i];
+   for(const progress of [0,.25,.5,.75,1]){
+    await p.getByLabel('本条仿真进度').fill(String(progress));const s=await capture(),key=`${r.global_index}-${progress}`;
+    if(stored.has(key))assert.deepEqual(s,stored.get(key),'overview and child schematic mismatch');else stored.set(key,s);
+    for(const n of s.nodes){assert(Math.abs(n.size-40)<.7);assert(!n.transform.includes('scale'));assert(n.point.every(Number.isFinite));if(progress===0)assert.deepEqual(n.source,r.before.nodes[n.id].position);if(progress===1)assert.deepEqual(n.source,r.after.nodes[n.id].position)}
+    const trail=s.trail.trim().split(/\s+/).at(-1).split(',').map(Number),rx=s.nodes.find(n=>+n.id===r.receiver_id);assert(distance(trail,rx.point)<1e-7);
+    if(progress===1&&r.task_status==='COMPLETED')assert(distance(rx.point,anchor[r.new_active_waypoint])<1e-7);
+    if(route&&[0,4,10,11,19].includes(i)&&[0,.5,1].includes(progress))await shot(p,`v26-action-${route}-${i}-${progress}`);
+    checks.push({route,record:r.global_index,progress,...s,result:'PASS'});
+   }
+  }
+  await seek(p,route?10:70,false);await p.getByLabel('本条仿真进度').fill('0.5');const before=await capture();await p.reload();await p.waitForFunction(()=>window.__v25Store()?.verified);await seek(p,route?10:70,false);await p.getByLabel('本条仿真进度').fill('0.5');assert.deepEqual(await capture(),before);
+ }
+ // Exercise the real SVG component at all headings, without altering data or
+ // recorded flight. These screenshots are explicitly isolated icon pose checks.
+ await open(p,'/');
+ for(const angle of [0,45,90,135,180,225,270,315]){
+  await p.locator('[data-node="3"] .drone-glyph').evaluate((svg,angle)=>{let found=false;function walk(v){if(!v||found)return;if(v.component){if(v.component.type.__name==='DroneGlyph'&&v.component.subTree.el===svg){v.component.props.headingDeg=angle;found=true;return}walk(v.component.subTree)}if(Array.isArray(v.children))v.children.forEach(walk)}walk(document.querySelector('#app').__vue_app__._container._vnode);if(!found)throw Error('Glyph component not found')},angle);await p.waitForTimeout(60);
+  const shape=await p.locator('[data-node="3"] .drone-glyph').evaluate(svg=>{const g=svg.querySelector('.airframe'),m=g.transform.baseVal.consolidate().matrix;return {angle:Number(svg.dataset.heading),scale:Math.hypot(m.a,m.b),rotors:[...g.querySelectorAll('.rotor-ring')].map(c=>{const pt=svg.createSVGPoint(),transform=c.parentElement.transform.baseVal.consolidate().matrix;pt.x=transform.e;pt.y=transform.f;const q=pt.matrixTransform(m);return [q.x,q.y,c.r.baseVal.value]})}});
+  assert.equal(shape.angle,angle);assert(Math.abs(shape.scale-1)<1e-9);assert.equal(shape.rotors.length,4);for(const [x,y,r] of shape.rotors){assert(Math.abs(x)+r+1.2<37);assert(Math.abs(y)+r+1.2<37)}await shot(p,`v26-icon-pose-${angle}`);
+ }
+ await p.close();
+}

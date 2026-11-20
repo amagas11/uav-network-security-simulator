@@ -1,0 +1,9 @@
+{
+  "file": "V28_DISPLAY_UPDATE_EVIDENCE.zip",
+  "bytes": 7520464,
+  "members": 77,
+  "sha256": "60846d960650afb8e17915d9886ffc96c2a4da716e3d4549137b90091ffef0c4",
+  "crc": "PASS",
+  "all_member_bytes_checked": 76,
+  "purpose": "review evidence only; current V28 folder is already updated"
+}

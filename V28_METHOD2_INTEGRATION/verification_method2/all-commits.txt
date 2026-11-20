@@ -1,0 +1,507 @@
+commit 94e8f15051ac897da7add4d3ebdd88d2d0c51655
+Author:     amagas11 <147972879+amagas11@users.noreply.github.com>
+AuthorDate: Tue Oct 27 20:31:27 2026 +0800
+Commit:     amagas11 <147972879+amagas11@users.noreply.github.com>
+CommitDate: Tue Oct 27 20:31:27 2026 +0800
+
+    feat: add fixed detection comparisons with causal evidence checks
+
+A	v8_platform/config/detection_comparison_cases.json
+M	v8_platform/dataset/schema.json
+A	v8_platform/docs/detection_comparison_guide.md
+M	v8_platform/docs/detection_modes.md
+M	v8_platform/swarm_sim/domain.py
+M	v8_platform/swarm_sim/runtime.py
+M	v8_platform/swarm_sim/validation.py
+A	v8_platform/tests/test_detection_comparison.py
+A	v8_platform/tools/run_detection_comparison.py
+
+commit eea5491affeaa279a9c908a7ef4fdb92ff31f319
+Author:     amagas11 <147972879+amagas11@users.noreply.github.com>
+AuthorDate: Tue Oct 27 11:26:17 2026 +0800
+Commit:     amagas11 <147972879+amagas11@users.noreply.github.com>
+CommitDate: Tue Oct 27 11:26:17 2026 +0800
+
+    feat: add atomic application and physical detection modes
+
+M	v8_platform/app/app.py
+A	v8_platform/config/detection_modes/application_only.json
+A	v8_platform/config/detection_modes/combined.json
+A	v8_platform/config/detection_modes/physical_only.json
+M	v8_platform/dataset/schema.json
+A	v8_platform/docs/detection_modes.md
+M	v8_platform/swarm_sim/runtime.py
+M	v8_platform/swarm_sim/simulation.py
+M	v8_platform/swarm_sim/validation.py
+A	v8_platform/tests/test_detection_modes.py
+M	v8_platform/tests/test_v1_api.py
+
+commit d953fde4fe207689f886bc5d58f01e9616ac8d07
+Author:     amagas11 <147972879+amagas11@users.noreply.github.com>
+AuthorDate: Mon Oct 26 23:46:38 2026 +0800
+Commit:     amagas11 <147972879+amagas11@users.noreply.github.com>
+CommitDate: Mon Oct 26 23:46:38 2026 +0800
+
+    feat: enforce simulated RFF admission and physical-layer evaluation
+
+M	v8_platform/app/app.py
+M	v8_platform/dataset/schema.json
+A	v8_platform/docs/rff_enforcement_guide.md
+M	v8_platform/docs/rff_observe_only_guide.md
+A	v8_platform/docs/superpowers/plans/2026-10-26-rff-enforcement-implementation.md
+M	v8_platform/swarm_sim/domain.py
+M	v8_platform/swarm_sim/events.py
+M	v8_platform/swarm_sim/reporting.py
+A	v8_platform/swarm_sim/rff_evaluation.py
+A	v8_platform/swarm_sim/rff_policy.py
+M	v8_platform/swarm_sim/runtime.py
+M	v8_platform/swarm_sim/security.py
+M	v8_platform/swarm_sim/simulation.py
+M	v8_platform/swarm_sim/validation.py
+A	v8_platform/tests/acceptance/test_rff_enforcement.py
+M	v8_platform/tests/integration/test_rff_receive_pipeline.py
+A	v8_platform/tests/test_rff_evaluation.py
+A	v8_platform/tests/test_rff_policy.py
+M	v8_platform/tests/test_v1_api.py
+
+commit ec2c437d3b89e4694c0d49e9443867cab57b0832
+Author:     amagas11 <147972879+amagas11@users.noreply.github.com>
+AuthorDate: Wed Oct 21 16:46:38 2026 +0800
+Commit:     amagas11 <147972879+amagas11@users.noreply.github.com>
+CommitDate: Wed Oct 21 16:46:38 2026 +0800
+
+    feat: add simulated RFF observe-only receive pipeline
+
+M	v8_platform/dataset/schema.json
+A	v8_platform/docs/rff_observe_only_guide.md
+M	v8_platform/docs/superpowers/plans/2026-10-19-rff-observe-only-implementation.md
+M	v8_platform/swarm_sim/adapters.py
+M	v8_platform/swarm_sim/domain.py
+M	v8_platform/swarm_sim/events.py
+M	v8_platform/swarm_sim/integrations/person_a/bridge.py
+A	v8_platform/swarm_sim/rff.py
+M	v8_platform/swarm_sim/runtime.py
+M	v8_platform/swarm_sim/simulation.py
+M	v8_platform/swarm_sim/validation.py
+A	v8_platform/tests/acceptance/test_rff_observe_only.py
+A	v8_platform/tests/integration/test_rff_receive_pipeline.py
+A	v8_platform/tests/test_rff_profiles.py
+
+commit 7705298acc7bd72af9d2122f052c02a74352248b
+Author:     amagas11 <147972879+amagas11@users.noreply.github.com>
+AuthorDate: Mon Oct 19 22:26:02 2026 +0800
+Commit:     amagas11 <147972879+amagas11@users.noreply.github.com>
+CommitDate: Mon Oct 19 22:26:02 2026 +0800
+
+    docs: plan RFF observe-only foundation
+
+A	v8_platform/docs/superpowers/plans/2026-10-19-rff-observe-only-implementation.md
+
+commit 294407fae05160b84371200f32c35ba90cc7c21b
+Author:     amagas11 <147972879+amagas11@users.noreply.github.com>
+AuthorDate: Wed Oct 14 11:44:32 2026 +0800
+Commit:     amagas11 <147972879+amagas11@users.noreply.github.com>
+CommitDate: Wed Oct 14 11:44:32 2026 +0800
+
+    docs: design simulated RFF detection layer
+
+A	v8_platform/docs/superpowers/specs/2026-10-14-rff-physical-detection-design.md
+
+commit a36b776e54d0475509d9063c96b4dfe74ad34ba2
+Author:     amagas11 <147972879+amagas11@users.noreply.github.com>
+AuthorDate: Tue Oct 13 22:35:21 2026 +0800
+Commit:     amagas11 <147972879+amagas11@users.noreply.github.com>
+CommitDate: Tue Oct 13 22:35:21 2026 +0800
+
+    revert: restore rate alerts and pre-HMAC filtering
+
+M	v8_platform/app/app.py
+M	v8_platform/dataset/schema.json
+D	"v8_platform/docs/\345\211\215\347\253\257\345\220\214\345\255\246\344\272\244\346\216\245_DoS\351\230\262\345\276\241\345\261\225\347\244\272\344\270\216\346\224\271\351\200\240\345\273\272\350\256\256.md"
+D	v8_platform/swarm_sim/flood_defense.py
+M	v8_platform/swarm_sim/runtime.py
+M	v8_platform/swarm_sim/security.py
+M	v8_platform/swarm_sim/simulation.py
+D	v8_platform/tests/acceptance/test_dos_defense_configuration.py
+M	v8_platform/tests/acceptance/test_v20_revised_detection_scope.py
+D	v8_platform/tests/integration/test_dos_layered_rate_limiting.py
+D	v8_platform/tests/integration/test_dos_recovery_and_observation.py
+D	v8_platform/tests/test_flood_defense.py
+M	v8_platform/tests/test_v1_data_interfaces.py
+M	v8_platform/tools/package_person_a_final.py
+
+commit c43b47cebfbf9104ff2a11546cc3c37912d01c53
+Merge: c13b608 0cdaa41
+Author:     amagas11 <147972879+amagas11@users.noreply.github.com>
+AuthorDate: Mon Oct 12 22:40:45 2026 +0800
+Commit:     amagas11 <147972879+amagas11@users.noreply.github.com>
+CommitDate: Mon Oct 12 22:40:45 2026 +0800
+
+    chore: merge GitHub repository initialization
+
+commit c13b608d421529d88d76586d648131a3ec94c0b8
+Author:     amagas11 <147972879+amagas11@users.noreply.github.com>
+AuthorDate: Mon Oct 12 22:32:09 2026 +0800
+Commit:     amagas11 <147972879+amagas11@users.noreply.github.com>
+CommitDate: Mon Oct 12 22:32:09 2026 +0800
+
+    chore: initialize V21 final baseline
+
+A	.gitattributes
+A	.gitignore
+A	FINAL_DELIVERY_SUMMARY.md
+A	GIT_TEAM_WORKFLOW.md
+A	PACKET_COUNTER_DEFINITIONS.md
+A	PORTABLE_PATH_MAP.json
+A	README.md
+A	README_INTEGRATION.md
+A	SCENARIO_TIME_AND_PACKET_RULES.md
+A	SOURCE_MANIFEST_V21_FINAL.json
+A	START_V21_FINAL.md
+A	audit/SCENARIO_REQUESTS.json
+A	history/docs/README_V20_FINAL.md
+A	history/docs/REFINED_SCIENTIFIC_RULES_V18.md
+A	history/docs/SOURCE_MANIFEST_V20_FINAL_REVISED.json
+A	history/docs/START_V17.md
+A	history/docs/START_V18.md
+A	history/docs/START_V18_REFINED.md
+A	history/docs/START_V19.md
+A	history/docs/START_V20.md
+A	history/docs/START_V20_FINAL.md
+A	history/docs/START_V20_FINAL_REVISED.md
+A	history/docs/START_V21.md
+A	history/manifests/PACKAGE_MANIFEST_V16.json
+A	history/manifests/README.md
+A	history/manifests/SOURCE_MANIFEST_SHA256.json
+A	history/manifests/SOURCE_MANIFEST_V18_REFINED.json
+A	history/manifests/SOURCE_MANIFEST_V20_FINAL.json
+A	history/manifests/SOURCE_MANIFEST_V21.json
+A	person_a_crypto/upstream/crypto/README.md
+A	person_a_crypto/upstream/crypto/__init__.py
+A	person_a_crypto/upstream/crypto/aead.py
+A	person_a_crypto/upstream/crypto/credentials.py
+A	person_a_crypto/upstream/crypto/identity.py
+A	person_a_crypto/upstream/crypto/key_provider.py
+A	person_a_crypto/upstream/crypto/observations.py
+A	person_a_crypto/upstream/crypto/skg.py
+A	person_a_crypto/upstream/crypto/test_vectors.json
+A	person_a_crypto/upstream/crypto/types.py
+A	person_a_crypto/upstream/docs/person_a/A1_B_required_wireless_observations.md
+A	person_a_crypto/upstream/docs/person_a/A1_observation_crypto_interface.md
+A	person_a_crypto/upstream/pytest.ini
+A	person_a_crypto/upstream/readme.md
+A	person_a_crypto/upstream/requirements-crypto.txt
+A	person_a_crypto/upstream/tests/test_aead.py
+A	person_a_crypto/upstream/tests/test_credentials.py
+A	person_a_crypto/upstream/tests/test_identity.py
+A	person_a_crypto/upstream/tests/test_key_provider.py
+A	person_a_crypto/upstream/tests/test_skg.py
+A	person_a_crypto/upstream/tests/test_skg_eve.py
+A	person_a_crypto/upstream/tests/test_vectors.py
+A	v8_platform/.gitignore
+A	v8_platform/A_B_wireless_observation_fields.md
+A	v8_platform/Detector/Defense.py
+A	v8_platform/Detector/Detector.py
+A	v8_platform/Detector/__init__.py
+A	v8_platform/Manager/__init__.py
+A	v8_platform/Manager/simulationmanager.py
+A	v8_platform/NRChannel/NRChannel.py
+A	v8_platform/NRChannel/__init__.py
+A	v8_platform/NRChannel/calc_uav_channel.m
+A	v8_platform/UAV-project/UAV-project/.editorconfig
+A	v8_platform/UAV-project/UAV-project/README.md
+A	v8_platform/UAV-project/UAV-project/env.d.ts
+A	v8_platform/UAV-project/UAV-project/eslint.config.ts
+A	v8_platform/UAV-project/UAV-project/index.html
+A	v8_platform/UAV-project/UAV-project/package-lock.json
+A	v8_platform/UAV-project/UAV-project/package.json
+A	v8_platform/UAV-project/UAV-project/public/favicon.ico
+A	v8_platform/UAV-project/UAV-project/public/models/main.glb
+A	v8_platform/UAV-project/UAV-project/scripts/fixtures/presentation-api.mjs
+A	v8_platform/UAV-project/UAV-project/scripts/verify-data-truth.mjs
+A	v8_platform/UAV-project/UAV-project/scripts/verify-final-closure.mjs
+A	v8_platform/UAV-project/UAV-project/scripts/verify-presentation.mjs
+A	v8_platform/UAV-project/UAV-project/scripts/verify-refined.mjs
+A	v8_platform/UAV-project/UAV-project/scripts/verify-v17-schedules.mjs
+A	v8_platform/UAV-project/UAV-project/scripts/verify-v19.mjs
+A	v8_platform/UAV-project/UAV-project/scripts/verify-v20-final.mjs
+A	v8_platform/UAV-project/UAV-project/scripts/verify-v20-revised.mjs
+A	v8_platform/UAV-project/UAV-project/scripts/verify-v20.mjs
+A	v8_platform/UAV-project/UAV-project/scripts/verify-v21-final.mjs
+A	v8_platform/UAV-project/UAV-project/scripts/verify-v21.mjs
+A	v8_platform/UAV-project/UAV-project/src/App.vue
+A	v8_platform/UAV-project/UAV-project/src/api/index.ts
+A	v8_platform/UAV-project/UAV-project/src/assets/main.css
+A	v8_platform/UAV-project/UAV-project/src/components/Assessment.vue
+A	v8_platform/UAV-project/UAV-project/src/components/AttackControl.vue
+A	v8_platform/UAV-project/UAV-project/src/components/Dashboard.vue
+A	v8_platform/UAV-project/UAV-project/src/components/Header.vue
+A	v8_platform/UAV-project/UAV-project/src/components/Main.vue
+A	v8_platform/UAV-project/UAV-project/src/components/Map.vue
+A	v8_platform/UAV-project/UAV-project/src/components/charts/BarChart.vue
+A	v8_platform/UAV-project/UAV-project/src/components/charts/LineChart.vue
+A	v8_platform/UAV-project/UAV-project/src/components/charts/NetworkTopology.vue
+A	v8_platform/UAV-project/UAV-project/src/components/charts/TimeSeriesChart.vue
+A	v8_platform/UAV-project/UAV-project/src/components/common/AttackEvaluationPanel.vue
+A	v8_platform/UAV-project/UAV-project/src/components/common/EventTable.vue
+A	v8_platform/UAV-project/UAV-project/src/components/common/MetricCard.vue
+A	v8_platform/UAV-project/UAV-project/src/components/common/NoticeBanner.vue
+A	v8_platform/UAV-project/UAV-project/src/components/common/PacketStatistics.vue
+A	v8_platform/UAV-project/UAV-project/src/components/common/PageHeader.vue
+A	v8_platform/UAV-project/UAV-project/src/components/common/ReportScopeSummary.vue
+A	v8_platform/UAV-project/UAV-project/src/components/common/RunControls.vue
+A	v8_platform/UAV-project/UAV-project/src/components/common/ScenarioContextNotice.vue
+A	v8_platform/UAV-project/UAV-project/src/components/common/ScenarioGlyph.vue
+A	v8_platform/UAV-project/UAV-project/src/components/common/Sidebar.vue
+A	v8_platform/UAV-project/UAV-project/src/components/common/StageStepper.vue
+A	v8_platform/UAV-project/UAV-project/src/components/common/StatusBadge.vue
+A	v8_platform/UAV-project/UAV-project/src/components/common/TopBar.vue
+A	v8_platform/UAV-project/UAV-project/src/components/icons/AssessmentIcon.vue
+A	v8_platform/UAV-project/UAV-project/src/components/icons/AttackControlIcon.vue
+A	v8_platform/UAV-project/UAV-project/src/components/icons/AttackIcon.vue
+A	v8_platform/UAV-project/UAV-project/src/components/icons/DdosIcon.vue
+A	v8_platform/UAV-project/UAV-project/src/components/icons/DefenseIcon.vue
+A	v8_platform/UAV-project/UAV-project/src/components/icons/FallIcon.vue
+A	v8_platform/UAV-project/UAV-project/src/components/icons/FdiIcon.vue
+A	v8_platform/UAV-project/UAV-project/src/components/icons/MapIcon.vue
+A	v8_platform/UAV-project/UAV-project/src/components/icons/PacketIcon.vue
+A	v8_platform/UAV-project/UAV-project/src/components/icons/ReplayIcon.vue
+A	v8_platform/UAV-project/UAV-project/src/components/icons/RiseIcon.vue
+A	v8_platform/UAV-project/UAV-project/src/components/icons/SniffIcon.vue
+A	v8_platform/UAV-project/UAV-project/src/components/icons/SuccessIcon.vue
+A	v8_platform/UAV-project/UAV-project/src/components/icons/UAVIcon.vue
+A	v8_platform/UAV-project/UAV-project/src/components/security/ApplicationHmacCard.vue
+A	v8_platform/UAV-project/UAV-project/src/components/topology/ScenarioTopology.vue
+A	v8_platform/UAV-project/UAV-project/src/components/topology/TopologyNode.vue
+A	v8_platform/UAV-project/UAV-project/src/config/scenarios.ts
+A	v8_platform/UAV-project/UAV-project/src/config/topologyLayouts.ts
+A	v8_platform/UAV-project/UAV-project/src/config/topologySemantics.ts
+A	v8_platform/UAV-project/UAV-project/src/layouts/AppShell.vue
+A	v8_platform/UAV-project/UAV-project/src/main.ts
+A	v8_platform/UAV-project/UAV-project/src/router/index.ts
+A	v8_platform/UAV-project/UAV-project/src/stores/counter.ts
+A	v8_platform/UAV-project/UAV-project/src/stores/simulation.ts
+A	v8_platform/UAV-project/UAV-project/src/utils/dosPresentation.ts
+A	v8_platform/UAV-project/UAV-project/src/utils/eavesStage.ts
+A	v8_platform/UAV-project/UAV-project/src/utils/evaluationPresentation.ts
+A	v8_platform/UAV-project/UAV-project/src/utils/fdiEvidence.ts
+A	v8_platform/UAV-project/UAV-project/src/utils/messageEvidence.ts
+A	v8_platform/UAV-project/UAV-project/src/utils/reportScope.ts
+A	v8_platform/UAV-project/UAV-project/src/utils/reportSeries.ts
+A	v8_platform/UAV-project/UAV-project/src/utils/runtimeCounters.ts
+A	v8_platform/UAV-project/UAV-project/src/utils/runtimeFormat.ts
+A	v8_platform/UAV-project/UAV-project/src/utils/topologyGeometry.ts
+A	v8_platform/UAV-project/UAV-project/src/views/HomeView.vue
+A	v8_platform/UAV-project/UAV-project/src/views/OverviewView.vue
+A	v8_platform/UAV-project/UAV-project/src/views/attacks/DosView.vue
+A	v8_platform/UAV-project/UAV-project/src/views/attacks/EavesdroppingView.vue
+A	v8_platform/UAV-project/UAV-project/src/views/attacks/FdiView.vue
+A	v8_platform/UAV-project/UAV-project/src/views/attacks/ReplayView.vue
+A	v8_platform/UAV-project/UAV-project/src/views/attacks/SpoofingView.vue
+A	v8_platform/UAV-project/UAV-project/tsconfig.app.json
+A	v8_platform/UAV-project/UAV-project/tsconfig.json
+A	v8_platform/UAV-project/UAV-project/tsconfig.node.json
+A	v8_platform/UAV-project/UAV-project/vite.config.ts
+A	v8_platform/UAVNode/UAVNode.py
+A	v8_platform/UAVNode/__init__.py
+A	v8_platform/UAV_frontend_deployment.md
+A	v8_platform/__init__.py
+A	v8_platform/app/__init__.py
+A	v8_platform/app/app.py
+A	v8_platform/attack/AttackBase.py
+A	v8_platform/attack/DoSAttack.py
+A	v8_platform/attack/EavesdroppingAttack.py
+A	v8_platform/attack/FDIAttack.py
+A	v8_platform/attack/ReplayAttack.py
+A	v8_platform/attack/SpoofingAttack.py
+A	v8_platform/attack/__init__.py
+A	v8_platform/c_requirements.md
+A	v8_platform/config/calibration_baseline.json
+A	v8_platform/dataset/schema.json
+A	v8_platform/delivery_manifest.md
+A	v8_platform/docs/a_integration_interface.md
+A	v8_platform/docs/c_final_training_contract.md
+A	v8_platform/docs/c_integration_interface.md
+A	v8_platform/docs/calibration_runtime_semantics.md
+A	v8_platform/docs/data_schema_v1.md
+A	v8_platform/docs/final_completion_boundary.md
+A	v8_platform/docs/final_scenario_mechanism_matrix.md
+A	v8_platform/docs/final_status_report.md
+A	v8_platform/docs/frontend_formal_demo.md
+A	v8_platform/docs/implementation_plan_v1.md
+A	v8_platform/docs/legacy_dataset_policy.md
+A	v8_platform/docs/migration_notes.md
+A	v8_platform/docs/person_a_change_requests.md
+A	v8_platform/docs/person_a_crypto_integration.md
+A	v8_platform/docs/person_a_final_integration_polish.md
+A	v8_platform/docs/person_a_integration_gap_analysis.md
+A	v8_platform/docs/person_a_integration_test_report.md
+A	v8_platform/docs/person_a_security_runtime_semantics.md
+A	v8_platform/docs/person_a_skg_closure_patch.md
+A	v8_platform/docs/platform_architecture_v1.md
+A	v8_platform/docs/platform_gap_analysis.md
+A	v8_platform/docs/requirement_traceability_matrix.md
+A	v8_platform/docs/requirements_conflicts.md
+A	v8_platform/docs/runtime_dependency_integration.md
+A	v8_platform/docs/schema_contract_for_C.md
+A	v8_platform/docs/schema_version_decision.md
+A	v8_platform/docs/schema_version_decision_v5.md
+A	v8_platform/docs/schema_version_decision_v6.md
+A	v8_platform/docs/schema_version_decision_v7.md
+A	v8_platform/docs/test_report.md
+A	v8_platform/docs/v10_five_attack_hmac_closure.md
+A	v8_platform/docs/v11_remaining_closure.md
+A	v8_platform/docs/v1_second_round_fix_plan.md
+A	v8_platform/docs/v3_final_convergence_plan.md
+A	v8_platform/docs/v4_semantic_convergence_plan.md
+A	v8_platform/docs/v5_final_semantic_freeze_plan.md
+A	v8_platform/docs/v6_exhaustive_requirement_audit.md
+A	v8_platform/docs/v6_final_closure_patch.md
+A	v8_platform/docs/v6_final_closure_plan.md
+A	v8_platform/docs/v7_final_functional_closure.md
+A	"v8_platform/docs/\345\211\215\347\253\257\345\220\214\345\255\246\344\272\244\346\216\245_DoS\351\230\262\345\276\241\345\261\225\347\244\272\344\270\216\346\224\271\351\200\240\345\273\272\350\256\256.md"
+A	v8_platform/main.py
+A	v8_platform/network/Metrics.py
+A	v8_platform/network/NRLatencyModel.py
+A	v8_platform/network/NRThroughputModel.py
+A	v8_platform/network/__init__.py
+A	v8_platform/network/network.py
+A	v8_platform/pyproject.toml
+A	v8_platform/readme.md
+A	v8_platform/schema_3_2_example_dataset/events.jsonl
+A	v8_platform/schema_3_2_example_dataset/labels.jsonl
+A	v8_platform/schema_3_2_example_dataset/rf_manifest.jsonl
+A	v8_platform/schema_3_2_example_dataset/runs.jsonl
+A	v8_platform/schema_3_2_example_dataset/schema.json
+A	v8_platform/swarm_sim/__init__.py
+A	v8_platform/swarm_sim/adapters.py
+A	v8_platform/swarm_sim/application_auth.py
+A	v8_platform/swarm_sim/attacks.py
+A	v8_platform/swarm_sim/calibration.py
+A	v8_platform/swarm_sim/csi.py
+A	v8_platform/swarm_sim/dataset.py
+A	v8_platform/swarm_sim/decision.py
+A	v8_platform/swarm_sim/demo_budget.py
+A	v8_platform/swarm_sim/dispatch.py
+A	v8_platform/swarm_sim/domain.py
+A	v8_platform/swarm_sim/dos_target_evaluation.py
+A	v8_platform/swarm_sim/evaluation.py
+A	v8_platform/swarm_sim/events.py
+A	v8_platform/swarm_sim/factory.py
+A	v8_platform/swarm_sim/flood_defense.py
+A	v8_platform/swarm_sim/integrations/__init__.py
+A	v8_platform/swarm_sim/integrations/person_a/__init__.py
+A	v8_platform/swarm_sim/integrations/person_a/bridge.py
+A	v8_platform/swarm_sim/integrations/person_a/leakage.py
+A	v8_platform/swarm_sim/leakage.py
+A	v8_platform/swarm_sim/mission.py
+A	v8_platform/swarm_sim/model_runtime.py
+A	v8_platform/swarm_sim/network.py
+A	v8_platform/swarm_sim/normal.py
+A	v8_platform/swarm_sim/packet_accounting.py
+A	v8_platform/swarm_sim/packets.py
+A	v8_platform/swarm_sim/phy.py
+A	v8_platform/swarm_sim/probe.py
+A	v8_platform/swarm_sim/receiver_observations.py
+A	v8_platform/swarm_sim/redundancy.py
+A	v8_platform/swarm_sim/reporting.py
+A	v8_platform/swarm_sim/rl.py
+A	v8_platform/swarm_sim/runtime.py
+A	v8_platform/swarm_sim/scenario.py
+A	v8_platform/swarm_sim/scenario_validation.py
+A	v8_platform/swarm_sim/security.py
+A	v8_platform/swarm_sim/simulation.py
+A	v8_platform/swarm_sim/telemetry_measurement.py
+A	v8_platform/swarm_sim/terminal.py
+A	v8_platform/swarm_sim/traffic.py
+A	v8_platform/swarm_sim/validation.py
+A	v8_platform/tests/__init__.py
+A	v8_platform/tests/acceptance/__init__.py
+A	v8_platform/tests/acceptance/test_all_scenarios_dataset_v4.py
+A	v8_platform/tests/acceptance/test_c_data_acceptance_v3.py
+A	v8_platform/tests/acceptance/test_c_final_training_gate_v5.py
+A	v8_platform/tests/acceptance/test_c_formal_training_gate_v4.py
+A	v8_platform/tests/acceptance/test_calibration_pipeline_final.py
+A	v8_platform/tests/acceptance/test_dos_defense_configuration.py
+A	v8_platform/tests/acceptance/test_eavesdropping_three_way_final.py
+A	v8_platform/tests/acceptance/test_final_scenario_matrix_v5.py
+A	v8_platform/tests/acceptance/test_final_scenario_mechanism_matrix_v6.py
+A	v8_platform/tests/acceptance/test_hard_negative_pairs_v5.py
+A	v8_platform/tests/acceptance/test_model_fault_tolerance_final.py
+A	v8_platform/tests/acceptance/test_model_reporting_final.py
+A	v8_platform/tests/acceptance/test_rl_plaintext_protection_risk_final.py
+A	v8_platform/tests/acceptance/test_schema_migration_final.py
+A	v8_platform/tests/acceptance/test_v10_application_hmac_semantics.py
+A	v8_platform/tests/acceptance/test_v11_remaining_closure.py
+A	v8_platform/tests/acceptance/test_v12_final_demo_polish.py
+A	v8_platform/tests/acceptance/test_v13_final_presentation_evidence.py
+A	v8_platform/tests/acceptance/test_v17_packet_accounting.py
+A	v8_platform/tests/acceptance/test_v18_causal.py
+A	v8_platform/tests/acceptance/test_v18_refined.py
+A	v8_platform/tests/acceptance/test_v19_onpath.py
+A	v8_platform/tests/acceptance/test_v19_sets.py
+A	v8_platform/tests/acceptance/test_v20_fdi_copies.py
+A	v8_platform/tests/acceptance/test_v20_final_scopes.py
+A	v8_platform/tests/acceptance/test_v20_revised_detection_scope.py
+A	v8_platform/tests/acceptance/test_v4_evaluator_scope.py
+A	v8_platform/tests/acceptance/test_v5_combination_semantics.py
+A	v8_platform/tests/acceptance/test_v6_entrypoint_parity.py
+A	v8_platform/tests/acceptance/test_v6_final_combination_audit.py
+A	v8_platform/tests/acceptance/test_v7_calibration_runtime.py
+A	v8_platform/tests/acceptance/test_v7_runtime_dependencies.py
+A	v8_platform/tests/integration/person_a/__init__.py
+A	v8_platform/tests/integration/person_a/conftest.py
+A	v8_platform/tests/integration/person_a/test_aead_and_skg.py
+A	v8_platform/tests/integration/person_a/test_factory_dataset_contract.py
+A	v8_platform/tests/integration/person_a/test_package_portability.py
+A	v8_platform/tests/integration/person_a/test_security_combinations.py
+A	v8_platform/tests/integration/person_a/test_skg_closure.py
+A	v8_platform/tests/integration/person_a/test_skg_final_polish.py
+A	v8_platform/tests/integration/test_dos_layered_rate_limiting.py
+A	v8_platform/tests/integration/test_dos_recovery_and_observation.py
+A	v8_platform/tests/regression/__init__.py
+A	v8_platform/tests/regression/test_v2_audit_regressions.py
+A	v8_platform/tests/regression/test_v3_audit_regressions.py
+A	v8_platform/tests/regression/test_v4_audit_regressions.py
+A	v8_platform/tests/regression/test_v5_freeze_audit_regressions.py
+A	v8_platform/tests/test_csi_channel.py
+A	v8_platform/tests/test_csi_skg.py
+A	v8_platform/tests/test_flood_defense.py
+A	v8_platform/tests/test_nr_channel_model.py
+A	v8_platform/tests/test_traffic_model.py
+A	v8_platform/tests/test_v1_api.py
+A	v8_platform/tests/test_v1_attacks_security.py
+A	v8_platform/tests/test_v1_core.py
+A	v8_platform/tests/test_v1_data_interfaces.py
+A	v8_platform/tests/test_v1_second_round_contracts.py
+A	v8_platform/tests/test_v1_second_round_replay_fdi.py
+A	v8_platform/tests/test_v1_second_round_reporting_e2e.py
+A	v8_platform/tests/test_v1_second_round_rl_evaluation.py
+A	v8_platform/tests/test_v1_second_round_runtime_integration.py
+A	v8_platform/tests/test_v1_second_round_topology.py
+A	v8_platform/tests/test_v1_second_round_traffic_normal.py
+A	v8_platform/tests/test_v21_evaluation_compatibility.py
+A	v8_platform/tests/test_v21_final_harm_availability.py
+A	v8_platform/tests/test_v21_target_evaluation.py
+A	v8_platform/tests/test_v4_model_decision.py
+A	v8_platform/tests/test_v4_traffic_gap_semantics.py
+A	v8_platform/tools/__init__.py
+A	v8_platform/tools/calculate_signature.py
+A	v8_platform/tools/estimate_packet_size_bytes.py
+A	v8_platform/tools/migrate_dataset.py
+A	v8_platform/tools/package_person_a_final.py
+A	v8_platform/tools/packet_generate.py
+A	v8_platform/tools/run_experiment.py
+A	v8_platform/tools/traffic_model.py
+A	v8_platform/tools/validate_dataset.py
+A	v8_platform/work_assignment.md
+
+commit 0cdaa41b780bc6e56513f7a6d67476685bd2ea55
+Author:     amagas11 <147972879+amagas11@users.noreply.github.com>
+AuthorDate: Mon Oct 12 21:42:35 2026 +0800
+Commit:     GitHub <noreply@github.com>
+CommitDate: Mon Oct 12 21:42:35 2026 +0800
+
+    Initial commit
+
+A	README.md

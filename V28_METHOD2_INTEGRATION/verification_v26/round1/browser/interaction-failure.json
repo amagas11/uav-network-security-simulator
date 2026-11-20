@@ -1,0 +1,79 @@
+{
+  "error": "AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert(Math.abs(size-40)<.7)\n",
+  "checks": [],
+  "requests": [
+    {
+      "url": "http://127.0.0.1:4192/",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4192/assets/index-7R6Ivb6W.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4192/assets/index-DLYiqXi6.css",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4192/assets/OverviewView-CMwNE_L4.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4192/assets/ReportScopeSummary-Det4_iwz.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4192/assets/ReportScopeSummary-0wdnKayW.css",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4192/assets/MetricCard-D9ms1pgh.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4192/assets/MetricCard-BeO92Oxd.css",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4192/assets/TimeSeriesChart-DgwlBugH.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4192/assets/TimeSeriesChart-CUcTS6fv.css",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4192/assets/OverviewView-KI-FaFG_.css",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4192/waypoint-offline/v1/manifest.json",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4192/waypoint-offline/v1/records.json",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4192/waypoint-offline/v1/spoofing.json",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4192/waypoint-offline/v1/fdi.json",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4192/waypoint-offline/v1/dos.json",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4192/waypoint-offline/v1/eavesdropping.json",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4192/waypoint-offline/v1/replay.json",
+      "method": "GET"
+    }
+  ],
+  "errors": []
+}

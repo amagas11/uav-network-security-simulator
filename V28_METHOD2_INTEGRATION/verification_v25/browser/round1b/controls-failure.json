@@ -1,0 +1,115 @@
+{
+  "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n44 !== 0\n",
+  "checks": [],
+  "requests": [
+    {
+      "url": "http://127.0.0.1:4190/",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4190/assets/index-ROPDIEzt.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4190/assets/index-DLYiqXi6.css",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4190/assets/OverviewView-CTHzrGSX.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4190/assets/ReportScopeSummary-j9r3PkuC.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4190/assets/ReportScopeSummary-6hULAY9P.css",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4190/assets/MetricCard-CWoqihGp.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4190/assets/MetricCard-BeO92Oxd.css",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4190/assets/TimeSeriesChart-CU0EBVh-.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4190/assets/TimeSeriesChart-CUcTS6fv.css",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4190/assets/OverviewView-KI-FaFG_.css",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4190/waypoint-offline/v1/manifest.json",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4190/waypoint-offline/v1/records.json",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4190/waypoint-offline/v1/spoofing.json",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4190/waypoint-offline/v1/fdi.json",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4190/waypoint-offline/v1/dos.json",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4190/waypoint-offline/v1/eavesdropping.json",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4190/waypoint-offline/v1/replay.json",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4190/assets/SpoofingView-C-njhlb0.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4190/assets/ScenarioContextNotice.vue_vue_type_script_setup_true_lang-Bc2yrj4w.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4190/assets/ScenarioContextNotice-CG9kv20S.css",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4190/assets/AttackEvaluationPanel-Btia8NMq.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4190/assets/AttackEvaluationPanel-zyIVIGnv.css",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4190/assets/ApplicationHmacCard-DayQFFqy.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4190/assets/ApplicationHmacCard-DGZUMMVS.css",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4190/assets/reportSeries-BlfVwXKs.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4190/assets/SpoofingView-BMeJD1gv.css",
+      "method": "GET"
+    }
+  ],
+  "errors": []
+}

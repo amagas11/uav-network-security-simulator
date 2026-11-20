@@ -1,0 +1,38 @@
+{
+  "result": "PASS",
+  "historical_directories_exact": {
+    "无人机网络攻防仿真平台_V21_FINAL": 18500,
+    "V21_FINAL_WAYPOINT_OFFLINE100": 11761,
+    "V22_EAVES_OPERATOR_HOLD_FIX": 12109,
+    "V22_1_UAV_ICON_ROLE_DISPLAY_FIX": 12209
+  },
+  "historical_zips": {
+    "无人机网络攻防仿真平台_V21_FINAL.zip": "46927a95a786b0c1f77f06d4ad837e113f0bf4672c0a892ac19f3b1937b8e871",
+    "无人机网络攻防仿真平台_V22.zip": "668e4d070526e1d67c9e8bc5a4354a8d79f789b27c74189b9ec7e8b811087da5",
+    "无人机网络攻防仿真平台_V22.1.zip": "9d5af6579da8e3eac6adcac870381907ded3b0a860875a3f37394e785e6f69e4",
+    "无人机网络攻防仿真平台_V22.1.1.zip": "b141fd6cc16f6d84ad4eb12227754dceafb1d915405ecaab1d476c4826220a85"
+  },
+  "backend_and_tests_unchanged": true,
+  "offline_files_byte_identical": {
+    "v8_platform/UAV-project/UAV-project/public/waypoint-offline/v1/dos.json": "124219b1e0d2dc74f68935f61f038100aafd2559f12c3d8f90c19f2ea3807834",
+    "v8_platform/UAV-project/UAV-project/public/waypoint-offline/v1/eavesdropping.json": "bc4923224c8dd8b902c740fc592bc3c768382fcf6b3402ede3ab2baffd3f2fca",
+    "v8_platform/UAV-project/UAV-project/public/waypoint-offline/v1/fdi.json": "fb182b86778f61f795dd096921e1155f6dbd27b8b6528d031ea8ed7ccf6202a8",
+    "v8_platform/UAV-project/UAV-project/public/waypoint-offline/v1/manifest.json": "6e41ea3b21d27867fdde5b11eceb924f8d2819b7d702a6361950c6dfb68418fd",
+    "v8_platform/UAV-project/UAV-project/public/waypoint-offline/v1/records.json": "cc9a7da9507feed8cef8248dfe940c57106d338e7a88581b580be76c40506756",
+    "v8_platform/UAV-project/UAV-project/public/waypoint-offline/v1/replay.json": "fcd8a36bab3bb6807ad2b9e1917530cd2cbf0e26532fea9d2e56182c2409120d",
+    "v8_platform/UAV-project/UAV-project/public/waypoint-offline/v1/spoofing.json": "ce70b40183f7b563b97856ec5347f42026f6c85cc188c92d1f1b906c6d95030e"
+  },
+  "changed_baseline_files": [
+    "README.md",
+    "START_WAYPOINT_OFFLINE100.md",
+    "v8_platform/UAV-project/UAV-project/package.json",
+    "v8_platform/UAV-project/UAV-project/src/components/common/WaypointDetails.vue",
+    "v8_platform/UAV-project/UAV-project/src/components/topology/WaypointMap.vue",
+    "v8_platform/UAV-project/UAV-project/src/components/WaypointOnline.vue",
+    "v8_platform/UAV-project/UAV-project/src/layouts/AppShell.vue",
+    "v8_platform/UAV-project/UAV-project/src/stores/offlinePlayback.ts",
+    "v8_platform/UAV-project/UAV-project/src/types/waypoint.ts",
+    "v8_platform/UAV-project/UAV-project/src/views/WaypointOverview.vue"
+  ],
+  "deleted_baseline_files": []
+}

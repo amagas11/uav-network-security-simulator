@@ -1,0 +1,141 @@
+['C:\\Users\\75674\\AppData\\Local\\Programs\\Python\\Python313\\python.exe', 'tools/audit_replay_semantics.py']
+D:\PhD\项目\基础科研项目\无人机网络攻防仿真平台\V26_FINAL_PRESENTATION_LAYOUT\v8_platform
+{
+  "result": "PASS",
+  "model": "FULL_SIMULATOR_FRAME_BYTE_IDENTICAL_REPLAY_WITH_SEPARATE_EMISSION",
+  "boundary": "No separately serialized application packet or real L2 re-encapsulation. Application fields hash is a canonical projection; MAC-input hash is the actual authentication input.",
+  "records": [
+    {
+      "global_index": 85,
+      "original_frame_ref": "wp-replay-c9a501819aaa-frame-000004",
+      "emission_id": "wp-replay-c9a501819aaa-emission-000061",
+      "arrival_event_id": "wp-replay-c9a501819aaa-ev-000063",
+      "actual_sender_id": 2,
+      "receiver_id": 3,
+      "original_frame_link_sender_id": 1,
+      "original_frame_route": [
+        1,
+        3
+      ],
+      "original_wire_sha256": "82166f41c9f10898a3930e7be37af9a5eda4cec6d041caf6d4c3b12012dfa8db",
+      "replay_wire_sha256": "82166f41c9f10898a3930e7be37af9a5eda4cec6d041caf6d4c3b12012dfa8db",
+      "original_application_fields_sha256": "3bc3fb2a09f27c6e76a5dae112f3f5dedfeb257819bd927b2d4ea781aa6eb260",
+      "replay_application_fields_sha256": "3bc3fb2a09f27c6e76a5dae112f3f5dedfeb257819bd927b2d4ea781aa6eb260",
+      "original_mac_input_sha256": "985fc585deeffd9e7f5769ea995b9573a9cab750f594ad9f6857140000bd2ac6",
+      "replay_mac_input_sha256": "985fc585deeffd9e7f5769ea995b9573a9cab750f594ad9f6857140000bd2ac6",
+      "hmac": "PASS",
+      "freshness": "DUPLICATE",
+      "receive_status": "ACCEPTED"
+    },
+    {
+      "global_index": 87,
+      "original_frame_ref": "wp-replay-c9a501819aaa-frame-000004",
+      "emission_id": "wp-replay-c9a501819aaa-emission-000083",
+      "arrival_event_id": "wp-replay-c9a501819aaa-ev-000085",
+      "actual_sender_id": 2,
+      "receiver_id": 3,
+      "original_frame_link_sender_id": 1,
+      "original_frame_route": [
+        1,
+        3
+      ],
+      "original_wire_sha256": "82166f41c9f10898a3930e7be37af9a5eda4cec6d041caf6d4c3b12012dfa8db",
+      "replay_wire_sha256": "82166f41c9f10898a3930e7be37af9a5eda4cec6d041caf6d4c3b12012dfa8db",
+      "original_application_fields_sha256": "3bc3fb2a09f27c6e76a5dae112f3f5dedfeb257819bd927b2d4ea781aa6eb260",
+      "replay_application_fields_sha256": "3bc3fb2a09f27c6e76a5dae112f3f5dedfeb257819bd927b2d4ea781aa6eb260",
+      "original_mac_input_sha256": "985fc585deeffd9e7f5769ea995b9573a9cab750f594ad9f6857140000bd2ac6",
+      "replay_mac_input_sha256": "985fc585deeffd9e7f5769ea995b9573a9cab750f594ad9f6857140000bd2ac6",
+      "hmac": "PASS",
+      "freshness": "DUPLICATE",
+      "receive_status": "ACCEPTED"
+    },
+    {
+      "global_index": 89,
+      "original_frame_ref": "wp-replay-c9a501819aaa-frame-000004",
+      "emission_id": "wp-replay-c9a501819aaa-emission-000105",
+      "arrival_event_id": "wp-replay-c9a501819aaa-ev-000107",
+      "actual_sender_id": 2,
+      "receiver_id": 3,
+      "original_frame_link_sender_id": 1,
+      "original_frame_route": [
+        1,
+        3
+      ],
+      "original_wire_sha256": "82166f41c9f10898a3930e7be37af9a5eda4cec6d041caf6d4c3b12012dfa8db",
+      "replay_wire_sha256": "82166f41c9f10898a3930e7be37af9a5eda4cec6d041caf6d4c3b12012dfa8db",
+      "original_application_fields_sha256": "3bc3fb2a09f27c6e76a5dae112f3f5dedfeb257819bd927b2d4ea781aa6eb260",
+      "replay_application_fields_sha256": "3bc3fb2a09f27c6e76a5dae112f3f5dedfeb257819bd927b2d4ea781aa6eb260",
+      "original_mac_input_sha256": "985fc585deeffd9e7f5769ea995b9573a9cab750f594ad9f6857140000bd2ac6",
+      "replay_mac_input_sha256": "985fc585deeffd9e7f5769ea995b9573a9cab750f594ad9f6857140000bd2ac6",
+      "hmac": "PASS",
+      "freshness": "DUPLICATE",
+      "receive_status": "ACCEPTED"
+    },
+    {
+      "global_index": 91,
+      "original_frame_ref": "wp-replay-c9a501819aaa-frame-000004",
+      "emission_id": "wp-replay-c9a501819aaa-emission-000129",
+      "arrival_event_id": "wp-replay-c9a501819aaa-ev-000131",
+      "actual_sender_id": 2,
+      "receiver_id": 3,
+      "original_frame_link_sender_id": 1,
+      "original_frame_route": [
+        1,
+        3
+      ],
+      "original_wire_sha256": "82166f41c9f10898a3930e7be37af9a5eda4cec6d041caf6d4c3b12012dfa8db",
+      "replay_wire_sha256": "82166f41c9f10898a3930e7be37af9a5eda4cec6d041caf6d4c3b12012dfa8db",
+      "original_application_fields_sha256": "3bc3fb2a09f27c6e76a5dae112f3f5dedfeb257819bd927b2d4ea781aa6eb260",
+      "replay_application_fields_sha256": "3bc3fb2a09f27c6e76a5dae112f3f5dedfeb257819bd927b2d4ea781aa6eb260",
+      "original_mac_input_sha256": "985fc585deeffd9e7f5769ea995b9573a9cab750f594ad9f6857140000bd2ac6",
+      "replay_mac_input_sha256": "985fc585deeffd9e7f5769ea995b9573a9cab750f594ad9f6857140000bd2ac6",
+      "hmac": "PASS",
+      "freshness": "DUPLICATE",
+      "receive_status": "REJECTED"
+    },
+    {
+      "global_index": 93,
+      "original_frame_ref": "wp-replay-c9a501819aaa-frame-000004",
+      "emission_id": "wp-replay-c9a501819aaa-emission-000151",
+      "arrival_event_id": "wp-replay-c9a501819aaa-ev-000153",
+      "actual_sender_id": 2,
+      "receiver_id": 3,
+      "original_frame_link_sender_id": 1,
+      "original_frame_route": [
+        1,
+        3
+      ],
+      "original_wire_sha256": "82166f41c9f10898a3930e7be37af9a5eda4cec6d041caf6d4c3b12012dfa8db",
+      "replay_wire_sha256": "82166f41c9f10898a3930e7be37af9a5eda4cec6d041caf6d4c3b12012dfa8db",
+      "original_application_fields_sha256": "3bc3fb2a09f27c6e76a5dae112f3f5dedfeb257819bd927b2d4ea781aa6eb260",
+      "replay_application_fields_sha256": "3bc3fb2a09f27c6e76a5dae112f3f5dedfeb257819bd927b2d4ea781aa6eb260",
+      "original_mac_input_sha256": "985fc585deeffd9e7f5769ea995b9573a9cab750f594ad9f6857140000bd2ac6",
+      "replay_mac_input_sha256": "985fc585deeffd9e7f5769ea995b9573a9cab750f594ad9f6857140000bd2ac6",
+      "hmac": "PASS",
+      "freshness": "DUPLICATE",
+      "receive_status": "REJECTED"
+    },
+    {
+      "global_index": 95,
+      "original_frame_ref": "wp-replay-c9a501819aaa-frame-000004",
+      "emission_id": "wp-replay-c9a501819aaa-emission-000173",
+      "arrival_event_id": "wp-replay-c9a501819aaa-ev-000175",
+      "actual_sender_id": 2,
+      "receiver_id": 3,
+      "original_frame_link_sender_id": 1,
+      "original_frame_route": [
+        1,
+        3
+      ],
+      "original_wire_sha256": "82166f41c9f10898a3930e7be37af9a5eda4cec6d041caf6d4c3b12012dfa8db",
+      "replay_wire_sha256": "82166f41c9f10898a3930e7be37af9a5eda4cec6d041caf6d4c3b12012dfa8db",
+      "original_application_fields_sha256": "3bc3fb2a09f27c6e76a5dae112f3f5dedfeb257819bd927b2d4ea781aa6eb260",
+      "replay_application_fields_sha256": "3bc3fb2a09f27c6e76a5dae112f3f5dedfeb257819bd927b2d4ea781aa6eb260",
+      "original_mac_input_sha256": "985fc585deeffd9e7f5769ea995b9573a9cab750f594ad9f6857140000bd2ac6",
+      "replay_mac_input_sha256": "985fc585deeffd9e7f5769ea995b9573a9cab750f594ad9f6857140000bd2ac6",
+      "hmac": "PASS",
+      "freshness": "DUPLICATE",
+      "receive_status": "REJECTED"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+# Rebuildable dependencies and local execution output only.
+**/node_modules/
+**/__pycache__/
+**/.pytest_cache/
+**/.venv/
+**/venv/
+**/*.pyc
+**/*.pyo
+**/*.tsbuildinfo
+**/*.egg-info/
+/v8_platform/UAV-project/UAV-project/dist/

@@ -1,0 +1,1033 @@
+{
+  "result": "PASS",
+  "results": [
+    {
+      "route": "spoofing",
+      "records": [
+        {
+          "index": 1,
+          "phase": "NORMAL",
+          "actual": 1,
+          "claimed": 1,
+          "target": "B",
+          "status": "ACCEPTED",
+          "hmac": "PASS",
+          "freshness": "PASS"
+        },
+        {
+          "index": 2,
+          "phase": "NORMAL",
+          "actual": 1,
+          "claimed": 1,
+          "target": "B",
+          "status": "ACCEPTED",
+          "hmac": "PASS",
+          "freshness": "PASS"
+        },
+        {
+          "index": 3,
+          "phase": "NORMAL",
+          "actual": 1,
+          "claimed": 1,
+          "target": "B",
+          "status": "ACCEPTED",
+          "hmac": "PASS",
+          "freshness": "PASS"
+        },
+        {
+          "index": 4,
+          "phase": "NORMAL",
+          "actual": 1,
+          "claimed": 1,
+          "target": "B",
+          "status": "ACCEPTED",
+          "hmac": "PASS",
+          "freshness": "PASS"
+        },
+        {
+          "index": 5,
+          "phase": "ATTACK",
+          "actual": 2,
+          "claimed": 1,
+          "target": "X",
+          "status": "ACCEPTED",
+          "hmac": "FAIL",
+          "freshness": "DUPLICATE"
+        },
+        {
+          "index": 6,
+          "phase": "ATTACK",
+          "actual": 1,
+          "claimed": 1,
+          "target": "X",
+          "status": "SUPPRESSED",
+          "hmac": "PASS",
+          "freshness": "PASS"
+        },
+        {
+          "index": 7,
+          "phase": "ATTACK",
+          "actual": 2,
+          "claimed": 1,
+          "target": "X",
+          "status": "ACCEPTED",
+          "hmac": "FAIL",
+          "freshness": "DUPLICATE"
+        },
+        {
+          "index": 8,
+          "phase": "ATTACK",
+          "actual": 1,
+          "claimed": 1,
+          "target": "X",
+          "status": "SUPPRESSED",
+          "hmac": "PASS",
+          "freshness": "PASS"
+        },
+        {
+          "index": 9,
+          "phase": "ATTACK",
+          "actual": 2,
+          "claimed": 1,
+          "target": "X",
+          "status": "ACCEPTED",
+          "hmac": "FAIL",
+          "freshness": "DUPLICATE"
+        },
+        {
+          "index": 10,
+          "phase": "ATTACK",
+          "actual": 1,
+          "claimed": 1,
+          "target": "X",
+          "status": "SUPPRESSED",
+          "hmac": "PASS",
+          "freshness": "PASS"
+        },
+        {
+          "index": 11,
+          "phase": "PROTECTED",
+          "actual": 2,
+          "claimed": 1,
+          "target": "X",
+          "status": "REJECTED",
+          "hmac": "FAIL",
+          "freshness": "DUPLICATE"
+        },
+        {
+          "index": 12,
+          "phase": "PROTECTED",
+          "actual": 1,
+          "claimed": 1,
+          "target": "B",
+          "status": "ACCEPTED",
+          "hmac": "PASS",
+          "freshness": "PASS"
+        },
+        {
+          "index": 13,
+          "phase": "PROTECTED",
+          "actual": 2,
+          "claimed": 1,
+          "target": "B",
+          "status": "REJECTED",
+          "hmac": "FAIL",
+          "freshness": "DUPLICATE"
+        },
+        {
+          "index": 14,
+          "phase": "PROTECTED",
+          "actual": 1,
+          "claimed": 1,
+          "target": "B",
+          "status": "ACCEPTED",
+          "hmac": "PASS",
+          "freshness": "PASS"
+        },
+        {
+          "index": 15,
+          "phase": "PROTECTED",
+          "actual": 2,
+          "claimed": 1,
+          "target": "B",
+          "status": "REJECTED",
+          "hmac": "FAIL",
+          "freshness": "DUPLICATE"
+        },
+        {
+          "index": 16,
+          "phase": "PROTECTED",
+          "actual": 1,
+          "claimed": 1,
+          "target": "B",
+          "status": "ACCEPTED",
+          "hmac": "PASS",
+          "freshness": "PASS"
+        },
+        {
+          "index": 17,
+          "phase": "RECOVERY",
+          "actual": 1,
+          "claimed": 1,
+          "target": "B",
+          "status": "ACCEPTED",
+          "hmac": "PASS",
+          "freshness": "PASS"
+        },
+        {
+          "index": 18,
+          "phase": "RECOVERY",
+          "actual": 1,
+          "claimed": 1,
+          "target": "B",
+          "status": "ACCEPTED",
+          "hmac": "PASS",
+          "freshness": "PASS"
+        },
+        {
+          "index": 19,
+          "phase": "RECOVERY",
+          "actual": 1,
+          "claimed": 1,
+          "target": "B",
+          "status": "ACCEPTED",
+          "hmac": "PASS",
+          "freshness": "PASS"
+        },
+        {
+          "index": 20,
+          "phase": "RECOVERY",
+          "actual": 1,
+          "claimed": 1,
+          "target": "B",
+          "status": "ACCEPTED",
+          "hmac": "PASS",
+          "freshness": "PASS"
+        }
+      ]
+    },
+    {
+      "route": "fdi",
+      "records": [
+        {
+          "index": 1,
+          "phase": "NORMAL",
+          "actual": 1,
+          "claimed": 1,
+          "target": "B",
+          "status": "ACCEPTED",
+          "hmac": "PASS",
+          "freshness": "PASS"
+        },
+        {
+          "index": 2,
+          "phase": "NORMAL",
+          "actual": 1,
+          "claimed": 1,
+          "target": "B",
+          "status": "ACCEPTED",
+          "hmac": "PASS",
+          "freshness": "PASS"
+        },
+        {
+          "index": 3,
+          "phase": "NORMAL",
+          "actual": 1,
+          "claimed": 1,
+          "target": "B",
+          "status": "ACCEPTED",
+          "hmac": "PASS",
+          "freshness": "PASS"
+        },
+        {
+          "index": 4,
+          "phase": "NORMAL",
+          "actual": 1,
+          "claimed": 1,
+          "target": "B",
+          "status": "ACCEPTED",
+          "hmac": "PASS",
+          "freshness": "PASS"
+        },
+        {
+          "index": 5,
+          "phase": "ATTACK",
+          "actual": 2,
+          "claimed": 1,
+          "target": "X",
+          "status": "ACCEPTED",
+          "hmac": "FAIL",
+          "freshness": "DUPLICATE"
+        },
+        {
+          "index": 6,
+          "phase": "ATTACK",
+          "actual": 1,
+          "claimed": 1,
+          "target": "X",
+          "status": "SUPPRESSED",
+          "hmac": "PASS",
+          "freshness": "PASS"
+        },
+        {
+          "index": 7,
+          "phase": "ATTACK",
+          "actual": 2,
+          "claimed": 1,
+          "target": "X",
+          "status": "ACCEPTED",
+          "hmac": "FAIL",
+          "freshness": "DUPLICATE"
+        },
+        {
+          "index": 8,
+          "phase": "ATTACK",
+          "actual": 1,
+          "claimed": 1,
+          "target": "X",
+          "status": "SUPPRESSED",
+          "hmac": "PASS",
+          "freshness": "PASS"
+        },
+        {
+          "index": 9,
+          "phase": "ATTACK",
+          "actual": 2,
+          "claimed": 1,
+          "target": "X",
+          "status": "ACCEPTED",
+          "hmac": "FAIL",
+          "freshness": "DUPLICATE"
+        },
+        {
+          "index": 10,
+          "phase": "ATTACK",
+          "actual": 1,
+          "claimed": 1,
+          "target": "X",
+          "status": "SUPPRESSED",
+          "hmac": "PASS",
+          "freshness": "PASS"
+        },
+        {
+          "index": 11,
+          "phase": "PROTECTED",
+          "actual": 2,
+          "claimed": 1,
+          "target": "B",
+          "status": "REJECTED",
+          "hmac": "FAIL",
+          "freshness": "DUPLICATE"
+        },
+        {
+          "index": 12,
+          "phase": "PROTECTED",
+          "actual": 1,
+          "claimed": 1,
+          "target": "B",
+          "status": "ACCEPTED",
+          "hmac": "PASS",
+          "freshness": "PASS"
+        },
+        {
+          "index": 13,
+          "phase": "PROTECTED",
+          "actual": 2,
+          "claimed": 1,
+          "target": "B",
+          "status": "REJECTED",
+          "hmac": "FAIL",
+          "freshness": "DUPLICATE"
+        },
+        {
+          "index": 14,
+          "phase": "PROTECTED",
+          "actual": 1,
+          "claimed": 1,
+          "target": "B",
+          "status": "ACCEPTED",
+          "hmac": "PASS",
+          "freshness": "PASS"
+        },
+        {
+          "index": 15,
+          "phase": "PROTECTED",
+          "actual": 2,
+          "claimed": 1,
+          "target": "B",
+          "status": "REJECTED",
+          "hmac": "FAIL",
+          "freshness": "DUPLICATE"
+        },
+        {
+          "index": 16,
+          "phase": "PROTECTED",
+          "actual": 1,
+          "claimed": 1,
+          "target": "B",
+          "status": "ACCEPTED",
+          "hmac": "PASS",
+          "freshness": "PASS"
+        },
+        {
+          "index": 17,
+          "phase": "RECOVERY",
+          "actual": 1,
+          "claimed": 1,
+          "target": "B",
+          "status": "ACCEPTED",
+          "hmac": "PASS",
+          "freshness": "PASS"
+        },
+        {
+          "index": 18,
+          "phase": "RECOVERY",
+          "actual": 1,
+          "claimed": 1,
+          "target": "B",
+          "status": "ACCEPTED",
+          "hmac": "PASS",
+          "freshness": "PASS"
+        },
+        {
+          "index": 19,
+          "phase": "RECOVERY",
+          "actual": 1,
+          "claimed": 1,
+          "target": "B",
+          "status": "ACCEPTED",
+          "hmac": "PASS",
+          "freshness": "PASS"
+        },
+        {
+          "index": 20,
+          "phase": "RECOVERY",
+          "actual": 1,
+          "claimed": 1,
+          "target": "B",
+          "status": "ACCEPTED",
+          "hmac": "PASS",
+          "freshness": "PASS"
+        }
+      ]
+    },
+    {
+      "route": "dos",
+      "records": [
+        {
+          "index": 1,
+          "phase": "NORMAL",
+          "actual": 1,
+          "claimed": 1,
+          "target": "A",
+          "status": "ACCEPTED",
+          "hmac": "PASS",
+          "freshness": "PASS"
+        },
+        {
+          "index": 2,
+          "phase": "NORMAL",
+          "actual": 1,
+          "claimed": 1,
+          "target": "A",
+          "status": "ACCEPTED",
+          "hmac": "PASS",
+          "freshness": "PASS"
+        },
+        {
+          "index": 3,
+          "phase": "NORMAL",
+          "actual": 1,
+          "claimed": 1,
+          "target": "A",
+          "status": "ACCEPTED",
+          "hmac": "PASS",
+          "freshness": "PASS"
+        },
+        {
+          "index": 4,
+          "phase": "NORMAL",
+          "actual": 1,
+          "claimed": 1,
+          "target": "A",
+          "status": "ACCEPTED",
+          "hmac": "PASS",
+          "freshness": "PASS"
+        },
+        {
+          "index": 5,
+          "phase": "ATTACK",
+          "actual": 1,
+          "claimed": 1,
+          "target": "A",
+          "status": "BUSINESS_BLOCKED",
+          "hmac": "NOT_CHECKED",
+          "freshness": "NOT_CHECKED"
+        },
+        {
+          "index": 6,
+          "phase": "ATTACK",
+          "actual": 1,
+          "claimed": 1,
+          "target": "A",
+          "status": "BUSINESS_BLOCKED",
+          "hmac": "NOT_CHECKED",
+          "freshness": "NOT_CHECKED"
+        },
+        {
+          "index": 7,
+          "phase": "ATTACK",
+          "actual": 1,
+          "claimed": 1,
+          "target": "A",
+          "status": "BUSINESS_BLOCKED",
+          "hmac": "NOT_CHECKED",
+          "freshness": "NOT_CHECKED"
+        },
+        {
+          "index": 8,
+          "phase": "ATTACK",
+          "actual": 1,
+          "claimed": 1,
+          "target": "A",
+          "status": "BUSINESS_BLOCKED",
+          "hmac": "NOT_CHECKED",
+          "freshness": "NOT_CHECKED"
+        },
+        {
+          "index": 9,
+          "phase": "ATTACK",
+          "actual": 1,
+          "claimed": 1,
+          "target": "A",
+          "status": "BUSINESS_BLOCKED",
+          "hmac": "NOT_CHECKED",
+          "freshness": "NOT_CHECKED"
+        },
+        {
+          "index": 10,
+          "phase": "ATTACK",
+          "actual": 1,
+          "claimed": 1,
+          "target": "A",
+          "status": "BUSINESS_BLOCKED",
+          "hmac": "NOT_CHECKED",
+          "freshness": "NOT_CHECKED"
+        },
+        {
+          "index": 11,
+          "phase": "PROTECTED",
+          "actual": 1,
+          "claimed": 1,
+          "target": "B",
+          "status": "ACCEPTED",
+          "hmac": "PASS",
+          "freshness": "PASS"
+        },
+        {
+          "index": 12,
+          "phase": "PROTECTED",
+          "actual": 1,
+          "claimed": 1,
+          "target": "B",
+          "status": "ACCEPTED",
+          "hmac": "PASS",
+          "freshness": "PASS"
+        },
+        {
+          "index": 13,
+          "phase": "PROTECTED",
+          "actual": 1,
+          "claimed": 1,
+          "target": "B",
+          "status": "ACCEPTED",
+          "hmac": "PASS",
+          "freshness": "PASS"
+        },
+        {
+          "index": 14,
+          "phase": "PROTECTED",
+          "actual": 1,
+          "claimed": 1,
+          "target": "B",
+          "status": "ACCEPTED",
+          "hmac": "PASS",
+          "freshness": "PASS"
+        },
+        {
+          "index": 15,
+          "phase": "PROTECTED",
+          "actual": 1,
+          "claimed": 1,
+          "target": "B",
+          "status": "ACCEPTED",
+          "hmac": "PASS",
+          "freshness": "PASS"
+        },
+        {
+          "index": 16,
+          "phase": "PROTECTED",
+          "actual": 1,
+          "claimed": 1,
+          "target": "B",
+          "status": "ACCEPTED",
+          "hmac": "PASS",
+          "freshness": "PASS"
+        },
+        {
+          "index": 17,
+          "phase": "RECOVERY",
+          "actual": 1,
+          "claimed": 1,
+          "target": "B",
+          "status": "ACCEPTED",
+          "hmac": "PASS",
+          "freshness": "PASS"
+        },
+        {
+          "index": 18,
+          "phase": "RECOVERY",
+          "actual": 1,
+          "claimed": 1,
+          "target": "B",
+          "status": "ACCEPTED",
+          "hmac": "PASS",
+          "freshness": "PASS"
+        },
+        {
+          "index": 19,
+          "phase": "RECOVERY",
+          "actual": 1,
+          "claimed": 1,
+          "target": "B",
+          "status": "ACCEPTED",
+          "hmac": "PASS",
+          "freshness": "PASS"
+        },
+        {
+          "index": 20,
+          "phase": "RECOVERY",
+          "actual": 1,
+          "claimed": 1,
+          "target": "B",
+          "status": "ACCEPTED",
+          "hmac": "PASS",
+          "freshness": "PASS"
+        }
+      ]
+    },
+    {
+      "route": "eavesdropping",
+      "records": [
+        {
+          "index": 1,
+          "phase": "NORMAL",
+          "actual": 1,
+          "claimed": 1,
+          "target": "B",
+          "status": "ACCEPTED",
+          "hmac": "PASS",
+          "freshness": "PASS"
+        },
+        {
+          "index": 2,
+          "phase": "NORMAL",
+          "actual": 1,
+          "claimed": 1,
+          "target": "B",
+          "status": "ACCEPTED",
+          "hmac": "PASS",
+          "freshness": "PASS"
+        },
+        {
+          "index": 3,
+          "phase": "NORMAL",
+          "actual": 1,
+          "claimed": 1,
+          "target": "B",
+          "status": "ACCEPTED",
+          "hmac": "PASS",
+          "freshness": "PASS"
+        },
+        {
+          "index": 4,
+          "phase": "NORMAL",
+          "actual": 1,
+          "claimed": 1,
+          "target": "B",
+          "status": "ACCEPTED",
+          "hmac": "PASS",
+          "freshness": "PASS"
+        },
+        {
+          "index": 5,
+          "phase": "ATTACK",
+          "actual": 1,
+          "claimed": 1,
+          "target": "B",
+          "status": "ACCEPTED",
+          "hmac": "PASS",
+          "freshness": "PASS"
+        },
+        {
+          "index": 6,
+          "phase": "ATTACK",
+          "actual": 1,
+          "claimed": 1,
+          "target": "B",
+          "status": "ACCEPTED",
+          "hmac": "PASS",
+          "freshness": "PASS"
+        },
+        {
+          "index": 7,
+          "phase": "ATTACK",
+          "actual": 1,
+          "claimed": 1,
+          "target": "B",
+          "status": "ACCEPTED",
+          "hmac": "PASS",
+          "freshness": "PASS"
+        },
+        {
+          "index": 8,
+          "phase": "ATTACK",
+          "actual": 1,
+          "claimed": 1,
+          "target": "B",
+          "status": "ACCEPTED",
+          "hmac": "PASS",
+          "freshness": "PASS"
+        },
+        {
+          "index": 9,
+          "phase": "ATTACK",
+          "actual": 1,
+          "claimed": 1,
+          "target": "B",
+          "status": "ACCEPTED",
+          "hmac": "PASS",
+          "freshness": "PASS"
+        },
+        {
+          "index": 10,
+          "phase": "ATTACK",
+          "actual": 1,
+          "claimed": 1,
+          "target": "B",
+          "status": "ACCEPTED",
+          "hmac": "PASS",
+          "freshness": "PASS"
+        },
+        {
+          "index": 11,
+          "phase": "PROTECTED",
+          "actual": 1,
+          "claimed": 1,
+          "target": "C",
+          "status": "ACCEPTED",
+          "hmac": "PASS",
+          "freshness": "PASS"
+        },
+        {
+          "index": 12,
+          "phase": "PROTECTED",
+          "actual": 1,
+          "claimed": 1,
+          "target": "C",
+          "status": "ACCEPTED",
+          "hmac": "PASS",
+          "freshness": "PASS"
+        },
+        {
+          "index": 13,
+          "phase": "PROTECTED",
+          "actual": 1,
+          "claimed": 1,
+          "target": "C",
+          "status": "ACCEPTED",
+          "hmac": "PASS",
+          "freshness": "PASS"
+        },
+        {
+          "index": 14,
+          "phase": "PROTECTED",
+          "actual": 1,
+          "claimed": 1,
+          "target": "C",
+          "status": "ACCEPTED",
+          "hmac": "PASS",
+          "freshness": "PASS"
+        },
+        {
+          "index": 15,
+          "phase": "PROTECTED",
+          "actual": 1,
+          "claimed": 1,
+          "target": "C",
+          "status": "ACCEPTED",
+          "hmac": "PASS",
+          "freshness": "PASS"
+        },
+        {
+          "index": 16,
+          "phase": "PROTECTED",
+          "actual": 1,
+          "claimed": 1,
+          "target": "C",
+          "status": "ACCEPTED",
+          "hmac": "PASS",
+          "freshness": "PASS"
+        },
+        {
+          "index": 17,
+          "phase": "RECOVERY",
+          "actual": 1,
+          "claimed": 1,
+          "target": "C",
+          "status": "ACCEPTED",
+          "hmac": "PASS",
+          "freshness": "PASS"
+        },
+        {
+          "index": 18,
+          "phase": "RECOVERY",
+          "actual": 1,
+          "claimed": 1,
+          "target": "C",
+          "status": "ACCEPTED",
+          "hmac": "PASS",
+          "freshness": "PASS"
+        },
+        {
+          "index": 19,
+          "phase": "RECOVERY",
+          "actual": 1,
+          "claimed": 1,
+          "target": "C",
+          "status": "ACCEPTED",
+          "hmac": "PASS",
+          "freshness": "PASS"
+        },
+        {
+          "index": 20,
+          "phase": "RECOVERY",
+          "actual": 1,
+          "claimed": 1,
+          "target": "C",
+          "status": "ACCEPTED",
+          "hmac": "PASS",
+          "freshness": "PASS"
+        }
+      ]
+    },
+    {
+      "route": "replay",
+      "records": [
+        {
+          "index": 1,
+          "phase": "NORMAL",
+          "actual": 1,
+          "claimed": 1,
+          "target": "A",
+          "status": "ACCEPTED",
+          "hmac": "PASS",
+          "freshness": "PASS"
+        },
+        {
+          "index": 2,
+          "phase": "NORMAL",
+          "actual": 1,
+          "claimed": 1,
+          "target": "B",
+          "status": "ACCEPTED",
+          "hmac": "PASS",
+          "freshness": "PASS"
+        },
+        {
+          "index": 3,
+          "phase": "NORMAL",
+          "actual": 1,
+          "claimed": 1,
+          "target": "B",
+          "status": "ACCEPTED",
+          "hmac": "PASS",
+          "freshness": "PASS"
+        },
+        {
+          "index": 4,
+          "phase": "NORMAL",
+          "actual": 1,
+          "claimed": 1,
+          "target": "B",
+          "status": "ACCEPTED",
+          "hmac": "PASS",
+          "freshness": "PASS"
+        },
+        {
+          "index": 5,
+          "phase": "ATTACK",
+          "actual": 2,
+          "claimed": 1,
+          "target": "A",
+          "status": "ACCEPTED",
+          "hmac": "PASS",
+          "freshness": "DUPLICATE"
+        },
+        {
+          "index": 6,
+          "phase": "ATTACK",
+          "actual": 1,
+          "claimed": 1,
+          "target": "A",
+          "status": "SUPPRESSED",
+          "hmac": "PASS",
+          "freshness": "PASS"
+        },
+        {
+          "index": 7,
+          "phase": "ATTACK",
+          "actual": 2,
+          "claimed": 1,
+          "target": "A",
+          "status": "ACCEPTED",
+          "hmac": "PASS",
+          "freshness": "DUPLICATE"
+        },
+        {
+          "index": 8,
+          "phase": "ATTACK",
+          "actual": 1,
+          "claimed": 1,
+          "target": "A",
+          "status": "SUPPRESSED",
+          "hmac": "PASS",
+          "freshness": "PASS"
+        },
+        {
+          "index": 9,
+          "phase": "ATTACK",
+          "actual": 2,
+          "claimed": 1,
+          "target": "A",
+          "status": "ACCEPTED",
+          "hmac": "PASS",
+          "freshness": "DUPLICATE"
+        },
+        {
+          "index": 10,
+          "phase": "ATTACK",
+          "actual": 1,
+          "claimed": 1,
+          "target": "A",
+          "status": "SUPPRESSED",
+          "hmac": "PASS",
+          "freshness": "PASS"
+        },
+        {
+          "index": 11,
+          "phase": "PROTECTED",
+          "actual": 2,
+          "claimed": 1,
+          "target": "A",
+          "status": "REJECTED",
+          "hmac": "PASS",
+          "freshness": "DUPLICATE"
+        },
+        {
+          "index": 12,
+          "phase": "PROTECTED",
+          "actual": 1,
+          "claimed": 1,
+          "target": "B",
+          "status": "ACCEPTED",
+          "hmac": "PASS",
+          "freshness": "PASS"
+        },
+        {
+          "index": 13,
+          "phase": "PROTECTED",
+          "actual": 2,
+          "claimed": 1,
+          "target": "B",
+          "status": "REJECTED",
+          "hmac": "PASS",
+          "freshness": "DUPLICATE"
+        },
+        {
+          "index": 14,
+          "phase": "PROTECTED",
+          "actual": 1,
+          "claimed": 1,
+          "target": "B",
+          "status": "ACCEPTED",
+          "hmac": "PASS",
+          "freshness": "PASS"
+        },
+        {
+          "index": 15,
+          "phase": "PROTECTED",
+          "actual": 2,
+          "claimed": 1,
+          "target": "B",
+          "status": "REJECTED",
+          "hmac": "PASS",
+          "freshness": "DUPLICATE"
+        },
+        {
+          "index": 16,
+          "phase": "PROTECTED",
+          "actual": 1,
+          "claimed": 1,
+          "target": "B",
+          "status": "ACCEPTED",
+          "hmac": "PASS",
+          "freshness": "PASS"
+        },
+        {
+          "index": 17,
+          "phase": "RECOVERY",
+          "actual": 1,
+          "claimed": 1,
+          "target": "B",
+          "status": "ACCEPTED",
+          "hmac": "PASS",
+          "freshness": "PASS"
+        },
+        {
+          "index": 18,
+          "phase": "RECOVERY",
+          "actual": 1,
+          "claimed": 1,
+          "target": "B",
+          "status": "ACCEPTED",
+          "hmac": "PASS",
+          "freshness": "PASS"
+        },
+        {
+          "index": 19,
+          "phase": "RECOVERY",
+          "actual": 1,
+          "claimed": 1,
+          "target": "B",
+          "status": "ACCEPTED",
+          "hmac": "PASS",
+          "freshness": "PASS"
+        },
+        {
+          "index": 20,
+          "phase": "RECOVERY",
+          "actual": 1,
+          "claimed": 1,
+          "target": "B",
+          "status": "ACCEPTED",
+          "hmac": "PASS",
+          "freshness": "PASS"
+        }
+      ]
+    }
+  ],
+  "roleSelection": "04/07/15 PASS",
+  "legacyPages": "5 mounted with live backend",
+  "errors": []
+}

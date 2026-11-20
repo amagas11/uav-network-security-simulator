@@ -1,0 +1,58 @@
+[
+  {
+    "path": "v8_platform/Detector/Detector.py",
+    "v21_baseline": "ce2a541a6eef79e71b82c2e3aec8cfae81c1307ebf4c61183c39e3ce714c38cc",
+    "feature": "ce2a541a6eef79e71b82c2e3aec8cfae81c1307ebf4c61183c39e3ce714c38cc",
+    "V27_copy": "377ddfb38f53f1324c42515d29e9562c2564dd96f61afde63b012955bddd5c4b",
+    "identical_to_v21": true
+  },
+  {
+    "path": "v8_platform/Detector/Defense.py",
+    "v21_baseline": "d1b90c13e11882a6ed6814920123770dc2e705baf0bef7f76abd37511efabcf4",
+    "feature": "d1b90c13e11882a6ed6814920123770dc2e705baf0bef7f76abd37511efabcf4",
+    "V27_copy": "a25664d679434c9a74603a75da90c0c03ff91dd846fb5f17ca4b76894a1ceb6e",
+    "identical_to_v21": true
+  },
+  {
+    "path": "v8_platform/swarm_sim/application_auth.py",
+    "v21_baseline": "073f02d9a458d7a315b468cdcc1255c98aa0c0f6758030344d85d5681028c675",
+    "feature": "073f02d9a458d7a315b468cdcc1255c98aa0c0f6758030344d85d5681028c675",
+    "V27_copy": "073f02d9a458d7a315b468cdcc1255c98aa0c0f6758030344d85d5681028c675",
+    "identical_to_v21": true
+  },
+  {
+    "path": "v8_platform/swarm_sim/integrations/person_a/bridge.py",
+    "v21_baseline": "03bb09a7cb02a73e9d82ea7bbbe261130270841e291847d3862d2109c600a5e5",
+    "feature": "702877b41c85a522a75bc9104eabbb2a561d2d0014cf796b59e13de2ac662d49",
+    "V27_copy": "03bb09a7cb02a73e9d82ea7bbbe261130270841e291847d3862d2109c600a5e5",
+    "identical_to_v21": false
+  },
+  {
+    "path": "person_a_crypto/upstream/crypto/aead.py",
+    "v21_baseline": "f484fb16880f045281feac265c851101826ea712df878defb4caf405e16b8f45",
+    "feature": "f484fb16880f045281feac265c851101826ea712df878defb4caf405e16b8f45",
+    "V27_copy": "e00329009ef4d15c55b4ee9ef08123a3fbaef764b6c089aef744d5bdd0ec2124",
+    "identical_to_v21": true
+  },
+  {
+    "path": "person_a_crypto/upstream/crypto/skg.py",
+    "v21_baseline": "b3d07eccf32108bad4bf1d9e776b83aa06543fab8cc1ed273bca8d5febfa3e71",
+    "feature": "b3d07eccf32108bad4bf1d9e776b83aa06543fab8cc1ed273bca8d5febfa3e71",
+    "V27_copy": "2f8bf2283681ad13e7513e394720cc201a2c6789b00cc3219ca934dfe4c100b8",
+    "identical_to_v21": true
+  },
+  {
+    "path": "v8_platform/swarm_sim/rff.py",
+    "v21_baseline": null,
+    "feature": "e2283dac3dd439c8b06b23a62bd96b8d965ca731664f4f86395ef75e0fd2b317",
+    "V27_copy": null,
+    "identical_to_v21": false
+  },
+  {
+    "path": "v8_platform/swarm_sim/rff_policy.py",
+    "v21_baseline": null,
+    "feature": "502cc63eb0af34890288a1768f522ab9a6d78033a2e83b5eff53ebbb6af46776",
+    "V27_copy": null,
+    "identical_to_v21": false
+  }
+]

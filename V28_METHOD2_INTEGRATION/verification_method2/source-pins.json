@@ -1,0 +1,17 @@
+{
+  "main": {
+    "ref": "origin/main",
+    "commit": "a36b776e54d0475509d9063c96b4dfe74ad34ba2",
+    "archive_sha256": "2869275aa275e4cf7026dcfb6327378c45eb48715b1f0aadbe04e66a09ca89a8"
+  },
+  "feature": {
+    "ref": "origin/feature/rff-physical-detection",
+    "commit": "94e8f15051ac897da7add4d3ebdd88d2d0c51655",
+    "archive_sha256": "b2753320164a50ed680e124bafcd81a7919c641afbdb1957d97dc9691eac819a"
+  },
+  "baseline": {
+    "ref": "v21-baseline",
+    "commit": "c13b608d421529d88d76586d648131a3ec94c0b8",
+    "archive_sha256": "58fa448a69ebc121c269edb21ceb4ede0d4e946b0d14c7ae70d1b7a08bc3c96b"
+  }
+}

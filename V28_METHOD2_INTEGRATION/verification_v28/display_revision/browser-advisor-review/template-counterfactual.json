@@ -1,0 +1,5233 @@
+{
+  "scope": "Counterfactual classifier/policy recomputation only; no dataset or run modification, not an end-to-end regenerated scenario.",
+  "families": [
+    {
+      "family": "spoofing",
+      "enrolled_results": {
+        "MISMATCH": 6
+      },
+      "absent_results": {
+        "UNKNOWN": 6
+      },
+      "observations": [
+        {
+          "emission_id": "rff-spoofing-e6992236b25a-emission-000066",
+          "enrolled": {
+            "identity_result": "MISMATCH",
+            "predicted_device_id": 2,
+            "claimed_link_sender_id": 1,
+            "distance": 1.2608457023038673,
+            "threshold": 3.0,
+            "confidence": 0.5430253573628988,
+            "quality": 0.95,
+            "reason": "NEAREST_TEMPLATE_ACCEPTED"
+          },
+          "without_attacker_template": {
+            "identity_result": "UNKNOWN",
+            "predicted_device_id": null,
+            "claimed_link_sender_id": 1,
+            "distance": 36.49095137843376,
+            "threshold": 3.0,
+            "confidence": 0.0,
+            "quality": 0.95,
+            "reason": "NO_TEMPLATE_WITHIN_THRESHOLD"
+          },
+          "isolated_enforcement": {
+            "identity_result": "UNKNOWN",
+            "policy_state": "NORMAL",
+            "would_drop": true,
+            "drop": true,
+            "confirmed_identity_anomaly": true,
+            "reason": "RFF_IDENTITY_MISMATCH",
+            "transition": null
+          }
+        },
+        {
+          "emission_id": "rff-spoofing-e6992236b25a-emission-000093",
+          "enrolled": {
+            "identity_result": "MISMATCH",
+            "predicted_device_id": 2,
+            "claimed_link_sender_id": 1,
+            "distance": 1.3465188498953866,
+            "threshold": 3.0,
+            "confidence": 0.5161806516757999,
+            "quality": 0.95,
+            "reason": "NEAREST_TEMPLATE_ACCEPTED"
+          },
+          "without_attacker_template": {
+            "identity_result": "UNKNOWN",
+            "predicted_device_id": null,
+            "claimed_link_sender_id": 1,
+            "distance": 36.121555609066704,
+            "threshold": 3.0,
+            "confidence": 0.0,
+            "quality": 0.95,
+            "reason": "NO_TEMPLATE_WITHIN_THRESHOLD"
+          },
+          "isolated_enforcement": {
+            "identity_result": "UNKNOWN",
+            "policy_state": "NORMAL",
+            "would_drop": true,
+            "drop": true,
+            "confirmed_identity_anomaly": true,
+            "reason": "RFF_IDENTITY_MISMATCH",
+            "transition": null
+          }
+        },
+        {
+          "emission_id": "rff-spoofing-e6992236b25a-emission-000120",
+          "enrolled": {
+            "identity_result": "MISMATCH",
+            "predicted_device_id": 2,
+            "claimed_link_sender_id": 1,
+            "distance": 0.8721234785845939,
+            "threshold": 3.0,
+            "confidence": 0.6645007844468139,
+            "quality": 0.95,
+            "reason": "NEAREST_TEMPLATE_ACCEPTED"
+          },
+          "without_attacker_template": {
+            "identity_result": "UNKNOWN",
+            "predicted_device_id": null,
+            "claimed_link_sender_id": 1,
+            "distance": 36.495389860418804,
+            "threshold": 3.0,
+            "confidence": 0.0,
+            "quality": 0.95,
+            "reason": "NO_TEMPLATE_WITHIN_THRESHOLD"
+          },
+          "isolated_enforcement": {
+            "identity_result": "UNKNOWN",
+            "policy_state": "NORMAL",
+            "would_drop": true,
+            "drop": true,
+            "confirmed_identity_anomaly": true,
+            "reason": "RFF_IDENTITY_MISMATCH",
+            "transition": null
+          }
+        },
+        {
+          "emission_id": "rff-spoofing-e6992236b25a-emission-000149",
+          "enrolled": {
+            "identity_result": "MISMATCH",
+            "predicted_device_id": 2,
+            "claimed_link_sender_id": 1,
+            "distance": 1.5885013052365462,
+            "threshold": 3.0,
+            "confidence": 0.4405734550919226,
+            "quality": 0.95,
+            "reason": "NEAREST_TEMPLATE_ACCEPTED"
+          },
+          "without_attacker_template": {
+            "identity_result": "UNKNOWN",
+            "predicted_device_id": null,
+            "claimed_link_sender_id": 1,
+            "distance": 36.002217799536595,
+            "threshold": 3.0,
+            "confidence": 0.0,
+            "quality": 0.95,
+            "reason": "NO_TEMPLATE_WITHIN_THRESHOLD"
+          },
+          "isolated_enforcement": {
+            "identity_result": "UNKNOWN",
+            "policy_state": "NORMAL",
+            "would_drop": true,
+            "drop": true,
+            "confirmed_identity_anomaly": true,
+            "reason": "RFF_IDENTITY_MISMATCH",
+            "transition": null
+          }
+        },
+        {
+          "emission_id": "rff-spoofing-e6992236b25a-emission-000176",
+          "enrolled": {
+            "identity_result": "MISMATCH",
+            "predicted_device_id": 2,
+            "claimed_link_sender_id": 1,
+            "distance": 0.6264814672914005,
+            "threshold": 3.0,
+            "confidence": 0.7412337141555839,
+            "quality": 0.95,
+            "reason": "NEAREST_TEMPLATE_ACCEPTED"
+          },
+          "without_attacker_template": {
+            "identity_result": "UNKNOWN",
+            "predicted_device_id": null,
+            "claimed_link_sender_id": 1,
+            "distance": 36.32970291139371,
+            "threshold": 3.0,
+            "confidence": 0.0,
+            "quality": 0.95,
+            "reason": "NO_TEMPLATE_WITHIN_THRESHOLD"
+          },
+          "isolated_enforcement": {
+            "identity_result": "UNKNOWN",
+            "policy_state": "NORMAL",
+            "would_drop": true,
+            "drop": true,
+            "confirmed_identity_anomaly": true,
+            "reason": "RFF_IDENTITY_MISMATCH",
+            "transition": null
+          }
+        },
+        {
+          "emission_id": "rff-spoofing-e6992236b25a-emission-000203",
+          "enrolled": {
+            "identity_result": "MISMATCH",
+            "predicted_device_id": 2,
+            "claimed_link_sender_id": 1,
+            "distance": 1.2506484903172106,
+            "threshold": 3.0,
+            "confidence": 0.5463099970174526,
+            "quality": 0.95,
+            "reason": "NEAREST_TEMPLATE_ACCEPTED"
+          },
+          "without_attacker_template": {
+            "identity_result": "UNKNOWN",
+            "predicted_device_id": null,
+            "claimed_link_sender_id": 1,
+            "distance": 36.951050390917935,
+            "threshold": 3.0,
+            "confidence": 0.0,
+            "quality": 0.95,
+            "reason": "NO_TEMPLATE_WITHIN_THRESHOLD"
+          },
+          "isolated_enforcement": {
+            "identity_result": "UNKNOWN",
+            "policy_state": "NORMAL",
+            "would_drop": true,
+            "drop": true,
+            "confirmed_identity_anomaly": true,
+            "reason": "RFF_IDENTITY_MISMATCH",
+            "transition": null
+          }
+        }
+      ]
+    },
+    {
+      "family": "fdi",
+      "enrolled_results": {
+        "MISMATCH": 6
+      },
+      "absent_results": {
+        "UNKNOWN": 6
+      },
+      "observations": [
+        {
+          "emission_id": "rff-fdi-4212ec3cd44e-emission-000082",
+          "enrolled": {
+            "identity_result": "MISMATCH",
+            "predicted_device_id": 2,
+            "claimed_link_sender_id": 1,
+            "distance": 1.1902845316137036,
+            "threshold": 3.0,
+            "confidence": 0.5601105042711227,
+            "quality": 0.95,
+            "reason": "NEAREST_TEMPLATE_ACCEPTED"
+          },
+          "without_attacker_template": {
+            "identity_result": "UNKNOWN",
+            "predicted_device_id": null,
+            "claimed_link_sender_id": 1,
+            "distance": 22.789385309351214,
+            "threshold": 3.0,
+            "confidence": 0.0,
+            "quality": 0.95,
+            "reason": "NO_TEMPLATE_WITHIN_THRESHOLD"
+          },
+          "isolated_enforcement": {
+            "identity_result": "UNKNOWN",
+            "policy_state": "NORMAL",
+            "would_drop": true,
+            "drop": true,
+            "confirmed_identity_anomaly": true,
+            "reason": "RFF_IDENTITY_MISMATCH",
+            "transition": null
+          }
+        },
+        {
+          "emission_id": "rff-fdi-4212ec3cd44e-emission-000122",
+          "enrolled": {
+            "identity_result": "MISMATCH",
+            "predicted_device_id": 2,
+            "claimed_link_sender_id": 1,
+            "distance": 1.1501717457124834,
+            "threshold": 3.0,
+            "confidence": 0.57173797057108,
+            "quality": 0.95,
+            "reason": "NEAREST_TEMPLATE_ACCEPTED"
+          },
+          "without_attacker_template": {
+            "identity_result": "UNKNOWN",
+            "predicted_device_id": null,
+            "claimed_link_sender_id": 1,
+            "distance": 21.509794371892358,
+            "threshold": 3.0,
+            "confidence": 0.0,
+            "quality": 0.95,
+            "reason": "NO_TEMPLATE_WITHIN_THRESHOLD"
+          },
+          "isolated_enforcement": {
+            "identity_result": "UNKNOWN",
+            "policy_state": "NORMAL",
+            "would_drop": true,
+            "drop": true,
+            "confirmed_identity_anomaly": true,
+            "reason": "RFF_IDENTITY_MISMATCH",
+            "transition": null
+          }
+        },
+        {
+          "emission_id": "rff-fdi-4212ec3cd44e-emission-000162",
+          "enrolled": {
+            "identity_result": "MISMATCH",
+            "predicted_device_id": 2,
+            "claimed_link_sender_id": 1,
+            "distance": 0.8251523028449373,
+            "threshold": 3.0,
+            "confidence": 0.6733418390413873,
+            "quality": 0.95,
+            "reason": "NEAREST_TEMPLATE_ACCEPTED"
+          },
+          "without_attacker_template": {
+            "identity_result": "UNKNOWN",
+            "predicted_device_id": null,
+            "claimed_link_sender_id": 1,
+            "distance": 22.743929388700124,
+            "threshold": 3.0,
+            "confidence": 0.0,
+            "quality": 0.95,
+            "reason": "NO_TEMPLATE_WITHIN_THRESHOLD"
+          },
+          "isolated_enforcement": {
+            "identity_result": "UNKNOWN",
+            "policy_state": "NORMAL",
+            "would_drop": true,
+            "drop": true,
+            "confirmed_identity_anomaly": true,
+            "reason": "RFF_IDENTITY_MISMATCH",
+            "transition": null
+          }
+        },
+        {
+          "emission_id": "rff-fdi-4212ec3cd44e-emission-000208",
+          "enrolled": {
+            "identity_result": "MISMATCH",
+            "predicted_device_id": 2,
+            "claimed_link_sender_id": 1,
+            "distance": 1.6308801054793063,
+            "threshold": 3.0,
+            "confidence": 0.4231857014991872,
+            "quality": 0.95,
+            "reason": "NEAREST_TEMPLATE_ACCEPTED"
+          },
+          "without_attacker_template": {
+            "identity_result": "UNKNOWN",
+            "predicted_device_id": null,
+            "claimed_link_sender_id": 1,
+            "distance": 22.0373072602565,
+            "threshold": 3.0,
+            "confidence": 0.0,
+            "quality": 0.95,
+            "reason": "NO_TEMPLATE_WITHIN_THRESHOLD"
+          },
+          "isolated_enforcement": {
+            "identity_result": "UNKNOWN",
+            "policy_state": "NORMAL",
+            "would_drop": true,
+            "drop": true,
+            "confirmed_identity_anomaly": true,
+            "reason": "RFF_IDENTITY_MISMATCH",
+            "transition": null
+          }
+        },
+        {
+          "emission_id": "rff-fdi-4212ec3cd44e-emission-000252",
+          "enrolled": {
+            "identity_result": "MISMATCH",
+            "predicted_device_id": 2,
+            "claimed_link_sender_id": 1,
+            "distance": 1.4347608931233844,
+            "threshold": 3.0,
+            "confidence": 0.4840347051855393,
+            "quality": 0.95,
+            "reason": "NEAREST_TEMPLATE_ACCEPTED"
+          },
+          "without_attacker_template": {
+            "identity_result": "UNKNOWN",
+            "predicted_device_id": null,
+            "claimed_link_sender_id": 1,
+            "distance": 22.254630384110786,
+            "threshold": 3.0,
+            "confidence": 0.0,
+            "quality": 0.95,
+            "reason": "NO_TEMPLATE_WITHIN_THRESHOLD"
+          },
+          "isolated_enforcement": {
+            "identity_result": "UNKNOWN",
+            "policy_state": "NORMAL",
+            "would_drop": true,
+            "drop": true,
+            "confirmed_identity_anomaly": true,
+            "reason": "RFF_IDENTITY_MISMATCH",
+            "transition": null
+          }
+        },
+        {
+          "emission_id": "rff-fdi-4212ec3cd44e-emission-000296",
+          "enrolled": {
+            "identity_result": "MISMATCH",
+            "predicted_device_id": 2,
+            "claimed_link_sender_id": 1,
+            "distance": 1.9879975388027367,
+            "threshold": 3.0,
+            "confidence": 0.31283093091158326,
+            "quality": 0.95,
+            "reason": "NEAREST_TEMPLATE_ACCEPTED"
+          },
+          "without_attacker_template": {
+            "identity_result": "UNKNOWN",
+            "predicted_device_id": null,
+            "claimed_link_sender_id": 1,
+            "distance": 22.47056880418842,
+            "threshold": 3.0,
+            "confidence": 0.0,
+            "quality": 0.95,
+            "reason": "NO_TEMPLATE_WITHIN_THRESHOLD"
+          },
+          "isolated_enforcement": {
+            "identity_result": "UNKNOWN",
+            "policy_state": "NORMAL",
+            "would_drop": true,
+            "drop": true,
+            "confirmed_identity_anomaly": true,
+            "reason": "RFF_IDENTITY_MISMATCH",
+            "transition": null
+          }
+        }
+      ]
+    },
+    {
+      "family": "dos",
+      "enrolled_results": {
+        "MATCH": 144
+      },
+      "absent_results": {
+        "UNKNOWN": 144
+      },
+      "observations": [
+        {
+          "emission_id": "rff-dos-4945812d4b98-emission-000066",
+          "enrolled": {
+            "identity_result": "MATCH",
+            "predicted_device_id": 2,
+            "claimed_link_sender_id": 2,
+            "distance": 0.9017346345965355,
+            "threshold": 3.0,
+            "confidence": 0.6529767774597084,
+            "quality": 0.95,
+            "reason": "NEAREST_TEMPLATE_ACCEPTED"
+          },
+          "without_attacker_template": {
+            "identity_result": "UNKNOWN",
+            "predicted_device_id": null,
+            "claimed_link_sender_id": 2,
+            "distance": 29.356555971756748,
+            "threshold": 3.0,
+            "confidence": 0.0,
+            "quality": 0.95,
+            "reason": "NO_TEMPLATE_WITHIN_THRESHOLD"
+          },
+          "isolated_enforcement": {
+            "identity_result": "UNKNOWN",
+            "policy_state": "NORMAL",
+            "would_drop": true,
+            "drop": true,
+            "confirmed_identity_anomaly": true,
+            "reason": "RFF_IDENTITY_MISMATCH",
+            "transition": null
+          }
+        },
+        {
+          "emission_id": "rff-dos-4945812d4b98-emission-000072",
+          "enrolled": {
+            "identity_result": "MATCH",
+            "predicted_device_id": 2,
+            "claimed_link_sender_id": 2,
+            "distance": 1.174712448122564,
+            "threshold": 3.0,
+            "confidence": 0.568109312536679,
+            "quality": 0.95,
+            "reason": "NEAREST_TEMPLATE_ACCEPTED"
+          },
+          "without_attacker_template": {
+            "identity_result": "UNKNOWN",
+            "predicted_device_id": null,
+            "claimed_link_sender_id": 2,
+            "distance": 29.871704432857367,
+            "threshold": 3.0,
+            "confidence": 0.0,
+            "quality": 0.95,
+            "reason": "NO_TEMPLATE_WITHIN_THRESHOLD"
+          },
+          "isolated_enforcement": {
+            "identity_result": "UNKNOWN",
+            "policy_state": "NORMAL",
+            "would_drop": true,
+            "drop": true,
+            "confirmed_identity_anomaly": true,
+            "reason": "RFF_IDENTITY_MISMATCH",
+            "transition": null
+          }
+        },
+        {
+          "emission_id": "rff-dos-4945812d4b98-emission-000078",
+          "enrolled": {
+            "identity_result": "MATCH",
+            "predicted_device_id": 2,
+            "claimed_link_sender_id": 2,
+            "distance": 0.6620221088811129,
+            "threshold": 3.0,
+            "confidence": 0.727420491808754,
+            "quality": 0.95,
+            "reason": "NEAREST_TEMPLATE_ACCEPTED"
+          },
+          "without_attacker_template": {
+            "identity_result": "UNKNOWN",
+            "predicted_device_id": null,
+            "claimed_link_sender_id": 2,
+            "distance": 28.771254892477785,
+            "threshold": 3.0,
+            "confidence": 0.0,
+            "quality": 0.95,
+            "reason": "NO_TEMPLATE_WITHIN_THRESHOLD"
+          },
+          "isolated_enforcement": {
+            "identity_result": "UNKNOWN",
+            "policy_state": "NORMAL",
+            "would_drop": true,
+            "drop": true,
+            "confirmed_identity_anomaly": true,
+            "reason": "RFF_IDENTITY_MISMATCH",
+            "transition": null
+          }
+        },
+        {
+          "emission_id": "rff-dos-4945812d4b98-emission-000084",
+          "enrolled": {
+            "identity_result": "MATCH",
+            "predicted_device_id": 2,
+            "claimed_link_sender_id": 2,
+            "distance": 1.489672105304676,
+            "threshold": 3.0,
+            "confidence": 0.4699790715152162,
+            "quality": 0.95,
+            "reason": "NEAREST_TEMPLATE_ACCEPTED"
+          },
+          "without_attacker_template": {
+            "identity_result": "UNKNOWN",
+            "predicted_device_id": null,
+            "claimed_link_sender_id": 2,
+            "distance": 29.830932789331463,
+            "threshold": 3.0,
+            "confidence": 0.0,
+            "quality": 0.95,
+            "reason": "NO_TEMPLATE_WITHIN_THRESHOLD"
+          },
+          "isolated_enforcement": {
+            "identity_result": "UNKNOWN",
+            "policy_state": "NORMAL",
+            "would_drop": true,
+            "drop": true,
+            "confirmed_identity_anomaly": true,
+            "reason": "RFF_IDENTITY_MISMATCH",
+            "transition": null
+          }
+        },
+        {
+          "emission_id": "rff-dos-4945812d4b98-emission-000090",
+          "enrolled": {
+            "identity_result": "MATCH",
+            "predicted_device_id": 2,
+            "claimed_link_sender_id": 2,
+            "distance": 1.177003709569361,
+            "threshold": 3.0,
+            "confidence": 0.5670548724699052,
+            "quality": 0.95,
+            "reason": "NEAREST_TEMPLATE_ACCEPTED"
+          },
+          "without_attacker_template": {
+            "identity_result": "UNKNOWN",
+            "predicted_device_id": null,
+            "claimed_link_sender_id": 2,
+            "distance": 28.89964993459315,
+            "threshold": 3.0,
+            "confidence": 0.0,
+            "quality": 0.95,
+            "reason": "NO_TEMPLATE_WITHIN_THRESHOLD"
+          },
+          "isolated_enforcement": {
+            "identity_result": "UNKNOWN",
+            "policy_state": "NORMAL",
+            "would_drop": true,
+            "drop": true,
+            "confirmed_identity_anomaly": true,
+            "reason": "RFF_IDENTITY_MISMATCH",
+            "transition": null
+          }
+        },
+        {
+          "emission_id": "rff-dos-4945812d4b98-emission-000096",
+          "enrolled": {
+            "identity_result": "MATCH",
+            "predicted_device_id": 2,
+            "claimed_link_sender_id": 2,
+            "distance": 0.7396700580262243,
+            "threshold": 3.0,
+            "confidence": 0.7033439429012577,
+            "quality": 0.95,
+            "reason": "NEAREST_TEMPLATE_ACCEPTED"
+          },
+          "without_attacker_template": {
+            "identity_result": "UNKNOWN",
+            "predicted_device_id": null,
+            "claimed_link_sender_id": 2,
+            "distance": 29.03822636266593,
+            "threshold": 3.0,
+            "confidence": 0.0,
+            "quality": 0.95,
+            "reason": "NO_TEMPLATE_WITHIN_THRESHOLD"
+          },
+          "isolated_enforcement": {
+            "identity_result": "UNKNOWN",
+            "policy_state": "NORMAL",
+            "would_drop": true,
+            "drop": true,
+            "confirmed_identity_anomaly": true,
+            "reason": "RFF_IDENTITY_MISMATCH",
+            "transition": null
+          }
+        },
+        {
+          "emission_id": "rff-dos-4945812d4b98-emission-000102",
+          "enrolled": {
+            "identity_result": "MATCH",
+            "predicted_device_id": 2,
+            "claimed_link_sender_id": 2,
+            "distance": 1.4755930736462068,
+            "threshold": 3.0,
+            "confidence": 0.4742719579481539,
+            "quality": 0.95,
+            "reason": "NEAREST_TEMPLATE_ACCEPTED"
+          },
+          "without_attacker_template": {
+            "identity_result": "UNKNOWN",
+            "predicted_device_id": null,
+            "claimed_link_sender_id": 2,
+            "distance": 29.51611869199104,
+            "threshold": 3.0,
+            "confidence": 0.0,
+            "quality": 0.95,
+            "reason": "NO_TEMPLATE_WITHIN_THRESHOLD"
+          },
+          "isolated_enforcement": {
+            "identity_result": "UNKNOWN",
+            "policy_state": "NORMAL",
+            "would_drop": true,
+            "drop": true,
+            "confirmed_identity_anomaly": true,
+            "reason": "RFF_IDENTITY_MISMATCH",
+            "transition": null
+          }
+        },
+        {
+          "emission_id": "rff-dos-4945812d4b98-emission-000108",
+          "enrolled": {
+            "identity_result": "MATCH",
+            "predicted_device_id": 2,
+            "claimed_link_sender_id": 2,
+            "distance": 0.894312741100951,
+            "threshold": 3.0,
+            "confidence": 0.6551236428892099,
+            "quality": 0.95,
+            "reason": "NEAREST_TEMPLATE_ACCEPTED"
+          },
+          "without_attacker_template": {
+            "identity_result": "UNKNOWN",
+            "predicted_device_id": null,
+            "claimed_link_sender_id": 2,
+            "distance": 28.94541978564965,
+            "threshold": 3.0,
+            "confidence": 0.0,
+            "quality": 0.95,
+            "reason": "NO_TEMPLATE_WITHIN_THRESHOLD"
+          },
+          "isolated_enforcement": {
+            "identity_result": "UNKNOWN",
+            "policy_state": "NORMAL",
+            "would_drop": true,
+            "drop": true,
+            "confirmed_identity_anomaly": true,
+            "reason": "RFF_IDENTITY_MISMATCH",
+            "transition": null
+          }
+        },
+        {
+          "emission_id": "rff-dos-4945812d4b98-emission-000114",
+          "enrolled": {
+            "identity_result": "MATCH",
+            "predicted_device_id": 2,
+            "claimed_link_sender_id": 2,
+            "distance": 1.1383404401247919,
+            "threshold": 3.0,
+            "confidence": 0.5793374119643431,
+            "quality": 0.95,
+            "reason": "NEAREST_TEMPLATE_ACCEPTED"
+          },
+          "without_attacker_template": {
+            "identity_result": "UNKNOWN",
+            "predicted_device_id": null,
+            "claimed_link_sender_id": 2,
+            "distance": 29.570361144111363,
+            "threshold": 3.0,
+            "confidence": 0.0,
+            "quality": 0.95,
+            "reason": "NO_TEMPLATE_WITHIN_THRESHOLD"
+          },
+          "isolated_enforcement": {
+            "identity_result": "UNKNOWN",
+            "policy_state": "NORMAL",
+            "would_drop": true,
+            "drop": true,
+            "confirmed_identity_anomaly": true,
+            "reason": "RFF_IDENTITY_MISMATCH",
+            "transition": null
+          }
+        },
+        {
+          "emission_id": "rff-dos-4945812d4b98-emission-000120",
+          "enrolled": {
+            "identity_result": "MATCH",
+            "predicted_device_id": 2,
+            "claimed_link_sender_id": 2,
+            "distance": 1.275436994446156,
+            "threshold": 3.0,
+            "confidence": 0.5362282650257483,
+            "quality": 0.95,
+            "reason": "NEAREST_TEMPLATE_ACCEPTED"
+          },
+          "without_attacker_template": {
+            "identity_result": "UNKNOWN",
+            "predicted_device_id": null,
+            "claimed_link_sender_id": 2,
+            "distance": 28.403287398212946,
+            "threshold": 3.0,
+            "confidence": 0.0,
+            "quality": 0.95,
+            "reason": "NO_TEMPLATE_WITHIN_THRESHOLD"
+          },
+          "isolated_enforcement": {
+            "identity_result": "UNKNOWN",
+            "policy_state": "NORMAL",
+            "would_drop": true,
+            "drop": true,
+            "confirmed_identity_anomaly": true,
+            "reason": "RFF_IDENTITY_MISMATCH",
+            "transition": null
+          }
+        },
+        {
+          "emission_id": "rff-dos-4945812d4b98-emission-000126",
+          "enrolled": {
+            "identity_result": "MATCH",
+            "predicted_device_id": 2,
+            "claimed_link_sender_id": 2,
+            "distance": 0.9585333725620199,
+            "threshold": 3.0,
+            "confidence": 0.6351491396221313,
+            "quality": 0.95,
+            "reason": "NEAREST_TEMPLATE_ACCEPTED"
+          },
+          "without_attacker_template": {
+            "identity_result": "UNKNOWN",
+            "predicted_device_id": null,
+            "claimed_link_sender_id": 2,
+            "distance": 29.024495663911438,
+            "threshold": 3.0,
+            "confidence": 0.0,
+            "quality": 0.95,
+            "reason": "NO_TEMPLATE_WITHIN_THRESHOLD"
+          },
+          "isolated_enforcement": {
+            "identity_result": "UNKNOWN",
+            "policy_state": "NORMAL",
+            "would_drop": true,
+            "drop": true,
+            "confirmed_identity_anomaly": true,
+            "reason": "RFF_IDENTITY_MISMATCH",
+            "transition": null
+          }
+        },
+        {
+          "emission_id": "rff-dos-4945812d4b98-emission-000132",
+          "enrolled": {
+            "identity_result": "MATCH",
+            "predicted_device_id": 2,
+            "claimed_link_sender_id": 2,
+            "distance": 1.5146119223501056,
+            "threshold": 3.0,
+            "confidence": 0.4618806573476506,
+            "quality": 0.95,
+            "reason": "NEAREST_TEMPLATE_ACCEPTED"
+          },
+          "without_attacker_template": {
+            "identity_result": "UNKNOWN",
+            "predicted_device_id": null,
+            "claimed_link_sender_id": 2,
+            "distance": 28.708908637636068,
+            "threshold": 3.0,
+            "confidence": 0.0,
+            "quality": 0.95,
+            "reason": "NO_TEMPLATE_WITHIN_THRESHOLD"
+          },
+          "isolated_enforcement": {
+            "identity_result": "UNKNOWN",
+            "policy_state": "NORMAL",
+            "would_drop": true,
+            "drop": true,
+            "confirmed_identity_anomaly": true,
+            "reason": "RFF_IDENTITY_MISMATCH",
+            "transition": null
+          }
+        },
+        {
+          "emission_id": "rff-dos-4945812d4b98-emission-000186",
+          "enrolled": {
+            "identity_result": "MATCH",
+            "predicted_device_id": 2,
+            "claimed_link_sender_id": 2,
+            "distance": 1.2658773737062907,
+            "threshold": 3.0,
+            "confidence": 0.5395994496842311,
+            "quality": 0.95,
+            "reason": "NEAREST_TEMPLATE_ACCEPTED"
+          },
+          "without_attacker_template": {
+            "identity_result": "UNKNOWN",
+            "predicted_device_id": null,
+            "claimed_link_sender_id": 2,
+            "distance": 29.548603187248396,
+            "threshold": 3.0,
+            "confidence": 0.0,
+            "quality": 0.95,
+            "reason": "NO_TEMPLATE_WITHIN_THRESHOLD"
+          },
+          "isolated_enforcement": {
+            "identity_result": "UNKNOWN",
+            "policy_state": "NORMAL",
+            "would_drop": true,
+            "drop": true,
+            "confirmed_identity_anomaly": true,
+            "reason": "RFF_IDENTITY_MISMATCH",
+            "transition": null
+          }
+        },
+        {
+          "emission_id": "rff-dos-4945812d4b98-emission-000192",
+          "enrolled": {
+            "identity_result": "MATCH",
+            "predicted_device_id": 2,
+            "claimed_link_sender_id": 2,
+            "distance": 0.6823293280472318,
+            "threshold": 3.0,
+            "confidence": 0.7214073039611407,
+            "quality": 0.95,
+            "reason": "NEAREST_TEMPLATE_ACCEPTED"
+          },
+          "without_attacker_template": {
+            "identity_result": "UNKNOWN",
+            "predicted_device_id": null,
+            "claimed_link_sender_id": 2,
+            "distance": 29.488516793912947,
+            "threshold": 3.0,
+            "confidence": 0.0,
+            "quality": 0.95,
+            "reason": "NO_TEMPLATE_WITHIN_THRESHOLD"
+          },
+          "isolated_enforcement": {
+            "identity_result": "UNKNOWN",
+            "policy_state": "NORMAL",
+            "would_drop": true,
+            "drop": true,
+            "confirmed_identity_anomaly": true,
+            "reason": "RFF_IDENTITY_MISMATCH",
+            "transition": null
+          }
+        },
+        {
+          "emission_id": "rff-dos-4945812d4b98-emission-000198",
+          "enrolled": {
+            "identity_result": "MATCH",
+            "predicted_device_id": 2,
+            "claimed_link_sender_id": 2,
+            "distance": 0.9518622855039901,
+            "threshold": 3.0,
+            "confidence": 0.6372500150091217,
+            "quality": 0.95,
+            "reason": "NEAREST_TEMPLATE_ACCEPTED"
+          },
+          "without_attacker_template": {
+            "identity_result": "UNKNOWN",
+            "predicted_device_id": null,
+            "claimed_link_sender_id": 2,
+            "distance": 29.08173208837003,
+            "threshold": 3.0,
+            "confidence": 0.0,
+            "quality": 0.95,
+            "reason": "NO_TEMPLATE_WITHIN_THRESHOLD"
+          },
+          "isolated_enforcement": {
+            "identity_result": "UNKNOWN",
+            "policy_state": "NORMAL",
+            "would_drop": true,
+            "drop": true,
+            "confirmed_identity_anomaly": true,
+            "reason": "RFF_IDENTITY_MISMATCH",
+            "transition": null
+          }
+        },
+        {
+          "emission_id": "rff-dos-4945812d4b98-emission-000204",
+          "enrolled": {
+            "identity_result": "MATCH",
+            "predicted_device_id": 2,
+            "claimed_link_sender_id": 2,
+            "distance": 1.236576728910407,
+            "threshold": 3.0,
+            "confidence": 0.5485884317305793,
+            "quality": 0.95,
+            "reason": "NEAREST_TEMPLATE_ACCEPTED"
+          },
+          "without_attacker_template": {
+            "identity_result": "UNKNOWN",
+            "predicted_device_id": null,
+            "claimed_link_sender_id": 2,
+            "distance": 29.143379200922755,
+            "threshold": 3.0,
+            "confidence": 0.0,
+            "quality": 0.95,
+            "reason": "NO_TEMPLATE_WITHIN_THRESHOLD"
+          },
+          "isolated_enforcement": {
+            "identity_result": "UNKNOWN",
+            "policy_state": "NORMAL",
+            "would_drop": true,
+            "drop": true,
+            "confirmed_identity_anomaly": true,
+            "reason": "RFF_IDENTITY_MISMATCH",
+            "transition": null
+          }
+        },
+        {
+          "emission_id": "rff-dos-4945812d4b98-emission-000210",
+          "enrolled": {
+            "identity_result": "MATCH",
+            "predicted_device_id": 2,
+            "claimed_link_sender_id": 2,
+            "distance": 1.4814793701762665,
+            "threshold": 3.0,
+            "confidence": 0.47192625039525,
+            "quality": 0.95,
+            "reason": "NEAREST_TEMPLATE_ACCEPTED"
+          },
+          "without_attacker_template": {
+            "identity_result": "UNKNOWN",
+            "predicted_device_id": null,
+            "claimed_link_sender_id": 2,
+            "distance": 27.879652499584235,
+            "threshold": 3.0,
+            "confidence": 0.0,
+            "quality": 0.95,
+            "reason": "NO_TEMPLATE_WITHIN_THRESHOLD"
+          },
+          "isolated_enforcement": {
+            "identity_result": "UNKNOWN",
+            "policy_state": "NORMAL",
+            "would_drop": true,
+            "drop": true,
+            "confirmed_identity_anomaly": true,
+            "reason": "RFF_IDENTITY_MISMATCH",
+            "transition": null
+          }
+        },
+        {
+          "emission_id": "rff-dos-4945812d4b98-emission-000216",
+          "enrolled": {
+            "identity_result": "MATCH",
+            "predicted_device_id": 2,
+            "claimed_link_sender_id": 2,
+            "distance": 1.0354877412992252,
+            "threshold": 3.0,
+            "confidence": 0.6111311171020043,
+            "quality": 0.95,
+            "reason": "NEAREST_TEMPLATE_ACCEPTED"
+          },
+          "without_attacker_template": {
+            "identity_result": "UNKNOWN",
+            "predicted_device_id": null,
+            "claimed_link_sender_id": 2,
+            "distance": 28.904288684162758,
+            "threshold": 3.0,
+            "confidence": 0.0,
+            "quality": 0.95,
+            "reason": "NO_TEMPLATE_WITHIN_THRESHOLD"
+          },
+          "isolated_enforcement": {
+            "identity_result": "UNKNOWN",
+            "policy_state": "NORMAL",
+            "would_drop": true,
+            "drop": true,
+            "confirmed_identity_anomaly": true,
+            "reason": "RFF_IDENTITY_MISMATCH",
+            "transition": null
+          }
+        },
+        {
+          "emission_id": "rff-dos-4945812d4b98-emission-000222",
+          "enrolled": {
+            "identity_result": "MATCH",
+            "predicted_device_id": 2,
+            "claimed_link_sender_id": 2,
+            "distance": 0.9587767577946468,
+            "threshold": 3.0,
+            "confidence": 0.635249239850564,
+            "quality": 0.95,
+            "reason": "NEAREST_TEMPLATE_ACCEPTED"
+          },
+          "without_attacker_template": {
+            "identity_result": "UNKNOWN",
+            "predicted_device_id": null,
+            "claimed_link_sender_id": 2,
+            "distance": 29.475673214287045,
+            "threshold": 3.0,
+            "confidence": 0.0,
+            "quality": 0.95,
+            "reason": "NO_TEMPLATE_WITHIN_THRESHOLD"
+          },
+          "isolated_enforcement": {
+            "identity_result": "UNKNOWN",
+            "policy_state": "NORMAL",
+            "would_drop": true,
+            "drop": true,
+            "confirmed_identity_anomaly": true,
+            "reason": "RFF_IDENTITY_MISMATCH",
+            "transition": null
+          }
+        },
+        {
+          "emission_id": "rff-dos-4945812d4b98-emission-000228",
+          "enrolled": {
+            "identity_result": "MATCH",
+            "predicted_device_id": 2,
+            "claimed_link_sender_id": 2,
+            "distance": 1.4833702806209512,
+            "threshold": 3.0,
+            "confidence": 0.4717463820181407,
+            "quality": 0.95,
+            "reason": "NEAREST_TEMPLATE_ACCEPTED"
+          },
+          "without_attacker_template": {
+            "identity_result": "UNKNOWN",
+            "predicted_device_id": null,
+            "claimed_link_sender_id": 2,
+            "distance": 29.169005654848355,
+            "threshold": 3.0,
+            "confidence": 0.0,
+            "quality": 0.95,
+            "reason": "NO_TEMPLATE_WITHIN_THRESHOLD"
+          },
+          "isolated_enforcement": {
+            "identity_result": "UNKNOWN",
+            "policy_state": "NORMAL",
+            "would_drop": true,
+            "drop": true,
+            "confirmed_identity_anomaly": true,
+            "reason": "RFF_IDENTITY_MISMATCH",
+            "transition": null
+          }
+        },
+        {
+          "emission_id": "rff-dos-4945812d4b98-emission-000234",
+          "enrolled": {
+            "identity_result": "MATCH",
+            "predicted_device_id": 2,
+            "claimed_link_sender_id": 2,
+            "distance": 1.155423873548621,
+            "threshold": 3.0,
+            "confidence": 0.5739515930356264,
+            "quality": 0.95,
+            "reason": "NEAREST_TEMPLATE_ACCEPTED"
+          },
+          "without_attacker_template": {
+            "identity_result": "UNKNOWN",
+            "predicted_device_id": null,
+            "claimed_link_sender_id": 2,
+            "distance": 29.38945622048396,
+            "threshold": 3.0,
+            "confidence": 0.0,
+            "quality": 0.95,
+            "reason": "NO_TEMPLATE_WITHIN_THRESHOLD"
+          },
+          "isolated_enforcement": {
+            "identity_result": "UNKNOWN",
+            "policy_state": "NORMAL",
+            "would_drop": true,
+            "drop": true,
+            "confirmed_identity_anomaly": true,
+            "reason": "RFF_IDENTITY_MISMATCH",
+            "transition": null
+          }
+        },
+        {
+          "emission_id": "rff-dos-4945812d4b98-emission-000240",
+          "enrolled": {
+            "identity_result": "MATCH",
+            "predicted_device_id": 2,
+            "claimed_link_sender_id": 2,
+            "distance": 1.557695022317643,
+            "threshold": 3.0,
+            "confidence": 0.4485443905707539,
+            "quality": 0.95,
+            "reason": "NEAREST_TEMPLATE_ACCEPTED"
+          },
+          "without_attacker_template": {
+            "identity_result": "UNKNOWN",
+            "predicted_device_id": null,
+            "claimed_link_sender_id": 2,
+            "distance": 28.956347997181627,
+            "threshold": 3.0,
+            "confidence": 0.0,
+            "quality": 0.95,
+            "reason": "NO_TEMPLATE_WITHIN_THRESHOLD"
+          },
+          "isolated_enforcement": {
+            "identity_result": "UNKNOWN",
+            "policy_state": "NORMAL",
+            "would_drop": true,
+            "drop": true,
+            "confirmed_identity_anomaly": true,
+            "reason": "RFF_IDENTITY_MISMATCH",
+            "transition": null
+          }
+        },
+        {
+          "emission_id": "rff-dos-4945812d4b98-emission-000246",
+          "enrolled": {
+            "identity_result": "MATCH",
+            "predicted_device_id": 2,
+            "claimed_link_sender_id": 2,
+            "distance": 0.7758823168387236,
+            "threshold": 3.0,
+            "confidence": 0.6920911738011208,
+            "quality": 0.95,
+            "reason": "NEAREST_TEMPLATE_ACCEPTED"
+          },
+          "without_attacker_template": {
+            "identity_result": "UNKNOWN",
+            "predicted_device_id": null,
+            "claimed_link_sender_id": 2,
+            "distance": 29.110641173131857,
+            "threshold": 3.0,
+            "confidence": 0.0,
+            "quality": 0.95,
+            "reason": "NO_TEMPLATE_WITHIN_THRESHOLD"
+          },
+          "isolated_enforcement": {
+            "identity_result": "UNKNOWN",
+            "policy_state": "NORMAL",
+            "would_drop": true,
+            "drop": true,
+            "confirmed_identity_anomaly": true,
+            "reason": "RFF_IDENTITY_MISMATCH",
+            "transition": null
+          }
+        },
+        {
+          "emission_id": "rff-dos-4945812d4b98-emission-000252",
+          "enrolled": {
+            "identity_result": "MATCH",
+            "predicted_device_id": 2,
+            "claimed_link_sender_id": 2,
+            "distance": 1.0345790537577007,
+            "threshold": 3.0,
+            "confidence": 0.6111777284053691,
+            "quality": 0.95,
+            "reason": "NEAREST_TEMPLATE_ACCEPTED"
+          },
+          "without_attacker_template": {
+            "identity_result": "UNKNOWN",
+            "predicted_device_id": null,
+            "claimed_link_sender_id": 2,
+            "distance": 28.305733527853473,
+            "threshold": 3.0,
+            "confidence": 0.0,
+            "quality": 0.95,
+            "reason": "NO_TEMPLATE_WITHIN_THRESHOLD"
+          },
+          "isolated_enforcement": {
+            "identity_result": "UNKNOWN",
+            "policy_state": "NORMAL",
+            "would_drop": true,
+            "drop": true,
+            "confirmed_identity_anomaly": true,
+            "reason": "RFF_IDENTITY_MISMATCH",
+            "transition": null
+          }
+        },
+        {
+          "emission_id": "rff-dos-4945812d4b98-emission-000304",
+          "enrolled": {
+            "identity_result": "MATCH",
+            "predicted_device_id": 2,
+            "claimed_link_sender_id": 2,
+            "distance": 1.1869493951412498,
+            "threshold": 3.0,
+            "confidence": 0.5637928734728966,
+            "quality": 0.95,
+            "reason": "NEAREST_TEMPLATE_ACCEPTED"
+          },
+          "without_attacker_template": {
+            "identity_result": "UNKNOWN",
+            "predicted_device_id": null,
+            "claimed_link_sender_id": 2,
+            "distance": 28.450140579458857,
+            "threshold": 3.0,
+            "confidence": 0.0,
+            "quality": 0.95,
+            "reason": "NO_TEMPLATE_WITHIN_THRESHOLD"
+          },
+          "isolated_enforcement": {
+            "identity_result": "UNKNOWN",
+            "policy_state": "NORMAL",
+            "would_drop": true,
+            "drop": true,
+            "confirmed_identity_anomaly": true,
+            "reason": "RFF_IDENTITY_MISMATCH",
+            "transition": null
+          }
+        },
+        {
+          "emission_id": "rff-dos-4945812d4b98-emission-000310",
+          "enrolled": {
+            "identity_result": "MATCH",
+            "predicted_device_id": 2,
+            "claimed_link_sender_id": 2,
+            "distance": 1.156530634963206,
+            "threshold": 3.0,
+            "confidence": 0.5735885925414965,
+            "quality": 0.95,
+            "reason": "NEAREST_TEMPLATE_ACCEPTED"
+          },
+          "without_attacker_template": {
+            "identity_result": "UNKNOWN",
+            "predicted_device_id": null,
+            "claimed_link_sender_id": 2,
+            "distance": 29.33797612130821,
+            "threshold": 3.0,
+            "confidence": 0.0,
+            "quality": 0.95,
+            "reason": "NO_TEMPLATE_WITHIN_THRESHOLD"
+          },
+          "isolated_enforcement": {
+            "identity_result": "UNKNOWN",
+            "policy_state": "NORMAL",
+            "would_drop": true,
+            "drop": true,
+            "confirmed_identity_anomaly": true,
+            "reason": "RFF_IDENTITY_MISMATCH",
+            "transition": null
+          }
+        },
+        {
+          "emission_id": "rff-dos-4945812d4b98-emission-000316",
+          "enrolled": {
+            "identity_result": "MATCH",
+            "predicted_device_id": 2,
+            "claimed_link_sender_id": 2,
+            "distance": 1.4425286755703564,
+            "threshold": 3.0,
+            "confidence": 0.4845544006260699,
+            "quality": 0.95,
+            "reason": "NEAREST_TEMPLATE_ACCEPTED"
+          },
+          "without_attacker_template": {
+            "identity_result": "UNKNOWN",
+            "predicted_device_id": null,
+            "claimed_link_sender_id": 2,
+            "distance": 29.468132495123704,
+            "threshold": 3.0,
+            "confidence": 0.0,
+            "quality": 0.95,
+            "reason": "NO_TEMPLATE_WITHIN_THRESHOLD"
+          },
+          "isolated_enforcement": {
+            "identity_result": "UNKNOWN",
+            "policy_state": "NORMAL",
+            "would_drop": true,
+            "drop": true,
+            "confirmed_identity_anomaly": true,
+            "reason": "RFF_IDENTITY_MISMATCH",
+            "transition": null
+          }
+        },
+        {
+          "emission_id": "rff-dos-4945812d4b98-emission-000322",
+          "enrolled": {
+            "identity_result": "MATCH",
+            "predicted_device_id": 2,
+            "claimed_link_sender_id": 2,
+            "distance": 1.120812081743874,
+            "threshold": 3.0,
+            "confidence": 0.5846059713051596,
+            "quality": 0.95,
+            "reason": "NEAREST_TEMPLATE_ACCEPTED"
+          },
+          "without_attacker_template": {
+            "identity_result": "UNKNOWN",
+            "predicted_device_id": null,
+            "claimed_link_sender_id": 2,
+            "distance": 29.038417019968524,
+            "threshold": 3.0,
+            "confidence": 0.0,
+            "quality": 0.95,
+            "reason": "NO_TEMPLATE_WITHIN_THRESHOLD"
+          },
+          "isolated_enforcement": {
+            "identity_result": "UNKNOWN",
+            "policy_state": "NORMAL",
+            "would_drop": true,
+            "drop": true,
+            "confirmed_identity_anomaly": true,
+            "reason": "RFF_IDENTITY_MISMATCH",
+            "transition": null
+          }
+        },
+        {
+          "emission_id": "rff-dos-4945812d4b98-emission-000328",
+          "enrolled": {
+            "identity_result": "MATCH",
+            "predicted_device_id": 2,
+            "claimed_link_sender_id": 2,
+            "distance": 0.9350199215278171,
+            "threshold": 3.0,
+            "confidence": 0.6425387274539045,
+            "quality": 0.95,
+            "reason": "NEAREST_TEMPLATE_ACCEPTED"
+          },
+          "without_attacker_template": {
+            "identity_result": "UNKNOWN",
+            "predicted_device_id": null,
+            "claimed_link_sender_id": 2,
+            "distance": 29.186848650803043,
+            "threshold": 3.0,
+            "confidence": 0.0,
+            "quality": 0.95,
+            "reason": "NO_TEMPLATE_WITHIN_THRESHOLD"
+          },
+          "isolated_enforcement": {
+            "identity_result": "UNKNOWN",
+            "policy_state": "NORMAL",
+            "would_drop": true,
+            "drop": true,
+            "confirmed_identity_anomaly": true,
+            "reason": "RFF_IDENTITY_MISMATCH",
+            "transition": null
+          }
+        },
+        {
+          "emission_id": "rff-dos-4945812d4b98-emission-000334",
+          "enrolled": {
+            "identity_result": "MATCH",
+            "predicted_device_id": 2,
+            "claimed_link_sender_id": 2,
+            "distance": 0.8527032344631934,
+            "threshold": 3.0,
+            "confidence": 0.6681452332394449,
+            "quality": 0.95,
+            "reason": "NEAREST_TEMPLATE_ACCEPTED"
+          },
+          "without_attacker_template": {
+            "identity_result": "UNKNOWN",
+            "predicted_device_id": null,
+            "claimed_link_sender_id": 2,
+            "distance": 29.087192341332656,
+            "threshold": 3.0,
+            "confidence": 0.0,
+            "quality": 0.95,
+            "reason": "NO_TEMPLATE_WITHIN_THRESHOLD"
+          },
+          "isolated_enforcement": {
+            "identity_result": "UNKNOWN",
+            "policy_state": "NORMAL",
+            "would_drop": true,
+            "drop": true,
+            "confirmed_identity_anomaly": true,
+            "reason": "RFF_IDENTITY_MISMATCH",
+            "transition": null
+          }
+        },
+        {
+          "emission_id": "rff-dos-4945812d4b98-emission-000340",
+          "enrolled": {
+            "identity_result": "MATCH",
+            "predicted_device_id": 2,
+            "claimed_link_sender_id": 2,
+            "distance": 1.2004274231600833,
+            "threshold": 3.0,
+            "confidence": 0.5595352210971789,
+            "quality": 0.95,
+            "reason": "NEAREST_TEMPLATE_ACCEPTED"
+          },
+          "without_attacker_template": {
+            "identity_result": "UNKNOWN",
+            "predicted_device_id": null,
+            "claimed_link_sender_id": 2,
+            "distance": 28.28494789914668,
+            "threshold": 3.0,
+            "confidence": 0.0,
+            "quality": 0.95,
+            "reason": "NO_TEMPLATE_WITHIN_THRESHOLD"
+          },
+          "isolated_enforcement": {
+            "identity_result": "UNKNOWN",
+            "policy_state": "NORMAL",
+            "would_drop": true,
+            "drop": true,
+            "confirmed_identity_anomaly": true,
+            "reason": "RFF_IDENTITY_MISMATCH",
+            "transition": null
+          }
+        },
+        {
+          "emission_id": "rff-dos-4945812d4b98-emission-000346",
+          "enrolled": {
+            "identity_result": "MATCH",
+            "predicted_device_id": 2,
+            "claimed_link_sender_id": 2,
+            "distance": 1.4738955071683488,
+            "threshold": 3.0,
+            "confidence": 0.4748295781686887,
+            "quality": 0.95,
+            "reason": "NEAREST_TEMPLATE_ACCEPTED"
+          },
+          "without_attacker_template": {
+            "identity_result": "UNKNOWN",
+            "predicted_device_id": null,
+            "claimed_link_sender_id": 2,
+            "distance": 29.614130562868,
+            "threshold": 3.0,
+            "confidence": 0.0,
+            "quality": 0.95,
+            "reason": "NO_TEMPLATE_WITHIN_THRESHOLD"
+          },
+          "isolated_enforcement": {
+            "identity_result": "UNKNOWN",
+            "policy_state": "NORMAL",
+            "would_drop": true,
+            "drop": true,
+            "confirmed_identity_anomaly": true,
+            "reason": "RFF_IDENTITY_MISMATCH",
+            "transition": null
+          }
+        },
+        {
+          "emission_id": "rff-dos-4945812d4b98-emission-000352",
+          "enrolled": {
+            "identity_result": "MATCH",
+            "predicted_device_id": 2,
+            "claimed_link_sender_id": 2,
+            "distance": 1.44324206730271,
+            "threshold": 3.0,
+            "confidence": 0.4841532099587774,
+            "quality": 0.95,
+            "reason": "NEAREST_TEMPLATE_ACCEPTED"
+          },
+          "without_attacker_template": {
+            "identity_result": "UNKNOWN",
+            "predicted_device_id": null,
+            "claimed_link_sender_id": 2,
+            "distance": 28.88914784179003,
+            "threshold": 3.0,
+            "confidence": 0.0,
+            "quality": 0.95,
+            "reason": "NO_TEMPLATE_WITHIN_THRESHOLD"
+          },
+          "isolated_enforcement": {
+            "identity_result": "UNKNOWN",
+            "policy_state": "NORMAL",
+            "would_drop": true,
+            "drop": true,
+            "confirmed_identity_anomaly": true,
+            "reason": "RFF_IDENTITY_MISMATCH",
+            "transition": null
+          }
+        },
+        {
+          "emission_id": "rff-dos-4945812d4b98-emission-000358",
+          "enrolled": {
+            "identity_result": "MATCH",
+            "predicted_device_id": 2,
+            "claimed_link_sender_id": 2,
+            "distance": 1.4659507740782898,
+            "threshold": 3.0,
+            "confidence": 0.4772250003581282,
+            "quality": 0.95,
+            "reason": "NEAREST_TEMPLATE_ACCEPTED"
+          },
+          "without_attacker_template": {
+            "identity_result": "UNKNOWN",
+            "predicted_device_id": null,
+            "claimed_link_sender_id": 2,
+            "distance": 29.350186273069294,
+            "threshold": 3.0,
+            "confidence": 0.0,
+            "quality": 0.95,
+            "reason": "NO_TEMPLATE_WITHIN_THRESHOLD"
+          },
+          "isolated_enforcement": {
+            "identity_result": "UNKNOWN",
+            "policy_state": "NORMAL",
+            "would_drop": true,
+            "drop": true,
+            "confirmed_identity_anomaly": true,
+            "reason": "RFF_IDENTITY_MISMATCH",
+            "transition": null
+          }
+        },
+        {
+          "emission_id": "rff-dos-4945812d4b98-emission-000364",
+          "enrolled": {
+            "identity_result": "MATCH",
+            "predicted_device_id": 2,
+            "claimed_link_sender_id": 2,
+            "distance": 1.5869159595853612,
+            "threshold": 3.0,
+            "confidence": 0.4395243500946588,
+            "quality": 0.95,
+            "reason": "NEAREST_TEMPLATE_ACCEPTED"
+          },
+          "without_attacker_template": {
+            "identity_result": "UNKNOWN",
+            "predicted_device_id": null,
+            "claimed_link_sender_id": 2,
+            "distance": 29.22209141170595,
+            "threshold": 3.0,
+            "confidence": 0.0,
+            "quality": 0.95,
+            "reason": "NO_TEMPLATE_WITHIN_THRESHOLD"
+          },
+          "isolated_enforcement": {
+            "identity_result": "UNKNOWN",
+            "policy_state": "NORMAL",
+            "would_drop": true,
+            "drop": true,
+            "confirmed_identity_anomaly": true,
+            "reason": "RFF_IDENTITY_MISMATCH",
+            "transition": null
+          }
+        },
+        {
+          "emission_id": "rff-dos-4945812d4b98-emission-000370",
+          "enrolled": {
+            "identity_result": "MATCH",
+            "predicted_device_id": 2,
+            "claimed_link_sender_id": 2,
+            "distance": 0.9611463304747812,
+            "threshold": 3.0,
+            "confidence": 0.6343111311574998,
+            "quality": 0.95,
+            "reason": "NEAREST_TEMPLATE_ACCEPTED"
+          },
+          "without_attacker_template": {
+            "identity_result": "UNKNOWN",
+            "predicted_device_id": null,
+            "claimed_link_sender_id": 2,
+            "distance": 28.963915937979994,
+            "threshold": 3.0,
+            "confidence": 0.0,
+            "quality": 0.95,
+            "reason": "NO_TEMPLATE_WITHIN_THRESHOLD"
+          },
+          "isolated_enforcement": {
+            "identity_result": "UNKNOWN",
+            "policy_state": "NORMAL",
+            "would_drop": true,
+            "drop": true,
+            "confirmed_identity_anomaly": true,
+            "reason": "RFF_IDENTITY_MISMATCH",
+            "transition": null
+          }
+        },
+        {
+          "emission_id": "rff-dos-4945812d4b98-emission-000422",
+          "enrolled": {
+            "identity_result": "MATCH",
+            "predicted_device_id": 2,
+            "claimed_link_sender_id": 2,
+            "distance": 1.7340501743412313,
+            "threshold": 3.0,
+            "confidence": 0.3935267233732866,
+            "quality": 0.95,
+            "reason": "NEAREST_TEMPLATE_ACCEPTED"
+          },
+          "without_attacker_template": {
+            "identity_result": "UNKNOWN",
+            "predicted_device_id": null,
+            "claimed_link_sender_id": 2,
+            "distance": 28.477693353793136,
+            "threshold": 3.0,
+            "confidence": 0.0,
+            "quality": 0.95,
+            "reason": "NO_TEMPLATE_WITHIN_THRESHOLD"
+          },
+          "isolated_enforcement": {
+            "identity_result": "UNKNOWN",
+            "policy_state": "NORMAL",
+            "would_drop": true,
+            "drop": true,
+            "confirmed_identity_anomaly": true,
+            "reason": "RFF_IDENTITY_MISMATCH",
+            "transition": null
+          }
+        },
+        {
+          "emission_id": "rff-dos-4945812d4b98-emission-000428",
+          "enrolled": {
+            "identity_result": "MATCH",
+            "predicted_device_id": 2,
+            "claimed_link_sender_id": 2,
+            "distance": 0.8318981297151383,
+            "threshold": 3.0,
+            "confidence": 0.6746349975865438,
+            "quality": 0.95,
+            "reason": "NEAREST_TEMPLATE_ACCEPTED"
+          },
+          "without_attacker_template": {
+            "identity_result": "UNKNOWN",
+            "predicted_device_id": null,
+            "claimed_link_sender_id": 2,
+            "distance": 29.105216276392703,
+            "threshold": 3.0,
+            "confidence": 0.0,
+            "quality": 0.95,
+            "reason": "NO_TEMPLATE_WITHIN_THRESHOLD"
+          },
+          "isolated_enforcement": {
+            "identity_result": "UNKNOWN",
+            "policy_state": "NORMAL",
+            "would_drop": true,
+            "drop": true,
+            "confirmed_identity_anomaly": true,
+            "reason": "RFF_IDENTITY_MISMATCH",
+            "transition": null
+          }
+        },
+        {
+          "emission_id": "rff-dos-4945812d4b98-emission-000434",
+          "enrolled": {
+            "identity_result": "MATCH",
+            "predicted_device_id": 2,
+            "claimed_link_sender_id": 2,
+            "distance": 0.8828092588434175,
+            "threshold": 3.0,
+            "confidence": 0.6590303430505463,
+            "quality": 0.95,
+            "reason": "NEAREST_TEMPLATE_ACCEPTED"
+          },
+          "without_attacker_template": {
+            "identity_result": "UNKNOWN",
+            "predicted_device_id": null,
+            "claimed_link_sender_id": 2,
+            "distance": 29.753734016169297,
+            "threshold": 3.0,
+            "confidence": 0.0,
+            "quality": 0.95,
+            "reason": "NO_TEMPLATE_WITHIN_THRESHOLD"
+          },
+          "isolated_enforcement": {
+            "identity_result": "UNKNOWN",
+            "policy_state": "NORMAL",
+            "would_drop": true,
+            "drop": true,
+            "confirmed_identity_anomaly": true,
+            "reason": "RFF_IDENTITY_MISMATCH",
+            "transition": null
+          }
+        },
+        {
+          "emission_id": "rff-dos-4945812d4b98-emission-000440",
+          "enrolled": {
+            "identity_result": "MATCH",
+            "predicted_device_id": 2,
+            "claimed_link_sender_id": 2,
+            "distance": 1.2385749987181247,
+            "threshold": 3.0,
+            "confidence": 0.5480140601433273,
+            "quality": 0.95,
+            "reason": "NEAREST_TEMPLATE_ACCEPTED"
+          },
+          "without_attacker_template": {
+            "identity_result": "UNKNOWN",
+            "predicted_device_id": null,
+            "claimed_link_sender_id": 2,
+            "distance": 29.28282742606168,
+            "threshold": 3.0,
+            "confidence": 0.0,
+            "quality": 0.95,
+            "reason": "NO_TEMPLATE_WITHIN_THRESHOLD"
+          },
+          "isolated_enforcement": {
+            "identity_result": "UNKNOWN",
+            "policy_state": "NORMAL",
+            "would_drop": true,
+            "drop": true,
+            "confirmed_identity_anomaly": true,
+            "reason": "RFF_IDENTITY_MISMATCH",
+            "transition": null
+          }
+        },
+        {
+          "emission_id": "rff-dos-4945812d4b98-emission-000446",
+          "enrolled": {
+            "identity_result": "MATCH",
+            "predicted_device_id": 2,
+            "claimed_link_sender_id": 2,
+            "distance": 1.2018560780114873,
+            "threshold": 3.0,
+            "confidence": 0.559121148034665,
+            "quality": 0.95,
+            "reason": "NEAREST_TEMPLATE_ACCEPTED"
+          },
+          "without_attacker_template": {
+            "identity_result": "UNKNOWN",
+            "predicted_device_id": null,
+            "claimed_link_sender_id": 2,
+            "distance": 28.367148316459893,
+            "threshold": 3.0,
+            "confidence": 0.0,
+            "quality": 0.95,
+            "reason": "NO_TEMPLATE_WITHIN_THRESHOLD"
+          },
+          "isolated_enforcement": {
+            "identity_result": "UNKNOWN",
+            "policy_state": "NORMAL",
+            "would_drop": true,
+            "drop": true,
+            "confirmed_identity_anomaly": true,
+            "reason": "RFF_IDENTITY_MISMATCH",
+            "transition": null
+          }
+        },
+        {
+          "emission_id": "rff-dos-4945812d4b98-emission-000452",
+          "enrolled": {
+            "identity_result": "MATCH",
+            "predicted_device_id": 2,
+            "claimed_link_sender_id": 2,
+            "distance": 1.1646391458503098,
+            "threshold": 3.0,
+            "confidence": 0.5711003476264037,
+            "quality": 0.95,
+            "reason": "NEAREST_TEMPLATE_ACCEPTED"
+          },
+          "without_attacker_template": {
+            "identity_result": "UNKNOWN",
+            "predicted_device_id": null,
+            "claimed_link_sender_id": 2,
+            "distance": 29.44461625111971,
+            "threshold": 3.0,
+            "confidence": 0.0,
+            "quality": 0.95,
+            "reason": "NO_TEMPLATE_WITHIN_THRESHOLD"
+          },
+          "isolated_enforcement": {
+            "identity_result": "UNKNOWN",
+            "policy_state": "NORMAL",
+            "would_drop": true,
+            "drop": true,
+            "confirmed_identity_anomaly": true,
+            "reason": "RFF_IDENTITY_MISMATCH",
+            "transition": null
+          }
+        },
+        {
+          "emission_id": "rff-dos-4945812d4b98-emission-000458",
+          "enrolled": {
+            "identity_result": "MATCH",
+            "predicted_device_id": 2,
+            "claimed_link_sender_id": 2,
+            "distance": 1.2074634983393642,
+            "threshold": 3.0,
+            "confidence": 0.5577196858993888,
+            "quality": 0.95,
+            "reason": "NEAREST_TEMPLATE_ACCEPTED"
+          },
+          "without_attacker_template": {
+            "identity_result": "UNKNOWN",
+            "predicted_device_id": null,
+            "claimed_link_sender_id": 2,
+            "distance": 29.327198830208072,
+            "threshold": 3.0,
+            "confidence": 0.0,
+            "quality": 0.95,
+            "reason": "NO_TEMPLATE_WITHIN_THRESHOLD"
+          },
+          "isolated_enforcement": {
+            "identity_result": "UNKNOWN",
+            "policy_state": "NORMAL",
+            "would_drop": true,
+            "drop": true,
+            "confirmed_identity_anomaly": true,
+            "reason": "RFF_IDENTITY_MISMATCH",
+            "transition": null
+          }
+        },
+        {
+          "emission_id": "rff-dos-4945812d4b98-emission-000464",
+          "enrolled": {
+            "identity_result": "MATCH",
+            "predicted_device_id": 2,
+            "claimed_link_sender_id": 2,
+            "distance": 0.8956693321755087,
+            "threshold": 3.0,
+            "confidence": 0.6547441319467229,
+            "quality": 0.95,
+            "reason": "NEAREST_TEMPLATE_ACCEPTED"
+          },
+          "without_attacker_template": {
+            "identity_result": "UNKNOWN",
+            "predicted_device_id": null,
+            "claimed_link_sender_id": 2,
+            "distance": 29.051267003973106,
+            "threshold": 3.0,
+            "confidence": 0.0,
+            "quality": 0.95,
+            "reason": "NO_TEMPLATE_WITHIN_THRESHOLD"
+          },
+          "isolated_enforcement": {
+            "identity_result": "UNKNOWN",
+            "policy_state": "NORMAL",
+            "would_drop": true,
+            "drop": true,
+            "confirmed_identity_anomaly": true,
+            "reason": "RFF_IDENTITY_MISMATCH",
+            "transition": null
+          }
+        },
+        {
+          "emission_id": "rff-dos-4945812d4b98-emission-000470",
+          "enrolled": {
+            "identity_result": "MATCH",
+            "predicted_device_id": 2,
+            "claimed_link_sender_id": 2,
+            "distance": 0.6282169130837405,
+            "threshold": 3.0,
+            "confidence": 0.7381219551976149,
+            "quality": 0.95,
+            "reason": "NEAREST_TEMPLATE_ACCEPTED"
+          },
+          "without_attacker_template": {
+            "identity_result": "UNKNOWN",
+            "predicted_device_id": null,
+            "claimed_link_sender_id": 2,
+            "distance": 29.143232441287047,
+            "threshold": 3.0,
+            "confidence": 0.0,
+            "quality": 0.95,
+            "reason": "NO_TEMPLATE_WITHIN_THRESHOLD"
+          },
+          "isolated_enforcement": {
+            "identity_result": "UNKNOWN",
+            "policy_state": "NORMAL",
+            "would_drop": true,
+            "drop": true,
+            "confirmed_identity_anomaly": true,
+            "reason": "RFF_IDENTITY_MISMATCH",
+            "transition": null
+          }
+        },
+        {
+          "emission_id": "rff-dos-4945812d4b98-emission-000476",
+          "enrolled": {
+            "identity_result": "MATCH",
+            "predicted_device_id": 2,
+            "claimed_link_sender_id": 2,
+            "distance": 1.782450004791884,
+            "threshold": 3.0,
+            "confidence": 0.3786898966660897,
+            "quality": 0.95,
+            "reason": "NEAREST_TEMPLATE_ACCEPTED"
+          },
+          "without_attacker_template": {
+            "identity_result": "UNKNOWN",
+            "predicted_device_id": null,
+            "claimed_link_sender_id": 2,
+            "distance": 29.35320226923879,
+            "threshold": 3.0,
+            "confidence": 0.0,
+            "quality": 0.95,
+            "reason": "NO_TEMPLATE_WITHIN_THRESHOLD"
+          },
+          "isolated_enforcement": {
+            "identity_result": "UNKNOWN",
+            "policy_state": "NORMAL",
+            "would_drop": true,
+            "drop": true,
+            "confirmed_identity_anomaly": true,
+            "reason": "RFF_IDENTITY_MISMATCH",
+            "transition": null
+          }
+        },
+        {
+          "emission_id": "rff-dos-4945812d4b98-emission-000482",
+          "enrolled": {
+            "identity_result": "MATCH",
+            "predicted_device_id": 2,
+            "claimed_link_sender_id": 2,
+            "distance": 1.1062175305545765,
+            "threshold": 3.0,
+            "confidence": 0.5893933620451547,
+            "quality": 0.95,
+            "reason": "NEAREST_TEMPLATE_ACCEPTED"
+          },
+          "without_attacker_template": {
+            "identity_result": "UNKNOWN",
+            "predicted_device_id": null,
+            "claimed_link_sender_id": 2,
+            "distance": 29.70527333087125,
+            "threshold": 3.0,
+            "confidence": 0.0,
+            "quality": 0.95,
+            "reason": "NO_TEMPLATE_WITHIN_THRESHOLD"
+          },
+          "isolated_enforcement": {
+            "identity_result": "UNKNOWN",
+            "policy_state": "NORMAL",
+            "would_drop": true,
+            "drop": true,
+            "confirmed_identity_anomaly": true,
+            "reason": "RFF_IDENTITY_MISMATCH",
+            "transition": null
+          }
+        },
+        {
+          "emission_id": "rff-dos-4945812d4b98-emission-000488",
+          "enrolled": {
+            "identity_result": "MATCH",
+            "predicted_device_id": 2,
+            "claimed_link_sender_id": 2,
+            "distance": 1.2640701180069733,
+            "threshold": 3.0,
+            "confidence": 0.5398006688097929,
+            "quality": 0.95,
+            "reason": "NEAREST_TEMPLATE_ACCEPTED"
+          },
+          "without_attacker_template": {
+            "identity_result": "UNKNOWN",
+            "predicted_device_id": null,
+            "claimed_link_sender_id": 2,
+            "distance": 28.49795442961271,
+            "threshold": 3.0,
+            "confidence": 0.0,
+            "quality": 0.95,
+            "reason": "NO_TEMPLATE_WITHIN_THRESHOLD"
+          },
+          "isolated_enforcement": {
+            "identity_result": "UNKNOWN",
+            "policy_state": "NORMAL",
+            "would_drop": true,
+            "drop": true,
+            "confirmed_identity_anomaly": true,
+            "reason": "RFF_IDENTITY_MISMATCH",
+            "transition": null
+          }
+        },
+        {
+          "emission_id": "rff-dos-4945812d4b98-emission-000540",
+          "enrolled": {
+            "identity_result": "MATCH",
+            "predicted_device_id": 2,
+            "claimed_link_sender_id": 2,
+            "distance": 1.2772254176930595,
+            "threshold": 3.0,
+            "confidence": 0.535989650596834,
+            "quality": 0.95,
+            "reason": "NEAREST_TEMPLATE_ACCEPTED"
+          },
+          "without_attacker_template": {
+            "identity_result": "UNKNOWN",
+            "predicted_device_id": null,
+            "claimed_link_sender_id": 2,
+            "distance": 29.322965857036234,
+            "threshold": 3.0,
+            "confidence": 0.0,
+            "quality": 0.95,
+            "reason": "NO_TEMPLATE_WITHIN_THRESHOLD"
+          },
+          "isolated_enforcement": {
+            "identity_result": "UNKNOWN",
+            "policy_state": "NORMAL",
+            "would_drop": true,
+            "drop": true,
+            "confirmed_identity_anomaly": true,
+            "reason": "RFF_IDENTITY_MISMATCH",
+            "transition": null
+          }
+        },
+        {
+          "emission_id": "rff-dos-4945812d4b98-emission-000546",
+          "enrolled": {
+            "identity_result": "MATCH",
+            "predicted_device_id": 2,
+            "claimed_link_sender_id": 2,
+            "distance": 0.8584583624211478,
+            "threshold": 3.0,
+            "confidence": 0.6660628317928131,
+            "quality": 0.95,
+            "reason": "NEAREST_TEMPLATE_ACCEPTED"
+          },
+          "without_attacker_template": {
+            "identity_result": "UNKNOWN",
+            "predicted_device_id": null,
+            "claimed_link_sender_id": 2,
+            "distance": 28.39987931153958,
+            "threshold": 3.0,
+            "confidence": 0.0,
+            "quality": 0.95,
+            "reason": "NO_TEMPLATE_WITHIN_THRESHOLD"
+          },
+          "isolated_enforcement": {
+            "identity_result": "UNKNOWN",
+            "policy_state": "NORMAL",
+            "would_drop": true,
+            "drop": true,
+            "confirmed_identity_anomaly": true,
+            "reason": "RFF_IDENTITY_MISMATCH",
+            "transition": null
+          }
+        },
+        {
+          "emission_id": "rff-dos-4945812d4b98-emission-000552",
+          "enrolled": {
+            "identity_result": "MATCH",
+            "predicted_device_id": 2,
+            "claimed_link_sender_id": 2,
+            "distance": 1.0272372149151512,
+            "threshold": 3.0,
+            "confidence": 0.6136987743739871,
+            "quality": 0.95,
+            "reason": "NEAREST_TEMPLATE_ACCEPTED"
+          },
+          "without_attacker_template": {
+            "identity_result": "UNKNOWN",
+            "predicted_device_id": null,
+            "claimed_link_sender_id": 2,
+            "distance": 28.89871496694836,
+            "threshold": 3.0,
+            "confidence": 0.0,
+            "quality": 0.95,
+            "reason": "NO_TEMPLATE_WITHIN_THRESHOLD"
+          },
+          "isolated_enforcement": {
+            "identity_result": "UNKNOWN",
+            "policy_state": "NORMAL",
+            "would_drop": true,
+            "drop": true,
+            "confirmed_identity_anomaly": true,
+            "reason": "RFF_IDENTITY_MISMATCH",
+            "transition": null
+          }
+        },
+        {
+          "emission_id": "rff-dos-4945812d4b98-emission-000558",
+          "enrolled": {
+            "identity_result": "MATCH",
+            "predicted_device_id": 2,
+            "claimed_link_sender_id": 2,
+            "distance": 1.0862882018358224,
+            "threshold": 3.0,
+            "confidence": 0.5953757470732977,
+            "quality": 0.95,
+            "reason": "NEAREST_TEMPLATE_ACCEPTED"
+          },
+          "without_attacker_template": {
+            "identity_result": "UNKNOWN",
+            "predicted_device_id": null,
+            "claimed_link_sender_id": 2,
+            "distance": 29.082919553564626,
+            "threshold": 3.0,
+            "confidence": 0.0,
+            "quality": 0.95,
+            "reason": "NO_TEMPLATE_WITHIN_THRESHOLD"
+          },
+          "isolated_enforcement": {
+            "identity_result": "UNKNOWN",
+            "policy_state": "NORMAL",
+            "would_drop": true,
+            "drop": true,
+            "confirmed_identity_anomaly": true,
+            "reason": "RFF_IDENTITY_MISMATCH",
+            "transition": null
+          }
+        },
+        {
+          "emission_id": "rff-dos-4945812d4b98-emission-000564",
+          "enrolled": {
+            "identity_result": "MATCH",
+            "predicted_device_id": 2,
+            "claimed_link_sender_id": 2,
+            "distance": 0.7322283541027381,
+            "threshold": 3.0,
+            "confidence": 0.70572045952736,
+            "quality": 0.95,
+            "reason": "NEAREST_TEMPLATE_ACCEPTED"
+          },
+          "without_attacker_template": {
+            "identity_result": "UNKNOWN",
+            "predicted_device_id": null,
+            "claimed_link_sender_id": 2,
+            "distance": 29.172120011699008,
+            "threshold": 3.0,
+            "confidence": 0.0,
+            "quality": 0.95,
+            "reason": "NO_TEMPLATE_WITHIN_THRESHOLD"
+          },
+          "isolated_enforcement": {
+            "identity_result": "UNKNOWN",
+            "policy_state": "NORMAL",
+            "would_drop": true,
+            "drop": true,
+            "confirmed_identity_anomaly": true,
+            "reason": "RFF_IDENTITY_MISMATCH",
+            "transition": null
+          }
+        },
+        {
+          "emission_id": "rff-dos-4945812d4b98-emission-000570",
+          "enrolled": {
+            "identity_result": "MATCH",
+            "predicted_device_id": 2,
+            "claimed_link_sender_id": 2,
+            "distance": 1.1027982204415834,
+            "threshold": 3.0,
+            "confidence": 0.5901397113928427,
+            "quality": 0.95,
+            "reason": "NEAREST_TEMPLATE_ACCEPTED"
+          },
+          "without_attacker_template": {
+            "identity_result": "UNKNOWN",
+            "predicted_device_id": null,
+            "claimed_link_sender_id": 2,
+            "distance": 28.832706688383023,
+            "threshold": 3.0,
+            "confidence": 0.0,
+            "quality": 0.95,
+            "reason": "NO_TEMPLATE_WITHIN_THRESHOLD"
+          },
+          "isolated_enforcement": {
+            "identity_result": "UNKNOWN",
+            "policy_state": "NORMAL",
+            "would_drop": true,
+            "drop": true,
+            "confirmed_identity_anomaly": true,
+            "reason": "RFF_IDENTITY_MISMATCH",
+            "transition": null
+          }
+        },
+        {
+          "emission_id": "rff-dos-4945812d4b98-emission-000576",
+          "enrolled": {
+            "identity_result": "MATCH",
+            "predicted_device_id": 2,
+            "claimed_link_sender_id": 2,
+            "distance": 1.5455758838030806,
+            "threshold": 3.0,
+            "confidence": 0.45221143655125673,
+            "quality": 0.95,
+            "reason": "NEAREST_TEMPLATE_ACCEPTED"
+          },
+          "without_attacker_template": {
+            "identity_result": "UNKNOWN",
+            "predicted_device_id": null,
+            "claimed_link_sender_id": 2,
+            "distance": 28.60401293193683,
+            "threshold": 3.0,
+            "confidence": 0.0,
+            "quality": 0.95,
+            "reason": "NO_TEMPLATE_WITHIN_THRESHOLD"
+          },
+          "isolated_enforcement": {
+            "identity_result": "UNKNOWN",
+            "policy_state": "NORMAL",
+            "would_drop": true,
+            "drop": true,
+            "confirmed_identity_anomaly": true,
+            "reason": "RFF_IDENTITY_MISMATCH",
+            "transition": null
+          }
+        },
+        {
+          "emission_id": "rff-dos-4945812d4b98-emission-000582",
+          "enrolled": {
+            "identity_result": "MATCH",
+            "predicted_device_id": 2,
+            "claimed_link_sender_id": 2,
+            "distance": 1.2423382536420173,
+            "threshold": 3.0,
+            "confidence": 0.5465558063556123,
+            "quality": 0.95,
+            "reason": "NEAREST_TEMPLATE_ACCEPTED"
+          },
+          "without_attacker_template": {
+            "identity_result": "UNKNOWN",
+            "predicted_device_id": null,
+            "claimed_link_sender_id": 2,
+            "distance": 28.469171498032456,
+            "threshold": 3.0,
+            "confidence": 0.0,
+            "quality": 0.95,
+            "reason": "NO_TEMPLATE_WITHIN_THRESHOLD"
+          },
+          "isolated_enforcement": {
+            "identity_result": "UNKNOWN",
+            "policy_state": "NORMAL",
+            "would_drop": true,
+            "drop": true,
+            "confirmed_identity_anomaly": true,
+            "reason": "RFF_IDENTITY_MISMATCH",
+            "transition": null
+          }
+        },
+        {
+          "emission_id": "rff-dos-4945812d4b98-emission-000588",
+          "enrolled": {
+            "identity_result": "MATCH",
+            "predicted_device_id": 2,
+            "claimed_link_sender_id": 2,
+            "distance": 0.7871093422741795,
+            "threshold": 3.0,
+            "confidence": 0.6887677294035398,
+            "quality": 0.95,
+            "reason": "NEAREST_TEMPLATE_ACCEPTED"
+          },
+          "without_attacker_template": {
+            "identity_result": "UNKNOWN",
+            "predicted_device_id": null,
+            "claimed_link_sender_id": 2,
+            "distance": 29.53132701074137,
+            "threshold": 3.0,
+            "confidence": 0.0,
+            "quality": 0.95,
+            "reason": "NO_TEMPLATE_WITHIN_THRESHOLD"
+          },
+          "isolated_enforcement": {
+            "identity_result": "UNKNOWN",
+            "policy_state": "NORMAL",
+            "would_drop": true,
+            "drop": true,
+            "confirmed_identity_anomaly": true,
+            "reason": "RFF_IDENTITY_MISMATCH",
+            "transition": null
+          }
+        },
+        {
+          "emission_id": "rff-dos-4945812d4b98-emission-000594",
+          "enrolled": {
+            "identity_result": "MATCH",
+            "predicted_device_id": 2,
+            "claimed_link_sender_id": 2,
+            "distance": 1.219590135996324,
+            "threshold": 3.0,
+            "confidence": 0.553853610168344,
+            "quality": 0.95,
+            "reason": "NEAREST_TEMPLATE_ACCEPTED"
+          },
+          "without_attacker_template": {
+            "identity_result": "UNKNOWN",
+            "predicted_device_id": null,
+            "claimed_link_sender_id": 2,
+            "distance": 29.071453047819734,
+            "threshold": 3.0,
+            "confidence": 0.0,
+            "quality": 0.95,
+            "reason": "NO_TEMPLATE_WITHIN_THRESHOLD"
+          },
+          "isolated_enforcement": {
+            "identity_result": "UNKNOWN",
+            "policy_state": "NORMAL",
+            "would_drop": true,
+            "drop": true,
+            "confirmed_identity_anomaly": true,
+            "reason": "RFF_IDENTITY_MISMATCH",
+            "transition": null
+          }
+        },
+        {
+          "emission_id": "rff-dos-4945812d4b98-emission-000600",
+          "enrolled": {
+            "identity_result": "MATCH",
+            "predicted_device_id": 2,
+            "claimed_link_sender_id": 2,
+            "distance": 1.3113837161890833,
+            "threshold": 3.0,
+            "confidence": 0.5253918114881977,
+            "quality": 0.95,
+            "reason": "NEAREST_TEMPLATE_ACCEPTED"
+          },
+          "without_attacker_template": {
+            "identity_result": "UNKNOWN",
+            "predicted_device_id": null,
+            "claimed_link_sender_id": 2,
+            "distance": 29.44728975305554,
+            "threshold": 3.0,
+            "confidence": 0.0,
+            "quality": 0.95,
+            "reason": "NO_TEMPLATE_WITHIN_THRESHOLD"
+          },
+          "isolated_enforcement": {
+            "identity_result": "UNKNOWN",
+            "policy_state": "NORMAL",
+            "would_drop": true,
+            "drop": true,
+            "confirmed_identity_anomaly": true,
+            "reason": "RFF_IDENTITY_MISMATCH",
+            "transition": null
+          }
+        },
+        {
+          "emission_id": "rff-dos-4945812d4b98-emission-000606",
+          "enrolled": {
+            "identity_result": "MATCH",
+            "predicted_device_id": 2,
+            "claimed_link_sender_id": 2,
+            "distance": 0.9346935595562406,
+            "threshold": 3.0,
+            "confidence": 0.6426574205550439,
+            "quality": 0.95,
+            "reason": "NEAREST_TEMPLATE_ACCEPTED"
+          },
+          "without_attacker_template": {
+            "identity_result": "UNKNOWN",
+            "predicted_device_id": null,
+            "claimed_link_sender_id": 2,
+            "distance": 29.229923356204758,
+            "threshold": 3.0,
+            "confidence": 0.0,
+            "quality": 0.95,
+            "reason": "NO_TEMPLATE_WITHIN_THRESHOLD"
+          },
+          "isolated_enforcement": {
+            "identity_result": "UNKNOWN",
+            "policy_state": "NORMAL",
+            "would_drop": true,
+            "drop": true,
+            "confirmed_identity_anomaly": true,
+            "reason": "RFF_IDENTITY_MISMATCH",
+            "transition": null
+          }
+        },
+        {
+          "emission_id": "rff-dos-4945812d4b98-emission-000658",
+          "enrolled": {
+            "identity_result": "MATCH",
+            "predicted_device_id": 2,
+            "claimed_link_sender_id": 2,
+            "distance": 1.1206404522683866,
+            "threshold": 3.0,
+            "confidence": 0.5846352852872563,
+            "quality": 0.95,
+            "reason": "NEAREST_TEMPLATE_ACCEPTED"
+          },
+          "without_attacker_template": {
+            "identity_result": "UNKNOWN",
+            "predicted_device_id": null,
+            "claimed_link_sender_id": 2,
+            "distance": 28.973047244466915,
+            "threshold": 3.0,
+            "confidence": 0.0,
+            "quality": 0.95,
+            "reason": "NO_TEMPLATE_WITHIN_THRESHOLD"
+          },
+          "isolated_enforcement": {
+            "identity_result": "UNKNOWN",
+            "policy_state": "NORMAL",
+            "would_drop": true,
+            "drop": true,
+            "confirmed_identity_anomaly": true,
+            "reason": "RFF_IDENTITY_MISMATCH",
+            "transition": null
+          }
+        },
+        {
+          "emission_id": "rff-dos-4945812d4b98-emission-000664",
+          "enrolled": {
+            "identity_result": "MATCH",
+            "predicted_device_id": 2,
+            "claimed_link_sender_id": 2,
+            "distance": 0.9183376341556639,
+            "threshold": 3.0,
+            "confidence": 0.647612981147177,
+            "quality": 0.95,
+            "reason": "NEAREST_TEMPLATE_ACCEPTED"
+          },
+          "without_attacker_template": {
+            "identity_result": "UNKNOWN",
+            "predicted_device_id": null,
+            "claimed_link_sender_id": 2,
+            "distance": 28.880656807542042,
+            "threshold": 3.0,
+            "confidence": 0.0,
+            "quality": 0.95,
+            "reason": "NO_TEMPLATE_WITHIN_THRESHOLD"
+          },
+          "isolated_enforcement": {
+            "identity_result": "UNKNOWN",
+            "policy_state": "NORMAL",
+            "would_drop": true,
+            "drop": true,
+            "confirmed_identity_anomaly": true,
+            "reason": "RFF_IDENTITY_MISMATCH",
+            "transition": null
+          }
+        },
+        {
+          "emission_id": "rff-dos-4945812d4b98-emission-000670",
+          "enrolled": {
+            "identity_result": "MATCH",
+            "predicted_device_id": 2,
+            "claimed_link_sender_id": 2,
+            "distance": 0.45329710152479197,
+            "threshold": 3.0,
+            "confidence": 0.7925607797028981,
+            "quality": 0.95,
+            "reason": "NEAREST_TEMPLATE_ACCEPTED"
+          },
+          "without_attacker_template": {
+            "identity_result": "UNKNOWN",
+            "predicted_device_id": null,
+            "claimed_link_sender_id": 2,
+            "distance": 28.972652982872365,
+            "threshold": 3.0,
+            "confidence": 0.0,
+            "quality": 0.95,
+            "reason": "NO_TEMPLATE_WITHIN_THRESHOLD"
+          },
+          "isolated_enforcement": {
+            "identity_result": "UNKNOWN",
+            "policy_state": "NORMAL",
+            "would_drop": true,
+            "drop": true,
+            "confirmed_identity_anomaly": true,
+            "reason": "RFF_IDENTITY_MISMATCH",
+            "transition": null
+          }
+        },
+        {
+          "emission_id": "rff-dos-4945812d4b98-emission-000676",
+          "enrolled": {
+            "identity_result": "MATCH",
+            "predicted_device_id": 2,
+            "claimed_link_sender_id": 2,
+            "distance": 1.4360657267897112,
+            "threshold": 3.0,
+            "confidence": 0.48657791489680224,
+            "quality": 0.95,
+            "reason": "NEAREST_TEMPLATE_ACCEPTED"
+          },
+          "without_attacker_template": {
+            "identity_result": "UNKNOWN",
+            "predicted_device_id": null,
+            "claimed_link_sender_id": 2,
+            "distance": 29.503750268170602,
+            "threshold": 3.0,
+            "confidence": 0.0,
+            "quality": 0.95,
+            "reason": "NO_TEMPLATE_WITHIN_THRESHOLD"
+          },
+          "isolated_enforcement": {
+            "identity_result": "UNKNOWN",
+            "policy_state": "NORMAL",
+            "would_drop": true,
+            "drop": true,
+            "confirmed_identity_anomaly": true,
+            "reason": "RFF_IDENTITY_MISMATCH",
+            "transition": null
+          }
+        },
+        {
+          "emission_id": "rff-dos-4945812d4b98-emission-000682",
+          "enrolled": {
+            "identity_result": "MATCH",
+            "predicted_device_id": 2,
+            "claimed_link_sender_id": 2,
+            "distance": 1.5882180520359672,
+            "threshold": 3.0,
+            "confidence": 0.4390464654986393,
+            "quality": 0.95,
+            "reason": "NEAREST_TEMPLATE_ACCEPTED"
+          },
+          "without_attacker_template": {
+            "identity_result": "UNKNOWN",
+            "predicted_device_id": null,
+            "claimed_link_sender_id": 2,
+            "distance": 28.967641245635402,
+            "threshold": 3.0,
+            "confidence": 0.0,
+            "quality": 0.95,
+            "reason": "NO_TEMPLATE_WITHIN_THRESHOLD"
+          },
+          "isolated_enforcement": {
+            "identity_result": "UNKNOWN",
+            "policy_state": "NORMAL",
+            "would_drop": true,
+            "drop": true,
+            "confirmed_identity_anomaly": true,
+            "reason": "RFF_IDENTITY_MISMATCH",
+            "transition": null
+          }
+        },
+        {
+          "emission_id": "rff-dos-4945812d4b98-emission-000688",
+          "enrolled": {
+            "identity_result": "MATCH",
+            "predicted_device_id": 2,
+            "claimed_link_sender_id": 2,
+            "distance": 1.0452782836507528,
+            "threshold": 3.0,
+            "confidence": 0.6080774411679462,
+            "quality": 0.95,
+            "reason": "NEAREST_TEMPLATE_ACCEPTED"
+          },
+          "without_attacker_template": {
+            "identity_result": "UNKNOWN",
+            "predicted_device_id": null,
+            "claimed_link_sender_id": 2,
+            "distance": 28.893341411250866,
+            "threshold": 3.0,
+            "confidence": 0.0,
+            "quality": 0.95,
+            "reason": "NO_TEMPLATE_WITHIN_THRESHOLD"
+          },
+          "isolated_enforcement": {
+            "identity_result": "UNKNOWN",
+            "policy_state": "NORMAL",
+            "would_drop": true,
+            "drop": true,
+            "confirmed_identity_anomaly": true,
+            "reason": "RFF_IDENTITY_MISMATCH",
+            "transition": null
+          }
+        },
+        {
+          "emission_id": "rff-dos-4945812d4b98-emission-000694",
+          "enrolled": {
+            "identity_result": "MATCH",
+            "predicted_device_id": 2,
+            "claimed_link_sender_id": 2,
+            "distance": 0.9945040229138171,
+            "threshold": 3.0,
+            "confidence": 0.6238051229518401,
+            "quality": 0.95,
+            "reason": "NEAREST_TEMPLATE_ACCEPTED"
+          },
+          "without_attacker_template": {
+            "identity_result": "UNKNOWN",
+            "predicted_device_id": null,
+            "claimed_link_sender_id": 2,
+            "distance": 28.673406013122676,
+            "threshold": 3.0,
+            "confidence": 0.0,
+            "quality": 0.95,
+            "reason": "NO_TEMPLATE_WITHIN_THRESHOLD"
+          },
+          "isolated_enforcement": {
+            "identity_result": "UNKNOWN",
+            "policy_state": "NORMAL",
+            "would_drop": true,
+            "drop": true,
+            "confirmed_identity_anomaly": true,
+            "reason": "RFF_IDENTITY_MISMATCH",
+            "transition": null
+          }
+        },
+        {
+          "emission_id": "rff-dos-4945812d4b98-emission-000700",
+          "enrolled": {
+            "identity_result": "MATCH",
+            "predicted_device_id": 2,
+            "claimed_link_sender_id": 2,
+            "distance": 1.1504692633464386,
+            "threshold": 3.0,
+            "confidence": 0.5752346392941684,
+            "quality": 0.95,
+            "reason": "NEAREST_TEMPLATE_ACCEPTED"
+          },
+          "without_attacker_template": {
+            "identity_result": "UNKNOWN",
+            "predicted_device_id": null,
+            "claimed_link_sender_id": 2,
+            "distance": 28.673410225640552,
+            "threshold": 3.0,
+            "confidence": 0.0,
+            "quality": 0.95,
+            "reason": "NO_TEMPLATE_WITHIN_THRESHOLD"
+          },
+          "isolated_enforcement": {
+            "identity_result": "UNKNOWN",
+            "policy_state": "NORMAL",
+            "would_drop": true,
+            "drop": true,
+            "confirmed_identity_anomaly": true,
+            "reason": "RFF_IDENTITY_MISMATCH",
+            "transition": null
+          }
+        },
+        {
+          "emission_id": "rff-dos-4945812d4b98-emission-000706",
+          "enrolled": {
+            "identity_result": "MATCH",
+            "predicted_device_id": 2,
+            "claimed_link_sender_id": 2,
+            "distance": 0.7149042897139947,
+            "threshold": 3.0,
+            "confidence": 0.7109388429405039,
+            "quality": 0.95,
+            "reason": "NEAREST_TEMPLATE_ACCEPTED"
+          },
+          "without_attacker_template": {
+            "identity_result": "UNKNOWN",
+            "predicted_device_id": null,
+            "claimed_link_sender_id": 2,
+            "distance": 28.760274577978397,
+            "threshold": 3.0,
+            "confidence": 0.0,
+            "quality": 0.95,
+            "reason": "NO_TEMPLATE_WITHIN_THRESHOLD"
+          },
+          "isolated_enforcement": {
+            "identity_result": "UNKNOWN",
+            "policy_state": "NORMAL",
+            "would_drop": true,
+            "drop": true,
+            "confirmed_identity_anomaly": true,
+            "reason": "RFF_IDENTITY_MISMATCH",
+            "transition": null
+          }
+        },
+        {
+          "emission_id": "rff-dos-4945812d4b98-emission-000712",
+          "enrolled": {
+            "identity_result": "MATCH",
+            "predicted_device_id": 2,
+            "claimed_link_sender_id": 2,
+            "distance": 0.836733833995428,
+            "threshold": 3.0,
+            "confidence": 0.6732375995847925,
+            "quality": 0.95,
+            "reason": "NEAREST_TEMPLATE_ACCEPTED"
+          },
+          "without_attacker_template": {
+            "identity_result": "UNKNOWN",
+            "predicted_device_id": null,
+            "claimed_link_sender_id": 2,
+            "distance": 29.371763990483718,
+            "threshold": 3.0,
+            "confidence": 0.0,
+            "quality": 0.95,
+            "reason": "NO_TEMPLATE_WITHIN_THRESHOLD"
+          },
+          "isolated_enforcement": {
+            "identity_result": "UNKNOWN",
+            "policy_state": "NORMAL",
+            "would_drop": true,
+            "drop": true,
+            "confirmed_identity_anomaly": true,
+            "reason": "RFF_IDENTITY_MISMATCH",
+            "transition": null
+          }
+        },
+        {
+          "emission_id": "rff-dos-4945812d4b98-emission-000718",
+          "enrolled": {
+            "identity_result": "MATCH",
+            "predicted_device_id": 2,
+            "claimed_link_sender_id": 2,
+            "distance": 1.0975084033128757,
+            "threshold": 3.0,
+            "confidence": 0.591699035404904,
+            "quality": 0.95,
+            "reason": "NEAREST_TEMPLATE_ACCEPTED"
+          },
+          "without_attacker_template": {
+            "identity_result": "UNKNOWN",
+            "predicted_device_id": null,
+            "claimed_link_sender_id": 2,
+            "distance": 28.601413296705196,
+            "threshold": 3.0,
+            "confidence": 0.0,
+            "quality": 0.95,
+            "reason": "NO_TEMPLATE_WITHIN_THRESHOLD"
+          },
+          "isolated_enforcement": {
+            "identity_result": "UNKNOWN",
+            "policy_state": "NORMAL",
+            "would_drop": true,
+            "drop": true,
+            "confirmed_identity_anomaly": true,
+            "reason": "RFF_IDENTITY_MISMATCH",
+            "transition": null
+          }
+        },
+        {
+          "emission_id": "rff-dos-4945812d4b98-emission-000724",
+          "enrolled": {
+            "identity_result": "MATCH",
+            "predicted_device_id": 2,
+            "claimed_link_sender_id": 2,
+            "distance": 1.6986546921209487,
+            "threshold": 3.0,
+            "confidence": 0.40462001794617963,
+            "quality": 0.95,
+            "reason": "NEAREST_TEMPLATE_ACCEPTED"
+          },
+          "without_attacker_template": {
+            "identity_result": "UNKNOWN",
+            "predicted_device_id": null,
+            "claimed_link_sender_id": 2,
+            "distance": 28.772003532111682,
+            "threshold": 3.0,
+            "confidence": 0.0,
+            "quality": 0.95,
+            "reason": "NO_TEMPLATE_WITHIN_THRESHOLD"
+          },
+          "isolated_enforcement": {
+            "identity_result": "UNKNOWN",
+            "policy_state": "NORMAL",
+            "would_drop": true,
+            "drop": true,
+            "confirmed_identity_anomaly": true,
+            "reason": "RFF_IDENTITY_MISMATCH",
+            "transition": null
+          }
+        },
+        {
+          "emission_id": "rff-dos-4945812d4b98-emission-000777",
+          "enrolled": {
+            "identity_result": "MATCH",
+            "predicted_device_id": 2,
+            "claimed_link_sender_id": 2,
+            "distance": 1.0374169284126973,
+            "threshold": 3.0,
+            "confidence": 0.6106624344514572,
+            "quality": 0.95,
+            "reason": "NEAREST_TEMPLATE_ACCEPTED"
+          },
+          "without_attacker_template": {
+            "identity_result": "UNKNOWN",
+            "predicted_device_id": null,
+            "claimed_link_sender_id": 2,
+            "distance": 29.250818955426215,
+            "threshold": 3.0,
+            "confidence": 0.0,
+            "quality": 0.95,
+            "reason": "NO_TEMPLATE_WITHIN_THRESHOLD"
+          },
+          "isolated_enforcement": {
+            "identity_result": "UNKNOWN",
+            "policy_state": "NORMAL",
+            "would_drop": true,
+            "drop": true,
+            "confirmed_identity_anomaly": true,
+            "reason": "RFF_IDENTITY_MISMATCH",
+            "transition": null
+          }
+        },
+        {
+          "emission_id": "rff-dos-4945812d4b98-emission-000783",
+          "enrolled": {
+            "identity_result": "MATCH",
+            "predicted_device_id": 2,
+            "claimed_link_sender_id": 2,
+            "distance": 1.2176003075134976,
+            "threshold": 3.0,
+            "confidence": 0.554526738547394,
+            "quality": 0.95,
+            "reason": "NEAREST_TEMPLATE_ACCEPTED"
+          },
+          "without_attacker_template": {
+            "identity_result": "UNKNOWN",
+            "predicted_device_id": null,
+            "claimed_link_sender_id": 2,
+            "distance": 29.224480077029682,
+            "threshold": 3.0,
+            "confidence": 0.0,
+            "quality": 0.95,
+            "reason": "NO_TEMPLATE_WITHIN_THRESHOLD"
+          },
+          "isolated_enforcement": {
+            "identity_result": "UNKNOWN",
+            "policy_state": "NORMAL",
+            "would_drop": true,
+            "drop": true,
+            "confirmed_identity_anomaly": true,
+            "reason": "RFF_IDENTITY_MISMATCH",
+            "transition": null
+          }
+        },
+        {
+          "emission_id": "rff-dos-4945812d4b98-emission-000789",
+          "enrolled": {
+            "identity_result": "MATCH",
+            "predicted_device_id": 2,
+            "claimed_link_sender_id": 2,
+            "distance": 0.9722522973104435,
+            "threshold": 3.0,
+            "confidence": 0.6309033093051506,
+            "quality": 0.95,
+            "reason": "NEAREST_TEMPLATE_ACCEPTED"
+          },
+          "without_attacker_template": {
+            "identity_result": "UNKNOWN",
+            "predicted_device_id": null,
+            "claimed_link_sender_id": 2,
+            "distance": 29.095402551811514,
+            "threshold": 3.0,
+            "confidence": 0.0,
+            "quality": 0.95,
+            "reason": "NO_TEMPLATE_WITHIN_THRESHOLD"
+          },
+          "isolated_enforcement": {
+            "identity_result": "UNKNOWN",
+            "policy_state": "NORMAL",
+            "would_drop": true,
+            "drop": true,
+            "confirmed_identity_anomaly": true,
+            "reason": "RFF_IDENTITY_MISMATCH",
+            "transition": null
+          }
+        },
+        {
+          "emission_id": "rff-dos-4945812d4b98-emission-000795",
+          "enrolled": {
+            "identity_result": "MATCH",
+            "predicted_device_id": 2,
+            "claimed_link_sender_id": 2,
+            "distance": 1.0013335571797217,
+            "threshold": 3.0,
+            "confidence": 0.62166057440009,
+            "quality": 0.95,
+            "reason": "NEAREST_TEMPLATE_ACCEPTED"
+          },
+          "without_attacker_template": {
+            "identity_result": "UNKNOWN",
+            "predicted_device_id": null,
+            "claimed_link_sender_id": 2,
+            "distance": 28.629548423853194,
+            "threshold": 3.0,
+            "confidence": 0.0,
+            "quality": 0.95,
+            "reason": "NO_TEMPLATE_WITHIN_THRESHOLD"
+          },
+          "isolated_enforcement": {
+            "identity_result": "UNKNOWN",
+            "policy_state": "NORMAL",
+            "would_drop": true,
+            "drop": true,
+            "confirmed_identity_anomaly": true,
+            "reason": "RFF_IDENTITY_MISMATCH",
+            "transition": null
+          }
+        },
+        {
+          "emission_id": "rff-dos-4945812d4b98-emission-000801",
+          "enrolled": {
+            "identity_result": "MATCH",
+            "predicted_device_id": 2,
+            "claimed_link_sender_id": 2,
+            "distance": 1.6850711924266928,
+            "threshold": 3.0,
+            "confidence": 0.4086896393793793,
+            "quality": 0.95,
+            "reason": "NEAREST_TEMPLATE_ACCEPTED"
+          },
+          "without_attacker_template": {
+            "identity_result": "UNKNOWN",
+            "predicted_device_id": null,
+            "claimed_link_sender_id": 2,
+            "distance": 28.20791759109378,
+            "threshold": 3.0,
+            "confidence": 0.0,
+            "quality": 0.95,
+            "reason": "NO_TEMPLATE_WITHIN_THRESHOLD"
+          },
+          "isolated_enforcement": {
+            "identity_result": "UNKNOWN",
+            "policy_state": "NORMAL",
+            "would_drop": true,
+            "drop": true,
+            "confirmed_identity_anomaly": true,
+            "reason": "RFF_IDENTITY_MISMATCH",
+            "transition": null
+          }
+        },
+        {
+          "emission_id": "rff-dos-4945812d4b98-emission-000807",
+          "enrolled": {
+            "identity_result": "MATCH",
+            "predicted_device_id": 2,
+            "claimed_link_sender_id": 2,
+            "distance": 1.2366228336808311,
+            "threshold": 3.0,
+            "confidence": 0.5484369406621528,
+            "quality": 0.95,
+            "reason": "NEAREST_TEMPLATE_ACCEPTED"
+          },
+          "without_attacker_template": {
+            "identity_result": "UNKNOWN",
+            "predicted_device_id": null,
+            "claimed_link_sender_id": 2,
+            "distance": 28.75249525627462,
+            "threshold": 3.0,
+            "confidence": 0.0,
+            "quality": 0.95,
+            "reason": "NO_TEMPLATE_WITHIN_THRESHOLD"
+          },
+          "isolated_enforcement": {
+            "identity_result": "UNKNOWN",
+            "policy_state": "NORMAL",
+            "would_drop": true,
+            "drop": true,
+            "confirmed_identity_anomaly": true,
+            "reason": "RFF_IDENTITY_MISMATCH",
+            "transition": null
+          }
+        },
+        {
+          "emission_id": "rff-dos-4945812d4b98-emission-000813",
+          "enrolled": {
+            "identity_result": "MATCH",
+            "predicted_device_id": 2,
+            "claimed_link_sender_id": 2,
+            "distance": 1.2305694605500146,
+            "threshold": 3.0,
+            "confidence": 0.5505062228999547,
+            "quality": 0.95,
+            "reason": "NEAREST_TEMPLATE_ACCEPTED"
+          },
+          "without_attacker_template": {
+            "identity_result": "UNKNOWN",
+            "predicted_device_id": null,
+            "claimed_link_sender_id": 2,
+            "distance": 29.279132364139834,
+            "threshold": 3.0,
+            "confidence": 0.0,
+            "quality": 0.95,
+            "reason": "NO_TEMPLATE_WITHIN_THRESHOLD"
+          },
+          "isolated_enforcement": {
+            "identity_result": "UNKNOWN",
+            "policy_state": "NORMAL",
+            "would_drop": true,
+            "drop": true,
+            "confirmed_identity_anomaly": true,
+            "reason": "RFF_IDENTITY_MISMATCH",
+            "transition": null
+          }
+        },
+        {
+          "emission_id": "rff-dos-4945812d4b98-emission-000819",
+          "enrolled": {
+            "identity_result": "MATCH",
+            "predicted_device_id": 2,
+            "claimed_link_sender_id": 2,
+            "distance": 1.1281340374531572,
+            "threshold": 3.0,
+            "confidence": 0.5823093695716766,
+            "quality": 0.95,
+            "reason": "NEAREST_TEMPLATE_ACCEPTED"
+          },
+          "without_attacker_template": {
+            "identity_result": "UNKNOWN",
+            "predicted_device_id": null,
+            "claimed_link_sender_id": 2,
+            "distance": 28.994665711817362,
+            "threshold": 3.0,
+            "confidence": 0.0,
+            "quality": 0.95,
+            "reason": "NO_TEMPLATE_WITHIN_THRESHOLD"
+          },
+          "isolated_enforcement": {
+            "identity_result": "UNKNOWN",
+            "policy_state": "NORMAL",
+            "would_drop": true,
+            "drop": true,
+            "confirmed_identity_anomaly": true,
+            "reason": "RFF_IDENTITY_MISMATCH",
+            "transition": null
+          }
+        },
+        {
+          "emission_id": "rff-dos-4945812d4b98-emission-000825",
+          "enrolled": {
+            "identity_result": "MATCH",
+            "predicted_device_id": 2,
+            "claimed_link_sender_id": 2,
+            "distance": 1.5408231444066383,
+            "threshold": 3.0,
+            "confidence": 0.45381961457644077,
+            "quality": 0.95,
+            "reason": "NEAREST_TEMPLATE_ACCEPTED"
+          },
+          "without_attacker_template": {
+            "identity_result": "UNKNOWN",
+            "predicted_device_id": null,
+            "claimed_link_sender_id": 2,
+            "distance": 29.03485654855521,
+            "threshold": 3.0,
+            "confidence": 0.0,
+            "quality": 0.95,
+            "reason": "NO_TEMPLATE_WITHIN_THRESHOLD"
+          },
+          "isolated_enforcement": {
+            "identity_result": "UNKNOWN",
+            "policy_state": "NORMAL",
+            "would_drop": true,
+            "drop": true,
+            "confirmed_identity_anomaly": true,
+            "reason": "RFF_IDENTITY_MISMATCH",
+            "transition": null
+          }
+        },
+        {
+          "emission_id": "rff-dos-4945812d4b98-emission-000831",
+          "enrolled": {
+            "identity_result": "MATCH",
+            "predicted_device_id": 2,
+            "claimed_link_sender_id": 2,
+            "distance": 1.1281455800005502,
+            "threshold": 3.0,
+            "confidence": 0.5824269410868604,
+            "quality": 0.95,
+            "reason": "NEAREST_TEMPLATE_ACCEPTED"
+          },
+          "without_attacker_template": {
+            "identity_result": "UNKNOWN",
+            "predicted_device_id": null,
+            "claimed_link_sender_id": 2,
+            "distance": 29.327490846843894,
+            "threshold": 3.0,
+            "confidence": 0.0,
+            "quality": 0.95,
+            "reason": "NO_TEMPLATE_WITHIN_THRESHOLD"
+          },
+          "isolated_enforcement": {
+            "identity_result": "UNKNOWN",
+            "policy_state": "NORMAL",
+            "would_drop": true,
+            "drop": true,
+            "confirmed_identity_anomaly": true,
+            "reason": "RFF_IDENTITY_MISMATCH",
+            "transition": null
+          }
+        },
+        {
+          "emission_id": "rff-dos-4945812d4b98-emission-000837",
+          "enrolled": {
+            "identity_result": "MATCH",
+            "predicted_device_id": 2,
+            "claimed_link_sender_id": 2,
+            "distance": 1.067780093065301,
+            "threshold": 3.0,
+            "confidence": 0.600997016238088,
+            "quality": 0.95,
+            "reason": "NEAREST_TEMPLATE_ACCEPTED"
+          },
+          "without_attacker_template": {
+            "identity_result": "UNKNOWN",
+            "predicted_device_id": null,
+            "claimed_link_sender_id": 2,
+            "distance": 28.705872994731607,
+            "threshold": 3.0,
+            "confidence": 0.0,
+            "quality": 0.95,
+            "reason": "NO_TEMPLATE_WITHIN_THRESHOLD"
+          },
+          "isolated_enforcement": {
+            "identity_result": "UNKNOWN",
+            "policy_state": "NORMAL",
+            "would_drop": true,
+            "drop": true,
+            "confirmed_identity_anomaly": true,
+            "reason": "RFF_IDENTITY_MISMATCH",
+            "transition": null
+          }
+        },
+        {
+          "emission_id": "rff-dos-4945812d4b98-emission-000843",
+          "enrolled": {
+            "identity_result": "MATCH",
+            "predicted_device_id": 2,
+            "claimed_link_sender_id": 2,
+            "distance": 1.604290763445888,
+            "threshold": 3.0,
+            "confidence": 0.43408401082640136,
+            "quality": 0.95,
+            "reason": "NEAREST_TEMPLATE_ACCEPTED"
+          },
+          "without_attacker_template": {
+            "identity_result": "UNKNOWN",
+            "predicted_device_id": null,
+            "claimed_link_sender_id": 2,
+            "distance": 29.110758578105948,
+            "threshold": 3.0,
+            "confidence": 0.0,
+            "quality": 0.95,
+            "reason": "NO_TEMPLATE_WITHIN_THRESHOLD"
+          },
+          "isolated_enforcement": {
+            "identity_result": "UNKNOWN",
+            "policy_state": "NORMAL",
+            "would_drop": true,
+            "drop": true,
+            "confirmed_identity_anomaly": true,
+            "reason": "RFF_IDENTITY_MISMATCH",
+            "transition": null
+          }
+        },
+        {
+          "emission_id": "rff-dos-4945812d4b98-emission-000895",
+          "enrolled": {
+            "identity_result": "MATCH",
+            "predicted_device_id": 2,
+            "claimed_link_sender_id": 2,
+            "distance": 1.3043802328439227,
+            "threshold": 3.0,
+            "confidence": 0.5274738186523219,
+            "quality": 0.95,
+            "reason": "NEAREST_TEMPLATE_ACCEPTED"
+          },
+          "without_attacker_template": {
+            "identity_result": "UNKNOWN",
+            "predicted_device_id": null,
+            "claimed_link_sender_id": 2,
+            "distance": 29.146930088679518,
+            "threshold": 3.0,
+            "confidence": 0.0,
+            "quality": 0.95,
+            "reason": "NO_TEMPLATE_WITHIN_THRESHOLD"
+          },
+          "isolated_enforcement": {
+            "identity_result": "UNKNOWN",
+            "policy_state": "NORMAL",
+            "would_drop": true,
+            "drop": true,
+            "confirmed_identity_anomaly": true,
+            "reason": "RFF_IDENTITY_MISMATCH",
+            "transition": null
+          }
+        },
+        {
+          "emission_id": "rff-dos-4945812d4b98-emission-000901",
+          "enrolled": {
+            "identity_result": "MATCH",
+            "predicted_device_id": 2,
+            "claimed_link_sender_id": 2,
+            "distance": 0.7261417757953621,
+            "threshold": 3.0,
+            "confidence": 0.7074584715048715,
+            "quality": 0.95,
+            "reason": "NEAREST_TEMPLATE_ACCEPTED"
+          },
+          "without_attacker_template": {
+            "identity_result": "UNKNOWN",
+            "predicted_device_id": null,
+            "claimed_link_sender_id": 2,
+            "distance": 28.807394966374602,
+            "threshold": 3.0,
+            "confidence": 0.0,
+            "quality": 0.95,
+            "reason": "NO_TEMPLATE_WITHIN_THRESHOLD"
+          },
+          "isolated_enforcement": {
+            "identity_result": "UNKNOWN",
+            "policy_state": "NORMAL",
+            "would_drop": true,
+            "drop": true,
+            "confirmed_identity_anomaly": true,
+            "reason": "RFF_IDENTITY_MISMATCH",
+            "transition": null
+          }
+        },
+        {
+          "emission_id": "rff-dos-4945812d4b98-emission-000907",
+          "enrolled": {
+            "identity_result": "MATCH",
+            "predicted_device_id": 2,
+            "claimed_link_sender_id": 2,
+            "distance": 0.9244624566854782,
+            "threshold": 3.0,
+            "confidence": 0.6456510031072278,
+            "quality": 0.95,
+            "reason": "NEAREST_TEMPLATE_ACCEPTED"
+          },
+          "without_attacker_template": {
+            "identity_result": "UNKNOWN",
+            "predicted_device_id": null,
+            "claimed_link_sender_id": 2,
+            "distance": 28.748125206269894,
+            "threshold": 3.0,
+            "confidence": 0.0,
+            "quality": 0.95,
+            "reason": "NO_TEMPLATE_WITHIN_THRESHOLD"
+          },
+          "isolated_enforcement": {
+            "identity_result": "UNKNOWN",
+            "policy_state": "NORMAL",
+            "would_drop": true,
+            "drop": true,
+            "confirmed_identity_anomaly": true,
+            "reason": "RFF_IDENTITY_MISMATCH",
+            "transition": null
+          }
+        },
+        {
+          "emission_id": "rff-dos-4945812d4b98-emission-000913",
+          "enrolled": {
+            "identity_result": "MATCH",
+            "predicted_device_id": 2,
+            "claimed_link_sender_id": 2,
+            "distance": 1.0858528456021281,
+            "threshold": 3.0,
+            "confidence": 0.5956650793780334,
+            "quality": 0.95,
+            "reason": "NEAREST_TEMPLATE_ACCEPTED"
+          },
+          "without_attacker_template": {
+            "identity_result": "UNKNOWN",
+            "predicted_device_id": null,
+            "claimed_link_sender_id": 2,
+            "distance": 29.500868366340068,
+            "threshold": 3.0,
+            "confidence": 0.0,
+            "quality": 0.95,
+            "reason": "NO_TEMPLATE_WITHIN_THRESHOLD"
+          },
+          "isolated_enforcement": {
+            "identity_result": "UNKNOWN",
+            "policy_state": "NORMAL",
+            "would_drop": true,
+            "drop": true,
+            "confirmed_identity_anomaly": true,
+            "reason": "RFF_IDENTITY_MISMATCH",
+            "transition": null
+          }
+        },
+        {
+          "emission_id": "rff-dos-4945812d4b98-emission-000919",
+          "enrolled": {
+            "identity_result": "MATCH",
+            "predicted_device_id": 2,
+            "claimed_link_sender_id": 2,
+            "distance": 1.6193280372103631,
+            "threshold": 3.0,
+            "confidence": 0.42939986587293716,
+            "quality": 0.95,
+            "reason": "NEAREST_TEMPLATE_ACCEPTED"
+          },
+          "without_attacker_template": {
+            "identity_result": "UNKNOWN",
+            "predicted_device_id": null,
+            "claimed_link_sender_id": 2,
+            "distance": 29.099433878447307,
+            "threshold": 3.0,
+            "confidence": 0.0,
+            "quality": 0.95,
+            "reason": "NO_TEMPLATE_WITHIN_THRESHOLD"
+          },
+          "isolated_enforcement": {
+            "identity_result": "UNKNOWN",
+            "policy_state": "NORMAL",
+            "would_drop": true,
+            "drop": true,
+            "confirmed_identity_anomaly": true,
+            "reason": "RFF_IDENTITY_MISMATCH",
+            "transition": null
+          }
+        },
+        {
+          "emission_id": "rff-dos-4945812d4b98-emission-000925",
+          "enrolled": {
+            "identity_result": "MATCH",
+            "predicted_device_id": 2,
+            "claimed_link_sender_id": 2,
+            "distance": 1.4628044367731405,
+            "threshold": 3.0,
+            "confidence": 0.4780404237292006,
+            "quality": 0.95,
+            "reason": "NEAREST_TEMPLATE_ACCEPTED"
+          },
+          "without_attacker_template": {
+            "identity_result": "UNKNOWN",
+            "predicted_device_id": null,
+            "claimed_link_sender_id": 2,
+            "distance": 28.81637806904663,
+            "threshold": 3.0,
+            "confidence": 0.0,
+            "quality": 0.95,
+            "reason": "NO_TEMPLATE_WITHIN_THRESHOLD"
+          },
+          "isolated_enforcement": {
+            "identity_result": "UNKNOWN",
+            "policy_state": "NORMAL",
+            "would_drop": true,
+            "drop": true,
+            "confirmed_identity_anomaly": true,
+            "reason": "RFF_IDENTITY_MISMATCH",
+            "transition": null
+          }
+        },
+        {
+          "emission_id": "rff-dos-4945812d4b98-emission-000931",
+          "enrolled": {
+            "identity_result": "MATCH",
+            "predicted_device_id": 2,
+            "claimed_link_sender_id": 2,
+            "distance": 1.1020252044237406,
+            "threshold": 3.0,
+            "confidence": 0.5903488572857911,
+            "quality": 0.95,
+            "reason": "NEAREST_TEMPLATE_ACCEPTED"
+          },
+          "without_attacker_template": {
+            "identity_result": "UNKNOWN",
+            "predicted_device_id": null,
+            "claimed_link_sender_id": 2,
+            "distance": 28.749154567653658,
+            "threshold": 3.0,
+            "confidence": 0.0,
+            "quality": 0.95,
+            "reason": "NO_TEMPLATE_WITHIN_THRESHOLD"
+          },
+          "isolated_enforcement": {
+            "identity_result": "UNKNOWN",
+            "policy_state": "NORMAL",
+            "would_drop": true,
+            "drop": true,
+            "confirmed_identity_anomaly": true,
+            "reason": "RFF_IDENTITY_MISMATCH",
+            "transition": null
+          }
+        },
+        {
+          "emission_id": "rff-dos-4945812d4b98-emission-000937",
+          "enrolled": {
+            "identity_result": "MATCH",
+            "predicted_device_id": 2,
+            "claimed_link_sender_id": 2,
+            "distance": 1.0647336845963804,
+            "threshold": 3.0,
+            "confidence": 0.6021378003661564,
+            "quality": 0.95,
+            "reason": "NEAREST_TEMPLATE_ACCEPTED"
+          },
+          "without_attacker_template": {
+            "identity_result": "UNKNOWN",
+            "predicted_device_id": null,
+            "claimed_link_sender_id": 2,
+            "distance": 29.21113444324019,
+            "threshold": 3.0,
+            "confidence": 0.0,
+            "quality": 0.95,
+            "reason": "NO_TEMPLATE_WITHIN_THRESHOLD"
+          },
+          "isolated_enforcement": {
+            "identity_result": "UNKNOWN",
+            "policy_state": "NORMAL",
+            "would_drop": true,
+            "drop": true,
+            "confirmed_identity_anomaly": true,
+            "reason": "RFF_IDENTITY_MISMATCH",
+            "transition": null
+          }
+        },
+        {
+          "emission_id": "rff-dos-4945812d4b98-emission-000943",
+          "enrolled": {
+            "identity_result": "MATCH",
+            "predicted_device_id": 2,
+            "claimed_link_sender_id": 2,
+            "distance": 0.967376673796487,
+            "threshold": 3.0,
+            "confidence": 0.6325083446693601,
+            "quality": 0.95,
+            "reason": "NEAREST_TEMPLATE_ACCEPTED"
+          },
+          "without_attacker_template": {
+            "identity_result": "UNKNOWN",
+            "predicted_device_id": null,
+            "claimed_link_sender_id": 2,
+            "distance": 29.3164652766509,
+            "threshold": 3.0,
+            "confidence": 0.0,
+            "quality": 0.95,
+            "reason": "NO_TEMPLATE_WITHIN_THRESHOLD"
+          },
+          "isolated_enforcement": {
+            "identity_result": "UNKNOWN",
+            "policy_state": "NORMAL",
+            "would_drop": true,
+            "drop": true,
+            "confirmed_identity_anomaly": true,
+            "reason": "RFF_IDENTITY_MISMATCH",
+            "transition": null
+          }
+        },
+        {
+          "emission_id": "rff-dos-4945812d4b98-emission-000949",
+          "enrolled": {
+            "identity_result": "MATCH",
+            "predicted_device_id": 2,
+            "claimed_link_sender_id": 2,
+            "distance": 1.0670556530114677,
+            "threshold": 3.0,
+            "confidence": 0.6010862986074605,
+            "quality": 0.95,
+            "reason": "NEAREST_TEMPLATE_ACCEPTED"
+          },
+          "without_attacker_template": {
+            "identity_result": "UNKNOWN",
+            "predicted_device_id": null,
+            "claimed_link_sender_id": 2,
+            "distance": 28.35754136459272,
+            "threshold": 3.0,
+            "confidence": 0.0,
+            "quality": 0.95,
+            "reason": "NO_TEMPLATE_WITHIN_THRESHOLD"
+          },
+          "isolated_enforcement": {
+            "identity_result": "UNKNOWN",
+            "policy_state": "NORMAL",
+            "would_drop": true,
+            "drop": true,
+            "confirmed_identity_anomaly": true,
+            "reason": "RFF_IDENTITY_MISMATCH",
+            "transition": null
+          }
+        },
+        {
+          "emission_id": "rff-dos-4945812d4b98-emission-000955",
+          "enrolled": {
+            "identity_result": "MATCH",
+            "predicted_device_id": 2,
+            "claimed_link_sender_id": 2,
+            "distance": 0.709030593021841,
+            "threshold": 3.0,
+            "confidence": 0.7129599647231695,
+            "quality": 0.95,
+            "reason": "NEAREST_TEMPLATE_ACCEPTED"
+          },
+          "without_attacker_template": {
+            "identity_result": "UNKNOWN",
+            "predicted_device_id": null,
+            "claimed_link_sender_id": 2,
+            "distance": 29.196250899478894,
+            "threshold": 3.0,
+            "confidence": 0.0,
+            "quality": 0.95,
+            "reason": "NO_TEMPLATE_WITHIN_THRESHOLD"
+          },
+          "isolated_enforcement": {
+            "identity_result": "UNKNOWN",
+            "policy_state": "NORMAL",
+            "would_drop": true,
+            "drop": true,
+            "confirmed_identity_anomaly": true,
+            "reason": "RFF_IDENTITY_MISMATCH",
+            "transition": null
+          }
+        },
+        {
+          "emission_id": "rff-dos-4945812d4b98-emission-000961",
+          "enrolled": {
+            "identity_result": "MATCH",
+            "predicted_device_id": 2,
+            "claimed_link_sender_id": 2,
+            "distance": 1.061308681536604,
+            "threshold": 3.0,
+            "confidence": 0.6027769279277606,
+            "quality": 0.95,
+            "reason": "NEAREST_TEMPLATE_ACCEPTED"
+          },
+          "without_attacker_template": {
+            "identity_result": "UNKNOWN",
+            "predicted_device_id": null,
+            "claimed_link_sender_id": 2,
+            "distance": 28.111097379247745,
+            "threshold": 3.0,
+            "confidence": 0.0,
+            "quality": 0.95,
+            "reason": "NO_TEMPLATE_WITHIN_THRESHOLD"
+          },
+          "isolated_enforcement": {
+            "identity_result": "UNKNOWN",
+            "policy_state": "NORMAL",
+            "would_drop": true,
+            "drop": true,
+            "confirmed_identity_anomaly": true,
+            "reason": "RFF_IDENTITY_MISMATCH",
+            "transition": null
+          }
+        },
+        {
+          "emission_id": "rff-dos-4945812d4b98-emission-001013",
+          "enrolled": {
+            "identity_result": "MATCH",
+            "predicted_device_id": 2,
+            "claimed_link_sender_id": 2,
+            "distance": 0.9363177683378864,
+            "threshold": 3.0,
+            "confidence": 0.6421111803526944,
+            "quality": 0.95,
+            "reason": "NEAREST_TEMPLATE_ACCEPTED"
+          },
+          "without_attacker_template": {
+            "identity_result": "UNKNOWN",
+            "predicted_device_id": null,
+            "claimed_link_sender_id": 2,
+            "distance": 29.128287291484842,
+            "threshold": 3.0,
+            "confidence": 0.0,
+            "quality": 0.95,
+            "reason": "NO_TEMPLATE_WITHIN_THRESHOLD"
+          },
+          "isolated_enforcement": {
+            "identity_result": "UNKNOWN",
+            "policy_state": "NORMAL",
+            "would_drop": true,
+            "drop": true,
+            "confirmed_identity_anomaly": true,
+            "reason": "RFF_IDENTITY_MISMATCH",
+            "transition": null
+          }
+        },
+        {
+          "emission_id": "rff-dos-4945812d4b98-emission-001019",
+          "enrolled": {
+            "identity_result": "MATCH",
+            "predicted_device_id": 2,
+            "claimed_link_sender_id": 2,
+            "distance": 0.8050360102296953,
+            "threshold": 3.0,
+            "confidence": 0.682941687497778,
+            "quality": 0.95,
+            "reason": "NEAREST_TEMPLATE_ACCEPTED"
+          },
+          "without_attacker_template": {
+            "identity_result": "UNKNOWN",
+            "predicted_device_id": null,
+            "claimed_link_sender_id": 2,
+            "distance": 28.955408192993364,
+            "threshold": 3.0,
+            "confidence": 0.0,
+            "quality": 0.95,
+            "reason": "NO_TEMPLATE_WITHIN_THRESHOLD"
+          },
+          "isolated_enforcement": {
+            "identity_result": "UNKNOWN",
+            "policy_state": "NORMAL",
+            "would_drop": true,
+            "drop": true,
+            "confirmed_identity_anomaly": true,
+            "reason": "RFF_IDENTITY_MISMATCH",
+            "transition": null
+          }
+        },
+        {
+          "emission_id": "rff-dos-4945812d4b98-emission-001025",
+          "enrolled": {
+            "identity_result": "MATCH",
+            "predicted_device_id": 2,
+            "claimed_link_sender_id": 2,
+            "distance": 0.9801451074614784,
+            "threshold": 3.0,
+            "confidence": 0.6285966974540986,
+            "quality": 0.95,
+            "reason": "NEAREST_TEMPLATE_ACCEPTED"
+          },
+          "without_attacker_template": {
+            "identity_result": "UNKNOWN",
+            "predicted_device_id": null,
+            "claimed_link_sender_id": 2,
+            "distance": 29.490469927629118,
+            "threshold": 3.0,
+            "confidence": 0.0,
+            "quality": 0.95,
+            "reason": "NO_TEMPLATE_WITHIN_THRESHOLD"
+          },
+          "isolated_enforcement": {
+            "identity_result": "UNKNOWN",
+            "policy_state": "NORMAL",
+            "would_drop": true,
+            "drop": true,
+            "confirmed_identity_anomaly": true,
+            "reason": "RFF_IDENTITY_MISMATCH",
+            "transition": null
+          }
+        },
+        {
+          "emission_id": "rff-dos-4945812d4b98-emission-001031",
+          "enrolled": {
+            "identity_result": "MATCH",
+            "predicted_device_id": 2,
+            "claimed_link_sender_id": 2,
+            "distance": 1.5964731090265487,
+            "threshold": 3.0,
+            "confidence": 0.4364389242015141,
+            "quality": 0.95,
+            "reason": "NEAREST_TEMPLATE_ACCEPTED"
+          },
+          "without_attacker_template": {
+            "identity_result": "UNKNOWN",
+            "predicted_device_id": null,
+            "claimed_link_sender_id": 2,
+            "distance": 28.835573851126735,
+            "threshold": 3.0,
+            "confidence": 0.0,
+            "quality": 0.95,
+            "reason": "NO_TEMPLATE_WITHIN_THRESHOLD"
+          },
+          "isolated_enforcement": {
+            "identity_result": "UNKNOWN",
+            "policy_state": "NORMAL",
+            "would_drop": true,
+            "drop": true,
+            "confirmed_identity_anomaly": true,
+            "reason": "RFF_IDENTITY_MISMATCH",
+            "transition": null
+          }
+        },
+        {
+          "emission_id": "rff-dos-4945812d4b98-emission-001037",
+          "enrolled": {
+            "identity_result": "MATCH",
+            "predicted_device_id": 2,
+            "claimed_link_sender_id": 2,
+            "distance": 1.2645827093989495,
+            "threshold": 3.0,
+            "confidence": 0.5396754706741725,
+            "quality": 0.95,
+            "reason": "NEAREST_TEMPLATE_ACCEPTED"
+          },
+          "without_attacker_template": {
+            "identity_result": "UNKNOWN",
+            "predicted_device_id": null,
+            "claimed_link_sender_id": 2,
+            "distance": 28.594522684657047,
+            "threshold": 3.0,
+            "confidence": 0.0,
+            "quality": 0.95,
+            "reason": "NO_TEMPLATE_WITHIN_THRESHOLD"
+          },
+          "isolated_enforcement": {
+            "identity_result": "UNKNOWN",
+            "policy_state": "NORMAL",
+            "would_drop": true,
+            "drop": true,
+            "confirmed_identity_anomaly": true,
+            "reason": "RFF_IDENTITY_MISMATCH",
+            "transition": null
+          }
+        },
+        {
+          "emission_id": "rff-dos-4945812d4b98-emission-001043",
+          "enrolled": {
+            "identity_result": "MATCH",
+            "predicted_device_id": 2,
+            "claimed_link_sender_id": 2,
+            "distance": 0.9318340517510108,
+            "threshold": 3.0,
+            "confidence": 0.6434019290480351,
+            "quality": 0.95,
+            "reason": "NEAREST_TEMPLATE_ACCEPTED"
+          },
+          "without_attacker_template": {
+            "identity_result": "UNKNOWN",
+            "predicted_device_id": null,
+            "claimed_link_sender_id": 2,
+            "distance": 28.8638409085439,
+            "threshold": 3.0,
+            "confidence": 0.0,
+            "quality": 0.95,
+            "reason": "NO_TEMPLATE_WITHIN_THRESHOLD"
+          },
+          "isolated_enforcement": {
+            "identity_result": "UNKNOWN",
+            "policy_state": "NORMAL",
+            "would_drop": true,
+            "drop": true,
+            "confirmed_identity_anomaly": true,
+            "reason": "RFF_IDENTITY_MISMATCH",
+            "transition": null
+          }
+        },
+        {
+          "emission_id": "rff-dos-4945812d4b98-emission-001049",
+          "enrolled": {
+            "identity_result": "MATCH",
+            "predicted_device_id": 2,
+            "claimed_link_sender_id": 2,
+            "distance": 1.4122780537917796,
+            "threshold": 3.0,
+            "confidence": 0.4938876805308181,
+            "quality": 0.95,
+            "reason": "NEAREST_TEMPLATE_ACCEPTED"
+          },
+          "without_attacker_template": {
+            "identity_result": "UNKNOWN",
+            "predicted_device_id": null,
+            "claimed_link_sender_id": 2,
+            "distance": 29.18706427389432,
+            "threshold": 3.0,
+            "confidence": 0.0,
+            "quality": 0.95,
+            "reason": "NO_TEMPLATE_WITHIN_THRESHOLD"
+          },
+          "isolated_enforcement": {
+            "identity_result": "UNKNOWN",
+            "policy_state": "NORMAL",
+            "would_drop": true,
+            "drop": true,
+            "confirmed_identity_anomaly": true,
+            "reason": "RFF_IDENTITY_MISMATCH",
+            "transition": null
+          }
+        },
+        {
+          "emission_id": "rff-dos-4945812d4b98-emission-001055",
+          "enrolled": {
+            "identity_result": "MATCH",
+            "predicted_device_id": 2,
+            "claimed_link_sender_id": 2,
+            "distance": 1.1537975140747807,
+            "threshold": 3.0,
+            "confidence": 0.5742810875406303,
+            "quality": 0.95,
+            "reason": "NEAREST_TEMPLATE_ACCEPTED"
+          },
+          "without_attacker_template": {
+            "identity_result": "UNKNOWN",
+            "predicted_device_id": null,
+            "claimed_link_sender_id": 2,
+            "distance": 28.89765027820399,
+            "threshold": 3.0,
+            "confidence": 0.0,
+            "quality": 0.95,
+            "reason": "NO_TEMPLATE_WITHIN_THRESHOLD"
+          },
+          "isolated_enforcement": {
+            "identity_result": "UNKNOWN",
+            "policy_state": "NORMAL",
+            "would_drop": true,
+            "drop": true,
+            "confirmed_identity_anomaly": true,
+            "reason": "RFF_IDENTITY_MISMATCH",
+            "transition": null
+          }
+        },
+        {
+          "emission_id": "rff-dos-4945812d4b98-emission-001061",
+          "enrolled": {
+            "identity_result": "MATCH",
+            "predicted_device_id": 2,
+            "claimed_link_sender_id": 2,
+            "distance": 1.3950724611230136,
+            "threshold": 3.0,
+            "confidence": 0.499180838612395,
+            "quality": 0.95,
+            "reason": "NEAREST_TEMPLATE_ACCEPTED"
+          },
+          "without_attacker_template": {
+            "identity_result": "UNKNOWN",
+            "predicted_device_id": null,
+            "claimed_link_sender_id": 2,
+            "distance": 28.985662473285725,
+            "threshold": 3.0,
+            "confidence": 0.0,
+            "quality": 0.95,
+            "reason": "NO_TEMPLATE_WITHIN_THRESHOLD"
+          },
+          "isolated_enforcement": {
+            "identity_result": "UNKNOWN",
+            "policy_state": "NORMAL",
+            "would_drop": true,
+            "drop": true,
+            "confirmed_identity_anomaly": true,
+            "reason": "RFF_IDENTITY_MISMATCH",
+            "transition": null
+          }
+        },
+        {
+          "emission_id": "rff-dos-4945812d4b98-emission-001067",
+          "enrolled": {
+            "identity_result": "MATCH",
+            "predicted_device_id": 2,
+            "claimed_link_sender_id": 2,
+            "distance": 1.059952167251751,
+            "threshold": 3.0,
+            "confidence": 0.6035261030643031,
+            "quality": 0.95,
+            "reason": "NEAREST_TEMPLATE_ACCEPTED"
+          },
+          "without_attacker_template": {
+            "identity_result": "UNKNOWN",
+            "predicted_device_id": null,
+            "claimed_link_sender_id": 2,
+            "distance": 28.943202122465014,
+            "threshold": 3.0,
+            "confidence": 0.0,
+            "quality": 0.95,
+            "reason": "NO_TEMPLATE_WITHIN_THRESHOLD"
+          },
+          "isolated_enforcement": {
+            "identity_result": "UNKNOWN",
+            "policy_state": "NORMAL",
+            "would_drop": true,
+            "drop": true,
+            "confirmed_identity_anomaly": true,
+            "reason": "RFF_IDENTITY_MISMATCH",
+            "transition": null
+          }
+        },
+        {
+          "emission_id": "rff-dos-4945812d4b98-emission-001073",
+          "enrolled": {
+            "identity_result": "MATCH",
+            "predicted_device_id": 2,
+            "claimed_link_sender_id": 2,
+            "distance": 1.2022183447292398,
+            "threshold": 3.0,
+            "confidence": 0.5593236318477712,
+            "quality": 0.95,
+            "reason": "NEAREST_TEMPLATE_ACCEPTED"
+          },
+          "without_attacker_template": {
+            "identity_result": "UNKNOWN",
+            "predicted_device_id": null,
+            "claimed_link_sender_id": 2,
+            "distance": 29.24160426496497,
+            "threshold": 3.0,
+            "confidence": 0.0,
+            "quality": 0.95,
+            "reason": "NO_TEMPLATE_WITHIN_THRESHOLD"
+          },
+          "isolated_enforcement": {
+            "identity_result": "UNKNOWN",
+            "policy_state": "NORMAL",
+            "would_drop": true,
+            "drop": true,
+            "confirmed_identity_anomaly": true,
+            "reason": "RFF_IDENTITY_MISMATCH",
+            "transition": null
+          }
+        },
+        {
+          "emission_id": "rff-dos-4945812d4b98-emission-001079",
+          "enrolled": {
+            "identity_result": "MATCH",
+            "predicted_device_id": 2,
+            "claimed_link_sender_id": 2,
+            "distance": 1.2094044442693088,
+            "threshold": 3.0,
+            "confidence": 0.5570529545786413,
+            "quality": 0.95,
+            "reason": "NEAREST_TEMPLATE_ACCEPTED"
+          },
+          "without_attacker_template": {
+            "identity_result": "UNKNOWN",
+            "predicted_device_id": null,
+            "claimed_link_sender_id": 2,
+            "distance": 29.14874402474516,
+            "threshold": 3.0,
+            "confidence": 0.0,
+            "quality": 0.95,
+            "reason": "NO_TEMPLATE_WITHIN_THRESHOLD"
+          },
+          "isolated_enforcement": {
+            "identity_result": "UNKNOWN",
+            "policy_state": "NORMAL",
+            "would_drop": true,
+            "drop": true,
+            "confirmed_identity_anomaly": true,
+            "reason": "RFF_IDENTITY_MISMATCH",
+            "transition": null
+          }
+        },
+        {
+          "emission_id": "rff-dos-4945812d4b98-emission-001131",
+          "enrolled": {
+            "identity_result": "MATCH",
+            "predicted_device_id": 2,
+            "claimed_link_sender_id": 2,
+            "distance": 1.0466853549275084,
+            "threshold": 3.0,
+            "confidence": 0.6075720073482103,
+            "quality": 0.95,
+            "reason": "NEAREST_TEMPLATE_ACCEPTED"
+          },
+          "without_attacker_template": {
+            "identity_result": "UNKNOWN",
+            "predicted_device_id": null,
+            "claimed_link_sender_id": 2,
+            "distance": 28.719871327878487,
+            "threshold": 3.0,
+            "confidence": 0.0,
+            "quality": 0.95,
+            "reason": "NO_TEMPLATE_WITHIN_THRESHOLD"
+          },
+          "isolated_enforcement": {
+            "identity_result": "UNKNOWN",
+            "policy_state": "NORMAL",
+            "would_drop": true,
+            "drop": true,
+            "confirmed_identity_anomaly": true,
+            "reason": "RFF_IDENTITY_MISMATCH",
+            "transition": null
+          }
+        },
+        {
+          "emission_id": "rff-dos-4945812d4b98-emission-001137",
+          "enrolled": {
+            "identity_result": "MATCH",
+            "predicted_device_id": 2,
+            "claimed_link_sender_id": 2,
+            "distance": 0.7143864696842058,
+            "threshold": 3.0,
+            "confidence": 0.7113403114004591,
+            "quality": 0.95,
+            "reason": "NEAREST_TEMPLATE_ACCEPTED"
+          },
+          "without_attacker_template": {
+            "identity_result": "UNKNOWN",
+            "predicted_device_id": null,
+            "claimed_link_sender_id": 2,
+            "distance": 29.31142673399524,
+            "threshold": 3.0,
+            "confidence": 0.0,
+            "quality": 0.95,
+            "reason": "NO_TEMPLATE_WITHIN_THRESHOLD"
+          },
+          "isolated_enforcement": {
+            "identity_result": "UNKNOWN",
+            "policy_state": "NORMAL",
+            "would_drop": true,
+            "drop": true,
+            "confirmed_identity_anomaly": true,
+            "reason": "RFF_IDENTITY_MISMATCH",
+            "transition": null
+          }
+        },
+        {
+          "emission_id": "rff-dos-4945812d4b98-emission-001143",
+          "enrolled": {
+            "identity_result": "MATCH",
+            "predicted_device_id": 2,
+            "claimed_link_sender_id": 2,
+            "distance": 1.0100472374436507,
+            "threshold": 3.0,
+            "confidence": 0.6190860223561333,
+            "quality": 0.95,
+            "reason": "NEAREST_TEMPLATE_ACCEPTED"
+          },
+          "without_attacker_template": {
+            "identity_result": "UNKNOWN",
+            "predicted_device_id": null,
+            "claimed_link_sender_id": 2,
+            "distance": 28.98328063160115,
+            "threshold": 3.0,
+            "confidence": 0.0,
+            "quality": 0.95,
+            "reason": "NO_TEMPLATE_WITHIN_THRESHOLD"
+          },
+          "isolated_enforcement": {
+            "identity_result": "UNKNOWN",
+            "policy_state": "NORMAL",
+            "would_drop": true,
+            "drop": true,
+            "confirmed_identity_anomaly": true,
+            "reason": "RFF_IDENTITY_MISMATCH",
+            "transition": null
+          }
+        },
+        {
+          "emission_id": "rff-dos-4945812d4b98-emission-001149",
+          "enrolled": {
+            "identity_result": "MATCH",
+            "predicted_device_id": 2,
+            "claimed_link_sender_id": 2,
+            "distance": 1.3632326102074603,
+            "threshold": 3.0,
+            "confidence": 0.5090550914187956,
+            "quality": 0.95,
+            "reason": "NEAREST_TEMPLATE_ACCEPTED"
+          },
+          "without_attacker_template": {
+            "identity_result": "UNKNOWN",
+            "predicted_device_id": null,
+            "claimed_link_sender_id": 2,
+            "distance": 28.866100409408432,
+            "threshold": 3.0,
+            "confidence": 0.0,
+            "quality": 0.95,
+            "reason": "NO_TEMPLATE_WITHIN_THRESHOLD"
+          },
+          "isolated_enforcement": {
+            "identity_result": "UNKNOWN",
+            "policy_state": "NORMAL",
+            "would_drop": true,
+            "drop": true,
+            "confirmed_identity_anomaly": true,
+            "reason": "RFF_IDENTITY_MISMATCH",
+            "transition": null
+          }
+        },
+        {
+          "emission_id": "rff-dos-4945812d4b98-emission-001155",
+          "enrolled": {
+            "identity_result": "MATCH",
+            "predicted_device_id": 2,
+            "claimed_link_sender_id": 2,
+            "distance": 1.3096130508626667,
+            "threshold": 3.0,
+            "confidence": 0.5258389147309477,
+            "quality": 0.95,
+            "reason": "NEAREST_TEMPLATE_ACCEPTED"
+          },
+          "without_attacker_template": {
+            "identity_result": "UNKNOWN",
+            "predicted_device_id": null,
+            "claimed_link_sender_id": 2,
+            "distance": 29.130936354426055,
+            "threshold": 3.0,
+            "confidence": 0.0,
+            "quality": 0.95,
+            "reason": "NO_TEMPLATE_WITHIN_THRESHOLD"
+          },
+          "isolated_enforcement": {
+            "identity_result": "UNKNOWN",
+            "policy_state": "NORMAL",
+            "would_drop": true,
+            "drop": true,
+            "confirmed_identity_anomaly": true,
+            "reason": "RFF_IDENTITY_MISMATCH",
+            "transition": null
+          }
+        },
+        {
+          "emission_id": "rff-dos-4945812d4b98-emission-001161",
+          "enrolled": {
+            "identity_result": "MATCH",
+            "predicted_device_id": 2,
+            "claimed_link_sender_id": 2,
+            "distance": 0.9823659372104192,
+            "threshold": 3.0,
+            "confidence": 0.6277121502605658,
+            "quality": 0.95,
+            "reason": "NEAREST_TEMPLATE_ACCEPTED"
+          },
+          "without_attacker_template": {
+            "identity_result": "UNKNOWN",
+            "predicted_device_id": null,
+            "claimed_link_sender_id": 2,
+            "distance": 28.991967851494607,
+            "threshold": 3.0,
+            "confidence": 0.0,
+            "quality": 0.95,
+            "reason": "NO_TEMPLATE_WITHIN_THRESHOLD"
+          },
+          "isolated_enforcement": {
+            "identity_result": "UNKNOWN",
+            "policy_state": "NORMAL",
+            "would_drop": true,
+            "drop": true,
+            "confirmed_identity_anomaly": true,
+            "reason": "RFF_IDENTITY_MISMATCH",
+            "transition": null
+          }
+        },
+        {
+          "emission_id": "rff-dos-4945812d4b98-emission-001167",
+          "enrolled": {
+            "identity_result": "MATCH",
+            "predicted_device_id": 2,
+            "claimed_link_sender_id": 2,
+            "distance": 1.0628855627536518,
+            "threshold": 3.0,
+            "confidence": 0.602539533153397,
+            "quality": 0.95,
+            "reason": "NEAREST_TEMPLATE_ACCEPTED"
+          },
+          "without_attacker_template": {
+            "identity_result": "UNKNOWN",
+            "predicted_device_id": null,
+            "claimed_link_sender_id": 2,
+            "distance": 28.753023117380774,
+            "threshold": 3.0,
+            "confidence": 0.0,
+            "quality": 0.95,
+            "reason": "NO_TEMPLATE_WITHIN_THRESHOLD"
+          },
+          "isolated_enforcement": {
+            "identity_result": "UNKNOWN",
+            "policy_state": "NORMAL",
+            "would_drop": true,
+            "drop": true,
+            "confirmed_identity_anomaly": true,
+            "reason": "RFF_IDENTITY_MISMATCH",
+            "transition": null
+          }
+        },
+        {
+          "emission_id": "rff-dos-4945812d4b98-emission-001173",
+          "enrolled": {
+            "identity_result": "MATCH",
+            "predicted_device_id": 2,
+            "claimed_link_sender_id": 2,
+            "distance": 1.3636337558861125,
+            "threshold": 3.0,
+            "confidence": 0.509012820629649,
+            "quality": 0.95,
+            "reason": "NEAREST_TEMPLATE_ACCEPTED"
+          },
+          "without_attacker_template": {
+            "identity_result": "UNKNOWN",
+            "predicted_device_id": null,
+            "claimed_link_sender_id": 2,
+            "distance": 29.118411670921176,
+            "threshold": 3.0,
+            "confidence": 0.0,
+            "quality": 0.95,
+            "reason": "NO_TEMPLATE_WITHIN_THRESHOLD"
+          },
+          "isolated_enforcement": {
+            "identity_result": "UNKNOWN",
+            "policy_state": "NORMAL",
+            "would_drop": true,
+            "drop": true,
+            "confirmed_identity_anomaly": true,
+            "reason": "RFF_IDENTITY_MISMATCH",
+            "transition": null
+          }
+        },
+        {
+          "emission_id": "rff-dos-4945812d4b98-emission-001179",
+          "enrolled": {
+            "identity_result": "MATCH",
+            "predicted_device_id": 2,
+            "claimed_link_sender_id": 2,
+            "distance": 0.7725065416564645,
+            "threshold": 3.0,
+            "confidence": 0.6930074552736114,
+            "quality": 0.95,
+            "reason": "NEAREST_TEMPLATE_ACCEPTED"
+          },
+          "without_attacker_template": {
+            "identity_result": "UNKNOWN",
+            "predicted_device_id": null,
+            "claimed_link_sender_id": 2,
+            "distance": 28.7943801878024,
+            "threshold": 3.0,
+            "confidence": 0.0,
+            "quality": 0.95,
+            "reason": "NO_TEMPLATE_WITHIN_THRESHOLD"
+          },
+          "isolated_enforcement": {
+            "identity_result": "UNKNOWN",
+            "policy_state": "NORMAL",
+            "would_drop": true,
+            "drop": true,
+            "confirmed_identity_anomaly": true,
+            "reason": "RFF_IDENTITY_MISMATCH",
+            "transition": null
+          }
+        },
+        {
+          "emission_id": "rff-dos-4945812d4b98-emission-001185",
+          "enrolled": {
+            "identity_result": "MATCH",
+            "predicted_device_id": 2,
+            "claimed_link_sender_id": 2,
+            "distance": 1.0193193014849937,
+            "threshold": 3.0,
+            "confidence": 0.6159497341045538,
+            "quality": 0.95,
+            "reason": "NEAREST_TEMPLATE_ACCEPTED"
+          },
+          "without_attacker_template": {
+            "identity_result": "UNKNOWN",
+            "predicted_device_id": null,
+            "claimed_link_sender_id": 2,
+            "distance": 28.35641996780085,
+            "threshold": 3.0,
+            "confidence": 0.0,
+            "quality": 0.95,
+            "reason": "NO_TEMPLATE_WITHIN_THRESHOLD"
+          },
+          "isolated_enforcement": {
+            "identity_result": "UNKNOWN",
+            "policy_state": "NORMAL",
+            "would_drop": true,
+            "drop": true,
+            "confirmed_identity_anomaly": true,
+            "reason": "RFF_IDENTITY_MISMATCH",
+            "transition": null
+          }
+        },
+        {
+          "emission_id": "rff-dos-4945812d4b98-emission-001191",
+          "enrolled": {
+            "identity_result": "MATCH",
+            "predicted_device_id": 2,
+            "claimed_link_sender_id": 2,
+            "distance": 1.1832367560159636,
+            "threshold": 3.0,
+            "confidence": 0.5649551283338149,
+            "quality": 0.95,
+            "reason": "NEAREST_TEMPLATE_ACCEPTED"
+          },
+          "without_attacker_template": {
+            "identity_result": "UNKNOWN",
+            "predicted_device_id": null,
+            "claimed_link_sender_id": 2,
+            "distance": 28.467234356209065,
+            "threshold": 3.0,
+            "confidence": 0.0,
+            "quality": 0.95,
+            "reason": "NO_TEMPLATE_WITHIN_THRESHOLD"
+          },
+          "isolated_enforcement": {
+            "identity_result": "UNKNOWN",
+            "policy_state": "NORMAL",
+            "would_drop": true,
+            "drop": true,
+            "confirmed_identity_anomaly": true,
+            "reason": "RFF_IDENTITY_MISMATCH",
+            "transition": null
+          }
+        },
+        {
+          "emission_id": "rff-dos-4945812d4b98-emission-001197",
+          "enrolled": {
+            "identity_result": "MATCH",
+            "predicted_device_id": 2,
+            "claimed_link_sender_id": 2,
+            "distance": 1.1654221642018225,
+            "threshold": 3.0,
+            "confidence": 0.570504568382089,
+            "quality": 0.95,
+            "reason": "NEAREST_TEMPLATE_ACCEPTED"
+          },
+          "without_attacker_template": {
+            "identity_result": "UNKNOWN",
+            "predicted_device_id": null,
+            "claimed_link_sender_id": 2,
+            "distance": 28.475150241968954,
+            "threshold": 3.0,
+            "confidence": 0.0,
+            "quality": 0.95,
+            "reason": "NO_TEMPLATE_WITHIN_THRESHOLD"
+          },
+          "isolated_enforcement": {
+            "identity_result": "UNKNOWN",
+            "policy_state": "NORMAL",
+            "would_drop": true,
+            "drop": true,
+            "confirmed_identity_anomaly": true,
+            "reason": "RFF_IDENTITY_MISMATCH",
+            "transition": null
+          }
+        },
+        {
+          "emission_id": "rff-dos-4945812d4b98-emission-001249",
+          "enrolled": {
+            "identity_result": "MATCH",
+            "predicted_device_id": 2,
+            "claimed_link_sender_id": 2,
+            "distance": 1.583921974204105,
+            "threshold": 3.0,
+            "confidence": 0.44030788782041846,
+            "quality": 0.95,
+            "reason": "NEAREST_TEMPLATE_ACCEPTED"
+          },
+          "without_attacker_template": {
+            "identity_result": "UNKNOWN",
+            "predicted_device_id": null,
+            "claimed_link_sender_id": 2,
+            "distance": 28.707097609946363,
+            "threshold": 3.0,
+            "confidence": 0.0,
+            "quality": 0.95,
+            "reason": "NO_TEMPLATE_WITHIN_THRESHOLD"
+          },
+          "isolated_enforcement": {
+            "identity_result": "UNKNOWN",
+            "policy_state": "NORMAL",
+            "would_drop": true,
+            "drop": true,
+            "confirmed_identity_anomaly": true,
+            "reason": "RFF_IDENTITY_MISMATCH",
+            "transition": null
+          }
+        },
+        {
+          "emission_id": "rff-dos-4945812d4b98-emission-001255",
+          "enrolled": {
+            "identity_result": "MATCH",
+            "predicted_device_id": 2,
+            "claimed_link_sender_id": 2,
+            "distance": 1.3245596439444247,
+            "threshold": 3.0,
+            "confidence": 0.5211024328836787,
+            "quality": 0.95,
+            "reason": "NEAREST_TEMPLATE_ACCEPTED"
+          },
+          "without_attacker_template": {
+            "identity_result": "UNKNOWN",
+            "predicted_device_id": null,
+            "claimed_link_sender_id": 2,
+            "distance": 28.885384645472488,
+            "threshold": 3.0,
+            "confidence": 0.0,
+            "quality": 0.95,
+            "reason": "NO_TEMPLATE_WITHIN_THRESHOLD"
+          },
+          "isolated_enforcement": {
+            "identity_result": "UNKNOWN",
+            "policy_state": "NORMAL",
+            "would_drop": true,
+            "drop": true,
+            "confirmed_identity_anomaly": true,
+            "reason": "RFF_IDENTITY_MISMATCH",
+            "transition": null
+          }
+        },
+        {
+          "emission_id": "rff-dos-4945812d4b98-emission-001261",
+          "enrolled": {
+            "identity_result": "MATCH",
+            "predicted_device_id": 2,
+            "claimed_link_sender_id": 2,
+            "distance": 1.0886962059662875,
+            "threshold": 3.0,
+            "confidence": 0.5946709854186731,
+            "quality": 0.95,
+            "reason": "NEAREST_TEMPLATE_ACCEPTED"
+          },
+          "without_attacker_template": {
+            "identity_result": "UNKNOWN",
+            "predicted_device_id": null,
+            "claimed_link_sender_id": 2,
+            "distance": 29.204953310973902,
+            "threshold": 3.0,
+            "confidence": 0.0,
+            "quality": 0.95,
+            "reason": "NO_TEMPLATE_WITHIN_THRESHOLD"
+          },
+          "isolated_enforcement": {
+            "identity_result": "UNKNOWN",
+            "policy_state": "NORMAL",
+            "would_drop": true,
+            "drop": true,
+            "confirmed_identity_anomaly": true,
+            "reason": "RFF_IDENTITY_MISMATCH",
+            "transition": null
+          }
+        },
+        {
+          "emission_id": "rff-dos-4945812d4b98-emission-001267",
+          "enrolled": {
+            "identity_result": "MATCH",
+            "predicted_device_id": 2,
+            "claimed_link_sender_id": 2,
+            "distance": 0.8914394142838548,
+            "threshold": 3.0,
+            "confidence": 0.6562596275593414,
+            "quality": 0.95,
+            "reason": "NEAREST_TEMPLATE_ACCEPTED"
+          },
+          "without_attacker_template": {
+            "identity_result": "UNKNOWN",
+            "predicted_device_id": null,
+            "claimed_link_sender_id": 2,
+            "distance": 29.546000450065904,
+            "threshold": 3.0,
+            "confidence": 0.0,
+            "quality": 0.95,
+            "reason": "NO_TEMPLATE_WITHIN_THRESHOLD"
+          },
+          "isolated_enforcement": {
+            "identity_result": "UNKNOWN",
+            "policy_state": "NORMAL",
+            "would_drop": true,
+            "drop": true,
+            "confirmed_identity_anomaly": true,
+            "reason": "RFF_IDENTITY_MISMATCH",
+            "transition": null
+          }
+        },
+        {
+          "emission_id": "rff-dos-4945812d4b98-emission-001273",
+          "enrolled": {
+            "identity_result": "MATCH",
+            "predicted_device_id": 2,
+            "claimed_link_sender_id": 2,
+            "distance": 1.1125295485977331,
+            "threshold": 3.0,
+            "confidence": 0.5873007975249088,
+            "quality": 0.95,
+            "reason": "NEAREST_TEMPLATE_ACCEPTED"
+          },
+          "without_attacker_template": {
+            "identity_result": "UNKNOWN",
+            "predicted_device_id": null,
+            "claimed_link_sender_id": 2,
+            "distance": 29.35309029992547,
+            "threshold": 3.0,
+            "confidence": 0.0,
+            "quality": 0.95,
+            "reason": "NO_TEMPLATE_WITHIN_THRESHOLD"
+          },
+          "isolated_enforcement": {
+            "identity_result": "UNKNOWN",
+            "policy_state": "NORMAL",
+            "would_drop": true,
+            "drop": true,
+            "confirmed_identity_anomaly": true,
+            "reason": "RFF_IDENTITY_MISMATCH",
+            "transition": null
+          }
+        },
+        {
+          "emission_id": "rff-dos-4945812d4b98-emission-001279",
+          "enrolled": {
+            "identity_result": "MATCH",
+            "predicted_device_id": 2,
+            "claimed_link_sender_id": 2,
+            "distance": 1.380067818164114,
+            "threshold": 3.0,
+            "confidence": 0.5037739324771259,
+            "quality": 0.95,
+            "reason": "NEAREST_TEMPLATE_ACCEPTED"
+          },
+          "without_attacker_template": {
+            "identity_result": "UNKNOWN",
+            "predicted_device_id": null,
+            "claimed_link_sender_id": 2,
+            "distance": 28.745427685047463,
+            "threshold": 3.0,
+            "confidence": 0.0,
+            "quality": 0.95,
+            "reason": "NO_TEMPLATE_WITHIN_THRESHOLD"
+          },
+          "isolated_enforcement": {
+            "identity_result": "UNKNOWN",
+            "policy_state": "NORMAL",
+            "would_drop": true,
+            "drop": true,
+            "confirmed_identity_anomaly": true,
+            "reason": "RFF_IDENTITY_MISMATCH",
+            "transition": null
+          }
+        },
+        {
+          "emission_id": "rff-dos-4945812d4b98-emission-001285",
+          "enrolled": {
+            "identity_result": "MATCH",
+            "predicted_device_id": 2,
+            "claimed_link_sender_id": 2,
+            "distance": 0.6364511923361305,
+            "threshold": 3.0,
+            "confidence": 0.7355216438887799,
+            "quality": 0.95,
+            "reason": "NEAREST_TEMPLATE_ACCEPTED"
+          },
+          "without_attacker_template": {
+            "identity_result": "UNKNOWN",
+            "predicted_device_id": null,
+            "claimed_link_sender_id": 2,
+            "distance": 29.066850644575094,
+            "threshold": 3.0,
+            "confidence": 0.0,
+            "quality": 0.95,
+            "reason": "NO_TEMPLATE_WITHIN_THRESHOLD"
+          },
+          "isolated_enforcement": {
+            "identity_result": "UNKNOWN",
+            "policy_state": "NORMAL",
+            "would_drop": true,
+            "drop": true,
+            "confirmed_identity_anomaly": true,
+            "reason": "RFF_IDENTITY_MISMATCH",
+            "transition": null
+          }
+        },
+        {
+          "emission_id": "rff-dos-4945812d4b98-emission-001291",
+          "enrolled": {
+            "identity_result": "MATCH",
+            "predicted_device_id": 2,
+            "claimed_link_sender_id": 2,
+            "distance": 1.160548708921128,
+            "threshold": 3.0,
+            "confidence": 0.572115712211421,
+            "quality": 0.95,
+            "reason": "NEAREST_TEMPLATE_ACCEPTED"
+          },
+          "without_attacker_template": {
+            "identity_result": "UNKNOWN",
+            "predicted_device_id": null,
+            "claimed_link_sender_id": 2,
+            "distance": 28.72655389307784,
+            "threshold": 3.0,
+            "confidence": 0.0,
+            "quality": 0.95,
+            "reason": "NO_TEMPLATE_WITHIN_THRESHOLD"
+          },
+          "isolated_enforcement": {
+            "identity_result": "UNKNOWN",
+            "policy_state": "NORMAL",
+            "would_drop": true,
+            "drop": true,
+            "confirmed_identity_anomaly": true,
+            "reason": "RFF_IDENTITY_MISMATCH",
+            "transition": null
+          }
+        },
+        {
+          "emission_id": "rff-dos-4945812d4b98-emission-001297",
+          "enrolled": {
+            "identity_result": "MATCH",
+            "predicted_device_id": 2,
+            "claimed_link_sender_id": 2,
+            "distance": 0.9104822148546066,
+            "threshold": 3.0,
+            "confidence": 0.6500474728514744,
+            "quality": 0.95,
+            "reason": "NEAREST_TEMPLATE_ACCEPTED"
+          },
+          "without_attacker_template": {
+            "identity_result": "UNKNOWN",
+            "predicted_device_id": null,
+            "claimed_link_sender_id": 2,
+            "distance": 28.849903769905833,
+            "threshold": 3.0,
+            "confidence": 0.0,
+            "quality": 0.95,
+            "reason": "NO_TEMPLATE_WITHIN_THRESHOLD"
+          },
+          "isolated_enforcement": {
+            "identity_result": "UNKNOWN",
+            "policy_state": "NORMAL",
+            "would_drop": true,
+            "drop": true,
+            "confirmed_identity_anomaly": true,
+            "reason": "RFF_IDENTITY_MISMATCH",
+            "transition": null
+          }
+        },
+        {
+          "emission_id": "rff-dos-4945812d4b98-emission-001303",
+          "enrolled": {
+            "identity_result": "MATCH",
+            "predicted_device_id": 2,
+            "claimed_link_sender_id": 2,
+            "distance": 1.3231001912982214,
+            "threshold": 3.0,
+            "confidence": 0.5214250400974679,
+            "quality": 0.95,
+            "reason": "NEAREST_TEMPLATE_ACCEPTED"
+          },
+          "without_attacker_template": {
+            "identity_result": "UNKNOWN",
+            "predicted_device_id": null,
+            "claimed_link_sender_id": 2,
+            "distance": 28.49981208191736,
+            "threshold": 3.0,
+            "confidence": 0.0,
+            "quality": 0.95,
+            "reason": "NO_TEMPLATE_WITHIN_THRESHOLD"
+          },
+          "isolated_enforcement": {
+            "identity_result": "UNKNOWN",
+            "policy_state": "NORMAL",
+            "would_drop": true,
+            "drop": true,
+            "confirmed_identity_anomaly": true,
+            "reason": "RFF_IDENTITY_MISMATCH",
+            "transition": null
+          }
+        },
+        {
+          "emission_id": "rff-dos-4945812d4b98-emission-001309",
+          "enrolled": {
+            "identity_result": "MATCH",
+            "predicted_device_id": 2,
+            "claimed_link_sender_id": 2,
+            "distance": 0.6493381328712861,
+            "threshold": 3.0,
+            "confidence": 0.7314522687955546,
+            "quality": 0.95,
+            "reason": "NEAREST_TEMPLATE_ACCEPTED"
+          },
+          "without_attacker_template": {
+            "identity_result": "UNKNOWN",
+            "predicted_device_id": null,
+            "claimed_link_sender_id": 2,
+            "distance": 28.94757722610921,
+            "threshold": 3.0,
+            "confidence": 0.0,
+            "quality": 0.95,
+            "reason": "NO_TEMPLATE_WITHIN_THRESHOLD"
+          },
+          "isolated_enforcement": {
+            "identity_result": "UNKNOWN",
+            "policy_state": "NORMAL",
+            "would_drop": true,
+            "drop": true,
+            "confirmed_identity_anomaly": true,
+            "reason": "RFF_IDENTITY_MISMATCH",
+            "transition": null
+          }
+        },
+        {
+          "emission_id": "rff-dos-4945812d4b98-emission-001315",
+          "enrolled": {
+            "identity_result": "MATCH",
+            "predicted_device_id": 2,
+            "claimed_link_sender_id": 2,
+            "distance": 0.7078507319226239,
+            "threshold": 3.0,
+            "confidence": 0.7132654093788929,
+            "quality": 0.95,
+            "reason": "NEAREST_TEMPLATE_ACCEPTED"
+          },
+          "without_attacker_template": {
+            "identity_result": "UNKNOWN",
+            "predicted_device_id": null,
+            "claimed_link_sender_id": 2,
+            "distance": 29.052844032645982,
+            "threshold": 3.0,
+            "confidence": 0.0,
+            "quality": 0.95,
+            "reason": "NO_TEMPLATE_WITHIN_THRESHOLD"
+          },
+          "isolated_enforcement": {
+            "identity_result": "UNKNOWN",
+            "policy_state": "NORMAL",
+            "would_drop": true,
+            "drop": true,
+            "confirmed_identity_anomaly": true,
+            "reason": "RFF_IDENTITY_MISMATCH",
+            "transition": null
+          }
+        },
+        {
+          "emission_id": "rff-dos-4945812d4b98-emission-001367",
+          "enrolled": {
+            "identity_result": "MATCH",
+            "predicted_device_id": 2,
+            "claimed_link_sender_id": 2,
+            "distance": 0.9115320740181176,
+            "threshold": 3.0,
+            "confidence": 0.6499156418996792,
+            "quality": 0.95,
+            "reason": "NEAREST_TEMPLATE_ACCEPTED"
+          },
+          "without_attacker_template": {
+            "identity_result": "UNKNOWN",
+            "predicted_device_id": null,
+            "claimed_link_sender_id": 2,
+            "distance": 29.335484467642743,
+            "threshold": 3.0,
+            "confidence": 0.0,
+            "quality": 0.95,
+            "reason": "NO_TEMPLATE_WITHIN_THRESHOLD"
+          },
+          "isolated_enforcement": {
+            "identity_result": "UNKNOWN",
+            "policy_state": "NORMAL",
+            "would_drop": true,
+            "drop": true,
+            "confirmed_identity_anomaly": true,
+            "reason": "RFF_IDENTITY_MISMATCH",
+            "transition": null
+          }
+        },
+        {
+          "emission_id": "rff-dos-4945812d4b98-emission-001373",
+          "enrolled": {
+            "identity_result": "MATCH",
+            "predicted_device_id": 2,
+            "claimed_link_sender_id": 2,
+            "distance": 0.8934761388324717,
+            "threshold": 3.0,
+            "confidence": 0.6553438011058051,
+            "quality": 0.95,
+            "reason": "NEAREST_TEMPLATE_ACCEPTED"
+          },
+          "without_attacker_template": {
+            "identity_result": "UNKNOWN",
+            "predicted_device_id": null,
+            "claimed_link_sender_id": 2,
+            "distance": 28.84684870997099,
+            "threshold": 3.0,
+            "confidence": 0.0,
+            "quality": 0.95,
+            "reason": "NO_TEMPLATE_WITHIN_THRESHOLD"
+          },
+          "isolated_enforcement": {
+            "identity_result": "UNKNOWN",
+            "policy_state": "NORMAL",
+            "would_drop": true,
+            "drop": true,
+            "confirmed_identity_anomaly": true,
+            "reason": "RFF_IDENTITY_MISMATCH",
+            "transition": null
+          }
+        },
+        {
+          "emission_id": "rff-dos-4945812d4b98-emission-001379",
+          "enrolled": {
+            "identity_result": "MATCH",
+            "predicted_device_id": 2,
+            "claimed_link_sender_id": 2,
+            "distance": 1.0677164393111154,
+            "threshold": 3.0,
+            "confidence": 0.6010335358625244,
+            "quality": 0.95,
+            "reason": "NEAREST_TEMPLATE_ACCEPTED"
+          },
+          "without_attacker_template": {
+            "identity_result": "UNKNOWN",
+            "predicted_device_id": null,
+            "claimed_link_sender_id": 2,
+            "distance": 28.749147562919354,
+            "threshold": 3.0,
+            "confidence": 0.0,
+            "quality": 0.95,
+            "reason": "NO_TEMPLATE_WITHIN_THRESHOLD"
+          },
+          "isolated_enforcement": {
+            "identity_result": "UNKNOWN",
+            "policy_state": "NORMAL",
+            "would_drop": true,
+            "drop": true,
+            "confirmed_identity_anomaly": true,
+            "reason": "RFF_IDENTITY_MISMATCH",
+            "transition": null
+          }
+        },
+        {
+          "emission_id": "rff-dos-4945812d4b98-emission-001385",
+          "enrolled": {
+            "identity_result": "MATCH",
+            "predicted_device_id": 2,
+            "claimed_link_sender_id": 2,
+            "distance": 0.9479759286515779,
+            "threshold": 3.0,
+            "confidence": 0.6384859600977025,
+            "quality": 0.95,
+            "reason": "NEAREST_TEMPLATE_ACCEPTED"
+          },
+          "without_attacker_template": {
+            "identity_result": "UNKNOWN",
+            "predicted_device_id": null,
+            "claimed_link_sender_id": 2,
+            "distance": 29.145511419807455,
+            "threshold": 3.0,
+            "confidence": 0.0,
+            "quality": 0.95,
+            "reason": "NO_TEMPLATE_WITHIN_THRESHOLD"
+          },
+          "isolated_enforcement": {
+            "identity_result": "UNKNOWN",
+            "policy_state": "NORMAL",
+            "would_drop": true,
+            "drop": true,
+            "confirmed_identity_anomaly": true,
+            "reason": "RFF_IDENTITY_MISMATCH",
+            "transition": null
+          }
+        },
+        {
+          "emission_id": "rff-dos-4945812d4b98-emission-001391",
+          "enrolled": {
+            "identity_result": "MATCH",
+            "predicted_device_id": 2,
+            "claimed_link_sender_id": 2,
+            "distance": 1.3764470203425905,
+            "threshold": 3.0,
+            "confidence": 0.504707420956057,
+            "quality": 0.95,
+            "reason": "NEAREST_TEMPLATE_ACCEPTED"
+          },
+          "without_attacker_template": {
+            "identity_result": "UNKNOWN",
+            "predicted_device_id": null,
+            "claimed_link_sender_id": 2,
+            "distance": 28.172161263574427,
+            "threshold": 3.0,
+            "confidence": 0.0,
+            "quality": 0.95,
+            "reason": "NO_TEMPLATE_WITHIN_THRESHOLD"
+          },
+          "isolated_enforcement": {
+            "identity_result": "UNKNOWN",
+            "policy_state": "NORMAL",
+            "would_drop": true,
+            "drop": true,
+            "confirmed_identity_anomaly": true,
+            "reason": "RFF_IDENTITY_MISMATCH",
+            "transition": null
+          }
+        },
+        {
+          "emission_id": "rff-dos-4945812d4b98-emission-001397",
+          "enrolled": {
+            "identity_result": "MATCH",
+            "predicted_device_id": 2,
+            "claimed_link_sender_id": 2,
+            "distance": 1.1933701903641585,
+            "threshold": 3.0,
+            "confidence": 0.5618553224752899,
+            "quality": 0.95,
+            "reason": "NEAREST_TEMPLATE_ACCEPTED"
+          },
+          "without_attacker_template": {
+            "identity_result": "UNKNOWN",
+            "predicted_device_id": null,
+            "claimed_link_sender_id": 2,
+            "distance": 28.61668589256451,
+            "threshold": 3.0,
+            "confidence": 0.0,
+            "quality": 0.95,
+            "reason": "NO_TEMPLATE_WITHIN_THRESHOLD"
+          },
+          "isolated_enforcement": {
+            "identity_result": "UNKNOWN",
+            "policy_state": "NORMAL",
+            "would_drop": true,
+            "drop": true,
+            "confirmed_identity_anomaly": true,
+            "reason": "RFF_IDENTITY_MISMATCH",
+            "transition": null
+          }
+        },
+        {
+          "emission_id": "rff-dos-4945812d4b98-emission-001403",
+          "enrolled": {
+            "identity_result": "MATCH",
+            "predicted_device_id": 2,
+            "claimed_link_sender_id": 2,
+            "distance": 1.2412799157885381,
+            "threshold": 3.0,
+            "confidence": 0.5469098827214218,
+            "quality": 0.95,
+            "reason": "NEAREST_TEMPLATE_ACCEPTED"
+          },
+          "without_attacker_template": {
+            "identity_result": "UNKNOWN",
+            "predicted_device_id": null,
+            "claimed_link_sender_id": 2,
+            "distance": 28.537248395301404,
+            "threshold": 3.0,
+            "confidence": 0.0,
+            "quality": 0.95,
+            "reason": "NO_TEMPLATE_WITHIN_THRESHOLD"
+          },
+          "isolated_enforcement": {
+            "identity_result": "UNKNOWN",
+            "policy_state": "NORMAL",
+            "would_drop": true,
+            "drop": true,
+            "confirmed_identity_anomaly": true,
+            "reason": "RFF_IDENTITY_MISMATCH",
+            "transition": null
+          }
+        },
+        {
+          "emission_id": "rff-dos-4945812d4b98-emission-001409",
+          "enrolled": {
+            "identity_result": "MATCH",
+            "predicted_device_id": 2,
+            "claimed_link_sender_id": 2,
+            "distance": 0.9903038472654155,
+            "threshold": 3.0,
+            "confidence": 0.6251355304611209,
+            "quality": 0.95,
+            "reason": "NEAREST_TEMPLATE_ACCEPTED"
+          },
+          "without_attacker_template": {
+            "identity_result": "UNKNOWN",
+            "predicted_device_id": null,
+            "claimed_link_sender_id": 2,
+            "distance": 28.729103650728536,
+            "threshold": 3.0,
+            "confidence": 0.0,
+            "quality": 0.95,
+            "reason": "NO_TEMPLATE_WITHIN_THRESHOLD"
+          },
+          "isolated_enforcement": {
+            "identity_result": "UNKNOWN",
+            "policy_state": "NORMAL",
+            "would_drop": true,
+            "drop": true,
+            "confirmed_identity_anomaly": true,
+            "reason": "RFF_IDENTITY_MISMATCH",
+            "transition": null
+          }
+        },
+        {
+          "emission_id": "rff-dos-4945812d4b98-emission-001415",
+          "enrolled": {
+            "identity_result": "MATCH",
+            "predicted_device_id": 2,
+            "claimed_link_sender_id": 2,
+            "distance": 1.0750297573669658,
+            "threshold": 3.0,
+            "confidence": 0.5986161792758234,
+            "quality": 0.95,
+            "reason": "NEAREST_TEMPLATE_ACCEPTED"
+          },
+          "without_attacker_template": {
+            "identity_result": "UNKNOWN",
+            "predicted_device_id": null,
+            "claimed_link_sender_id": 2,
+            "distance": 28.38981715330875,
+            "threshold": 3.0,
+            "confidence": 0.0,
+            "quality": 0.95,
+            "reason": "NO_TEMPLATE_WITHIN_THRESHOLD"
+          },
+          "isolated_enforcement": {
+            "identity_result": "UNKNOWN",
+            "policy_state": "NORMAL",
+            "would_drop": true,
+            "drop": true,
+            "confirmed_identity_anomaly": true,
+            "reason": "RFF_IDENTITY_MISMATCH",
+            "transition": null
+          }
+        },
+        {
+          "emission_id": "rff-dos-4945812d4b98-emission-001421",
+          "enrolled": {
+            "identity_result": "MATCH",
+            "predicted_device_id": 2,
+            "claimed_link_sender_id": 2,
+            "distance": 1.5414894633719234,
+            "threshold": 3.0,
+            "confidence": 0.4536468987772339,
+            "quality": 0.95,
+            "reason": "NEAREST_TEMPLATE_ACCEPTED"
+          },
+          "without_attacker_template": {
+            "identity_result": "UNKNOWN",
+            "predicted_device_id": null,
+            "claimed_link_sender_id": 2,
+            "distance": 29.15314718445453,
+            "threshold": 3.0,
+            "confidence": 0.0,
+            "quality": 0.95,
+            "reason": "NO_TEMPLATE_WITHIN_THRESHOLD"
+          },
+          "isolated_enforcement": {
+            "identity_result": "UNKNOWN",
+            "policy_state": "NORMAL",
+            "would_drop": true,
+            "drop": true,
+            "confirmed_identity_anomaly": true,
+            "reason": "RFF_IDENTITY_MISMATCH",
+            "transition": null
+          }
+        },
+        {
+          "emission_id": "rff-dos-4945812d4b98-emission-001427",
+          "enrolled": {
+            "identity_result": "MATCH",
+            "predicted_device_id": 2,
+            "claimed_link_sender_id": 2,
+            "distance": 0.862604144132123,
+            "threshold": 3.0,
+            "confidence": 0.6650360724593501,
+            "quality": 0.95,
+            "reason": "NEAREST_TEMPLATE_ACCEPTED"
+          },
+          "without_attacker_template": {
+            "identity_result": "UNKNOWN",
+            "predicted_device_id": null,
+            "claimed_link_sender_id": 2,
+            "distance": 29.02790017142545,
+            "threshold": 3.0,
+            "confidence": 0.0,
+            "quality": 0.95,
+            "reason": "NO_TEMPLATE_WITHIN_THRESHOLD"
+          },
+          "isolated_enforcement": {
+            "identity_result": "UNKNOWN",
+            "policy_state": "NORMAL",
+            "would_drop": true,
+            "drop": true,
+            "confirmed_identity_anomaly": true,
+            "reason": "RFF_IDENTITY_MISMATCH",
+            "transition": null
+          }
+        },
+        {
+          "emission_id": "rff-dos-4945812d4b98-emission-001433",
+          "enrolled": {
+            "identity_result": "MATCH",
+            "predicted_device_id": 2,
+            "claimed_link_sender_id": 2,
+            "distance": 0.8070848433324022,
+            "threshold": 3.0,
+            "confidence": 0.6820902639140822,
+            "quality": 0.95,
+            "reason": "NEAREST_TEMPLATE_ACCEPTED"
+          },
+          "without_attacker_template": {
+            "identity_result": "UNKNOWN",
+            "predicted_device_id": null,
+            "claimed_link_sender_id": 2,
+            "distance": 28.460433882332772,
+            "threshold": 3.0,
+            "confidence": 0.0,
+            "quality": 0.95,
+            "reason": "NO_TEMPLATE_WITHIN_THRESHOLD"
+          },
+          "isolated_enforcement": {
+            "identity_result": "UNKNOWN",
+            "policy_state": "NORMAL",
+            "would_drop": true,
+            "drop": true,
+            "confirmed_identity_anomaly": true,
+            "reason": "RFF_IDENTITY_MISMATCH",
+            "transition": null
+          }
+        }
+      ]
+    },
+    {
+      "family": "replay",
+      "enrolled_results": {
+        "MISMATCH": 6
+      },
+      "absent_results": {
+        "UNKNOWN": 6
+      },
+      "observations": [
+        {
+          "emission_id": "rff-replay-0983f7248b3d-emission-000065",
+          "enrolled": {
+            "identity_result": "MISMATCH",
+            "predicted_device_id": 2,
+            "claimed_link_sender_id": 1,
+            "distance": 1.4507999489477805,
+            "threshold": 3.0,
+            "confidence": 0.47705750907775496,
+            "quality": 0.95,
+            "reason": "NEAREST_TEMPLATE_ACCEPTED"
+          },
+          "without_attacker_template": {
+            "identity_result": "UNKNOWN",
+            "predicted_device_id": null,
+            "claimed_link_sender_id": 1,
+            "distance": 19.090188338454976,
+            "threshold": 3.0,
+            "confidence": 0.0,
+            "quality": 0.95,
+            "reason": "NO_TEMPLATE_WITHIN_THRESHOLD"
+          },
+          "isolated_enforcement": {
+            "identity_result": "UNKNOWN",
+            "policy_state": "NORMAL",
+            "would_drop": true,
+            "drop": true,
+            "confirmed_identity_anomaly": true,
+            "reason": "RFF_IDENTITY_MISMATCH",
+            "transition": null
+          }
+        },
+        {
+          "emission_id": "rff-replay-0983f7248b3d-emission-000089",
+          "enrolled": {
+            "identity_result": "MISMATCH",
+            "predicted_device_id": 2,
+            "claimed_link_sender_id": 1,
+            "distance": 1.314115255784221,
+            "threshold": 3.0,
+            "confidence": 0.5194441034158949,
+            "quality": 0.95,
+            "reason": "NEAREST_TEMPLATE_ACCEPTED"
+          },
+          "without_attacker_template": {
+            "identity_result": "UNKNOWN",
+            "predicted_device_id": null,
+            "claimed_link_sender_id": 1,
+            "distance": 19.326104047070476,
+            "threshold": 3.0,
+            "confidence": 0.0,
+            "quality": 0.95,
+            "reason": "NO_TEMPLATE_WITHIN_THRESHOLD"
+          },
+          "isolated_enforcement": {
+            "identity_result": "UNKNOWN",
+            "policy_state": "NORMAL",
+            "would_drop": true,
+            "drop": true,
+            "confirmed_identity_anomaly": true,
+            "reason": "RFF_IDENTITY_MISMATCH",
+            "transition": null
+          }
+        },
+        {
+          "emission_id": "rff-replay-0983f7248b3d-emission-000113",
+          "enrolled": {
+            "identity_result": "MISMATCH",
+            "predicted_device_id": 2,
+            "claimed_link_sender_id": 1,
+            "distance": 1.7124973950741906,
+            "threshold": 3.0,
+            "confidence": 0.39599400591032446,
+            "quality": 0.95,
+            "reason": "NEAREST_TEMPLATE_ACCEPTED"
+          },
+          "without_attacker_template": {
+            "identity_result": "UNKNOWN",
+            "predicted_device_id": null,
+            "claimed_link_sender_id": 1,
+            "distance": 18.61343027340078,
+            "threshold": 3.0,
+            "confidence": 0.0,
+            "quality": 0.95,
+            "reason": "NO_TEMPLATE_WITHIN_THRESHOLD"
+          },
+          "isolated_enforcement": {
+            "identity_result": "UNKNOWN",
+            "policy_state": "NORMAL",
+            "would_drop": true,
+            "drop": true,
+            "confirmed_identity_anomaly": true,
+            "reason": "RFF_IDENTITY_MISMATCH",
+            "transition": null
+          }
+        },
+        {
+          "emission_id": "rff-replay-0983f7248b3d-emission-000139",
+          "enrolled": {
+            "identity_result": "MISMATCH",
+            "predicted_device_id": 2,
+            "claimed_link_sender_id": 1,
+            "distance": 1.7437895144453208,
+            "threshold": 3.0,
+            "confidence": 0.38639695549793096,
+            "quality": 0.95,
+            "reason": "NEAREST_TEMPLATE_ACCEPTED"
+          },
+          "without_attacker_template": {
+            "identity_result": "UNKNOWN",
+            "predicted_device_id": null,
+            "claimed_link_sender_id": 1,
+            "distance": 18.686518836015914,
+            "threshold": 3.0,
+            "confidence": 0.0,
+            "quality": 0.95,
+            "reason": "NO_TEMPLATE_WITHIN_THRESHOLD"
+          },
+          "isolated_enforcement": {
+            "identity_result": "UNKNOWN",
+            "policy_state": "NORMAL",
+            "would_drop": true,
+            "drop": true,
+            "confirmed_identity_anomaly": true,
+            "reason": "RFF_IDENTITY_MISMATCH",
+            "transition": null
+          }
+        },
+        {
+          "emission_id": "rff-replay-0983f7248b3d-emission-000163",
+          "enrolled": {
+            "identity_result": "MISMATCH",
+            "predicted_device_id": 2,
+            "claimed_link_sender_id": 1,
+            "distance": 1.3910728127367955,
+            "threshold": 3.0,
+            "confidence": 0.49650157609183637,
+            "quality": 0.95,
+            "reason": "NEAREST_TEMPLATE_ACCEPTED"
+          },
+          "without_attacker_template": {
+            "identity_result": "UNKNOWN",
+            "predicted_device_id": null,
+            "claimed_link_sender_id": 1,
+            "distance": 20.498997189780937,
+            "threshold": 3.0,
+            "confidence": 0.0,
+            "quality": 0.95,
+            "reason": "NO_TEMPLATE_WITHIN_THRESHOLD"
+          },
+          "isolated_enforcement": {
+            "identity_result": "UNKNOWN",
+            "policy_state": "NORMAL",
+            "would_drop": true,
+            "drop": true,
+            "confirmed_identity_anomaly": true,
+            "reason": "RFF_IDENTITY_MISMATCH",
+            "transition": null
+          }
+        },
+        {
+          "emission_id": "rff-replay-0983f7248b3d-emission-000187",
+          "enrolled": {
+            "identity_result": "MISMATCH",
+            "predicted_device_id": 2,
+            "claimed_link_sender_id": 1,
+            "distance": 1.6734363282351934,
+            "threshold": 3.0,
+            "confidence": 0.40910607191830484,
+            "quality": 0.95,
+            "reason": "NEAREST_TEMPLATE_ACCEPTED"
+          },
+          "without_attacker_template": {
+            "identity_result": "UNKNOWN",
+            "predicted_device_id": null,
+            "claimed_link_sender_id": 1,
+            "distance": 20.31590159743581,
+            "threshold": 3.0,
+            "confidence": 0.0,
+            "quality": 0.95,
+            "reason": "NO_TEMPLATE_WITHIN_THRESHOLD"
+          },
+          "isolated_enforcement": {
+            "identity_result": "UNKNOWN",
+            "policy_state": "NORMAL",
+            "would_drop": true,
+            "drop": true,
+            "confirmed_identity_anomaly": true,
+            "reason": "RFF_IDENTITY_MISMATCH",
+            "transition": null
+          }
+        }
+      ]
+    }
+  ]
+}

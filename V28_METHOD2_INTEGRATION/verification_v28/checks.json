@@ -1,0 +1,120 @@
+[
+  {
+    "name": "npm-ci",
+    "command": [
+      "cmd",
+      "/c",
+      "npm",
+      "ci"
+    ],
+    "cwd": "D:\\PhD\\项目\\基础科研项目\\无人机网络攻防仿真平台\\V28_METHOD2_INTEGRATION\\v8_platform\\UAV-project\\UAV-project",
+    "exit_code": 0,
+    "seconds": 8.24
+  },
+  {
+    "name": "presentation",
+    "command": [
+      "cmd",
+      "/c",
+      "npm",
+      "run",
+      "test:presentation"
+    ],
+    "cwd": "D:\\PhD\\项目\\基础科研项目\\无人机网络攻防仿真平台\\V28_METHOD2_INTEGRATION\\v8_platform\\UAV-project\\UAV-project",
+    "exit_code": 0,
+    "seconds": 2.29
+  },
+  {
+    "name": "closure",
+    "command": [
+      "cmd",
+      "/c",
+      "npm",
+      "run",
+      "test:closure"
+    ],
+    "cwd": "D:\\PhD\\项目\\基础科研项目\\无人机网络攻防仿真平台\\V28_METHOD2_INTEGRATION\\v8_platform\\UAV-project\\UAV-project",
+    "exit_code": 0,
+    "seconds": 1.77
+  },
+  {
+    "name": "type-check",
+    "command": [
+      "cmd",
+      "/c",
+      "npm",
+      "run",
+      "type-check"
+    ],
+    "cwd": "D:\\PhD\\项目\\基础科研项目\\无人机网络攻防仿真平台\\V28_METHOD2_INTEGRATION\\v8_platform\\UAV-project\\UAV-project",
+    "exit_code": 0,
+    "seconds": 3.58
+  },
+  {
+    "name": "build",
+    "command": [
+      "cmd",
+      "/c",
+      "npm",
+      "run",
+      "build"
+    ],
+    "cwd": "D:\\PhD\\项目\\基础科研项目\\无人机网络攻防仿真平台\\V28_METHOD2_INTEGRATION\\v8_platform\\UAV-project\\UAV-project",
+    "exit_code": 0,
+    "seconds": 6.5
+  },
+  {
+    "name": "backend",
+    "command": [
+      "C:\\Users\\75674\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+      "-m",
+      "pytest",
+      "-q"
+    ],
+    "cwd": "D:\\PhD\\项目\\基础科研项目\\无人机网络攻防仿真平台\\V28_METHOD2_INTEGRATION\\v8_platform",
+    "exit_code": 0,
+    "seconds": 77.46
+  },
+  {
+    "name": "person-a",
+    "command": [
+      "C:\\Users\\75674\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+      "-m",
+      "pytest",
+      "-q"
+    ],
+    "cwd": "D:\\PhD\\项目\\基础科研项目\\无人机网络攻防仿真平台\\V28_METHOD2_INTEGRATION\\person_a_crypto",
+    "exit_code": 0,
+    "seconds": 0.54
+  },
+  {
+    "name": "offline100",
+    "command": [
+      "C:\\Users\\75674\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+      "tools/verify_waypoint_offline100.py"
+    ],
+    "cwd": "D:\\PhD\\项目\\基础科研项目\\无人机网络攻防仿真平台\\V28_METHOD2_INTEGRATION\\v8_platform",
+    "exit_code": 0,
+    "seconds": 1.9
+  },
+  {
+    "name": "replay",
+    "command": [
+      "C:\\Users\\75674\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+      "tools/audit_replay_semantics.py"
+    ],
+    "cwd": "D:\\PhD\\项目\\基础科研项目\\无人机网络攻防仿真平台\\V28_METHOD2_INTEGRATION\\v8_platform",
+    "exit_code": 0,
+    "seconds": 0.29
+  },
+  {
+    "name": "rff-data",
+    "command": [
+      "C:\\Users\\75674\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+      "tools/verify_method2.py"
+    ],
+    "cwd": "D:\\PhD\\项目\\基础科研项目\\无人机网络攻防仿真平台\\V28_METHOD2_INTEGRATION\\v8_platform",
+    "exit_code": 0,
+    "seconds": 1.48
+  }
+]

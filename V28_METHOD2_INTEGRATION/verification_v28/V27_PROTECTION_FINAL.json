@@ -1,0 +1,39 @@
+{
+  "result": "PASS",
+  "before_count": 32529,
+  "after_count": 32529,
+  "added": [],
+  "deleted": [],
+  "modified": [],
+  "directories_identical": true,
+  "method1_static_files": {
+    "v8_platform/UAV-project/UAV-project/public/waypoint-offline/v1/dos.json": {
+      "bytes": 1767259,
+      "sha256": "c86e69e195666bff715dc2fb36bee34abcd20770e3c246288e4b1522ed652c96"
+    },
+    "v8_platform/UAV-project/UAV-project/public/waypoint-offline/v1/eavesdropping.json": {
+      "bytes": 1367475,
+      "sha256": "e711f26a5e131a4f38702c274baad9f2c610aaa9464e0410025495f844124bec"
+    },
+    "v8_platform/UAV-project/UAV-project/public/waypoint-offline/v1/fdi.json": {
+      "bytes": 1246098,
+      "sha256": "1917f4f2507ee4442761b0ebe968a34b2d462fa9babdf2d00cb3e7bae6a41760"
+    },
+    "v8_platform/UAV-project/UAV-project/public/waypoint-offline/v1/manifest.json": {
+      "bytes": 2417,
+      "sha256": "b0d1452a87088a8adce0de4b5a24c9dc8e24fea9f753a9eccd7e3cc6fc932902"
+    },
+    "v8_platform/UAV-project/UAV-project/public/waypoint-offline/v1/records.json": {
+      "bytes": 1997665,
+      "sha256": "30ea492fb3f9db53b022a01ec2d43c43739e6a8fb3c6f5815a08929ecc7e9582"
+    },
+    "v8_platform/UAV-project/UAV-project/public/waypoint-offline/v1/replay.json": {
+      "bytes": 1183456,
+      "sha256": "299b35626d3c2741bd73add2d2ef6424e90c958d5fb07b7151e1c6329b865d25"
+    },
+    "v8_platform/UAV-project/UAV-project/public/waypoint-offline/v1/spoofing.json": {
+      "bytes": 1186301,
+      "sha256": "c497d2ce287b0f58ad37992701135376d2a2471fabf0db818ac4ea726def31f6"
+    }
+  }
+}

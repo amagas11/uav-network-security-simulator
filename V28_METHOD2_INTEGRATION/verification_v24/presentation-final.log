@@ -1,0 +1,61 @@
+
+> uav-project@0.0.0 test:presentation
+> node scripts/run-presentation-tests.mjs
+
+✔ east north west south use SVG positive-X nose and inverted Y (0.7171ms)
+✔ HOLD keeps last valid heading; future and other-node samples cannot leak in (0.7816ms)
+✔ never-moved neutral node has a display-only default heading (0.1234ms)
+✔ all role combinations distinguish passive listener from active attacker (0.1957ms)
+✔ event descriptions use dynamic nodes and waypoint fields (0.2296ms)
+✔ operator attribution and accessible role/status descriptions are explicit (0.206ms)
+✔ browser loader verifies all six original byte streams before accepting 100 records (80.2804ms)
+✔ unchanged numbering does not hide byte tampering: records.json (27.413ms)
+✔ unchanged numbering does not hide byte tampering: eavesdropping.json (58.3477ms)
+✔ no Web Crypto means explicit failure, never unverified playback (0.3327ms)
+✔ source Run, family ranges and event associations are enforced (39.8501ms)
+✔ matching duplicated record cannot hide wrong emission/frame association (44.6395ms)
+✔ missing phase and duplicate IDs are rejected (0.3285ms)
+✔ all 100 start/end snapshots retain source state and never mutate data (39.1952ms)
+✔ new packet result is not revealed before its receive decision (2.5714ms)
+✔ HOLD and target changes are discrete while normal positions interpolate (0.2724ms)
+✔ spoofing and replay rejected new packets do not erase active old tasks (0.564ms)
+✔ DoS summary identifies legitimate blocked B and paused A at M (V24 revised policy) (0.2151ms)
+✔ Eaves separates operator HOLD from encryption and never gives C to listener (0.1838ms)
+✔ stable full extent includes all waypoint positions and every recorded node (4.1039ms)
+✔ label placement changes only labels, is deterministic and keeps them in viewport (0.5592ms)
+✔ Eaves recovery does not invent new ciphertext capture after listening stops (0.2682ms)
+✔ new demonstration headers never display development identifiers (1.2083ms)
+✔ local glyph size depends only on viewport scale, never proximity (0.6317ms)
+✖ online six second default and choices are independent of offline three second default (0.4615ms)
+✔ phase buttons locate existing records rather than inventing phase state (0.4689ms)
+✔ DoS HOLD display freezes exact M and retains its heading at every attack record (2.1456ms)
+✔ no early DoS release or future B before its true acceptance (0.207ms)
+✔ interpolation moves up to exact hold boundary and never past M (0.2559ms)
+ℹ tests 29
+ℹ suites 0
+ℹ pass 28
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 544.4011
+
+✖ failing tests:
+
+test at node_modules\.cache\waypoint-tests-pPIzRt\scripts\test-v24-presentation.mjs:20:1
+✖ online six second default and choices are independent of offline three second default (0.4615ms)
+  Error: ENOENT: no such file or directory, open 'D:\PhD\项目\基础科研项目\无人机网络攻防仿真平台\V24_FINAL_DEMO\v8_platform\UAV-project\UAV-project\src\stores\offlinePlayback.js'
+      at Object.readFileSync (node:fs:484:20)
+      at source (file:///D:/PhD/%E9%A1%B9%E7%9B%AE/%E5%9F%BA%E7%A1%80%E7%A7%91%E7%A0%94%E9%A1%B9%E7%9B%AE/%E6%97%A0%E4%BA%BA%E6%9C%BA%E7%BD%91%E7%BB%9C%E6%94%BB%E9%98%B2%E4%BB%BF%E7%9C%9F%E5%B9%B3%E5%8F%B0/V24_FINAL_DEMO/v8_platform/UAV-project/UAV-project/node_modules/.cache/waypoint-tests-pPIzRt/scripts/test-v24-presentation.mjs:8:20)
+      at TestContext.<anonymous> (file:///D:/PhD/%E9%A1%B9%E7%9B%AE/%E5%9F%BA%E7%A1%80%E7%A7%91%E7%A0%94%E9%A1%B9%E7%9B%AE/%E6%97%A0%E4%BA%BA%E6%9C%BA%E7%BD%91%E7%BB%9C%E6%94%BB%E9%98%B2%E4%BB%BF%E7%9C%9F%E5%B9%B3%E5%8F%B0/V24_FINAL_DEMO/v8_platform/UAV-project/UAV-project/node_modules/.cache/waypoint-tests-pPIzRt/scripts/test-v24-presentation.mjs:21:52)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    errno: -4058,
+    code: 'ENOENT',
+    syscall: 'open',
+    path: 'D:\\PhD\\项目\\基础科研项目\\无人机网络攻防仿真平台\\V24_FINAL_DEMO\\v8_platform\\UAV-project\\UAV-project\\src\\stores\\offlinePlayback.js'
+  }

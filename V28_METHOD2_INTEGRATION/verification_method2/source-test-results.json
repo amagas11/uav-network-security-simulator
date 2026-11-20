@@ -1,0 +1,56 @@
+{
+  "commands": [
+    {
+      "name": "feature-pytest",
+      "cwd": "D:\\PhD\\\u9879\u76ee\\\u57fa\u7840\u79d1\u7814\u9879\u76ee\\\u65e0\u4eba\u673a\u7f51\u7edc\u653b\u9632\u4eff\u771f\u5e73\u53f0\\V28_METHOD2_INTEGRATION\\verification_method2\\test_feature\\v8_platform",
+      "command": [
+        "C:\\Users\\75674\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "-m",
+        "pytest",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "--basetemp",
+        "D:\\PhD\\\u9879\u76ee\\\u57fa\u7840\u79d1\u7814\u9879\u76ee\\\u65e0\u4eba\u673a\u7f51\u7edc\u653b\u9632\u4eff\u771f\u5e73\u53f0\\V28_METHOD2_INTEGRATION\\verification_method2\\pytest-feature-tmp"
+      ],
+      "exit_code": 0,
+      "seconds": 66.18
+    },
+    {
+      "name": "main-pytest",
+      "cwd": "D:\\PhD\\\u9879\u76ee\\\u57fa\u7840\u79d1\u7814\u9879\u76ee\\\u65e0\u4eba\u673a\u7f51\u7edc\u653b\u9632\u4eff\u771f\u5e73\u53f0\\V28_METHOD2_INTEGRATION\\verification_method2\\test_main\\v8_platform",
+      "command": [
+        "C:\\Users\\75674\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "-m",
+        "pytest",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "--basetemp",
+        "D:\\PhD\\\u9879\u76ee\\\u57fa\u7840\u79d1\u7814\u9879\u76ee\\\u65e0\u4eba\u673a\u7f51\u7edc\u653b\u9632\u4eff\u771f\u5e73\u53f0\\V28_METHOD2_INTEGRATION\\verification_method2\\pytest-main-tmp"
+      ],
+      "exit_code": 0,
+      "seconds": 46.81
+    },
+    {
+      "name": "comparison99",
+      "cwd": "D:\\PhD\\\u9879\u76ee\\\u57fa\u7840\u79d1\u7814\u9879\u76ee\\\u65e0\u4eba\u673a\u7f51\u7edc\u653b\u9632\u4eff\u771f\u5e73\u53f0\\V28_METHOD2_INTEGRATION\\verification_method2\\test_feature\\v8_platform",
+      "command": [
+        "C:\\Users\\75674\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "-m",
+        "tools.run_detection_comparison",
+        "--output-dir",
+        "D:\\PhD\\\u9879\u76ee\\\u57fa\u7840\u79d1\u7814\u9879\u76ee\\\u65e0\u4eba\u673a\u7f51\u7edc\u653b\u9632\u4eff\u771f\u5e73\u53f0\\V28_METHOD2_INTEGRATION\\verification_method2\\comparison99",
+        "--seed",
+        "0",
+        "--seed",
+        "1",
+        "--seed",
+        "42"
+      ],
+      "exit_code": 0,
+      "seconds": 31.39
+    }
+  ],
+  "source_snapshots_unchanged": true
+}

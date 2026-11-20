@@ -1,0 +1,15 @@
+ v8_platform/app/app.py                             |  18 -
+ v8_platform/dataset/schema.json                    |   6 -
+ ...224\271\351\200\240\345\273\272\350\256\256.md" | 431 ------------
+ v8_platform/swarm_sim/flood_defense.py             | 501 --------------
+ v8_platform/swarm_sim/runtime.py                   | 207 +-----
+ v8_platform/swarm_sim/security.py                  | 182 ++----
+ v8_platform/swarm_sim/simulation.py                |  39 --
+ .../acceptance/test_dos_defense_configuration.py   |  79 ---
+ .../acceptance/test_v20_revised_detection_scope.py |   8 +-
+ .../integration/test_dos_layered_rate_limiting.py  | 480 --------------
+ .../test_dos_recovery_and_observation.py           | 355 ----------
+ v8_platform/tests/test_flood_defense.py            | 727 ---------------------
+ v8_platform/tests/test_v1_data_interfaces.py       |  70 --
+ v8_platform/tools/package_person_a_final.py        |   3 -
+ 14 files changed, 55 insertions(+), 3051 deletions(-)

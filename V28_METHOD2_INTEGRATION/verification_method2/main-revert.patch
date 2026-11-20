@@ -1,0 +1,3438 @@
+commit a36b776e54d0475509d9063c96b4dfe74ad34ba2
+Author: amagas11 <147972879+amagas11@users.noreply.github.com>
+Date:   Tue Oct 13 22:35:21 2026 +0800
+
+    revert: restore rate alerts and pre-HMAC filtering
+
+diff --git a/v8_platform/app/app.py b/v8_platform/app/app.py
+index 076ada7..adb3bd0 100644
+--- a/v8_platform/app/app.py
++++ b/v8_platform/app/app.py
+@@ -38,24 +38,6 @@ class CreateRunRequest(BaseModel):
+     traffic_statistics_window_s: float = Field(1.0, gt=0)
+     flooding_packet_rate_threshold_pps: float = Field(8.0, gt=0)
+     flooding_detection_enabled: bool = Field(True, strict=True)
+-    flooding_severe_rate_multiplier: float = Field(
+-        1.5, ge=1, strict=True, allow_inf_nan=False
+-    )
+-    flooding_sustained_overload_s: float = Field(
+-        0.5, gt=0, strict=True, allow_inf_nan=False
+-    )
+-    flooding_recovery_rate_multiplier: float = Field(
+-        0.7, gt=0, lt=1, strict=True, allow_inf_nan=False
+-    )
+-    flooding_recovery_hold_s: float = Field(
+-        2.0, gt=0, strict=True, allow_inf_nan=False
+-    )
+-    flooding_token_refill_rate_pps: float = Field(
+-        8.0, gt=0, strict=True, allow_inf_nan=False
+-    )
+-    flooding_token_bucket_capacity: float = Field(
+-        12.0, gt=0, strict=True, allow_inf_nan=False
+-    )
+     replay_timestamp_freshness_s: float = Field(2.0, gt=0)
+     replay_reorder_window_size: int = Field(32, ge=1)
+     security_summary_window_s: float = Field(0.5, gt=0)
+diff --git a/v8_platform/dataset/schema.json b/v8_platform/dataset/schema.json
+index 29d9e77..f9c30db 100644
+--- a/v8_platform/dataset/schema.json
++++ b/v8_platform/dataset/schema.json
+@@ -205,12 +205,6 @@
+         "traffic_statistics_window_s": {"name": "traffic_statistics_window_s", "type": "number", "required": true, "nullable": false, "unit": "s", "exclusiveMinimum": 0, "description": "Observer-local rolling statistic window.", "semantic_id": "config.traffic_window"},
+         "flooding_packet_rate_threshold_pps": {"name": "flooding_packet_rate_threshold_pps", "type": "number", "required": true, "nullable": false, "unit": "packet/s", "exclusiveMinimum": 0, "description": "Receiver-total flooding alarm threshold.", "semantic_id": "config.flooding_receiver_rate_threshold"},
+         "flooding_detection_enabled": {"name": "flooding_detection_enabled", "type": "boolean", "required": false, "nullable": false, "description": "Optional Flooding alarm switch; absent means historical enabled behavior. Arrival observation and base authentication remain enabled.", "semantic_id": "config.flooding_detection_enabled"},
+-        "flooding_severe_rate_multiplier": {"name": "flooding_severe_rate_multiplier", "type": "number", "required": false, "nullable": false, "minimum": 1, "description": "Receiver-rate multiplier that marks severe flooding overload.", "semantic_id": "config.flooding_severe_rate_multiplier"},
+-        "flooding_sustained_overload_s": {"name": "flooding_sustained_overload_s", "type": "number", "required": false, "nullable": false, "unit": "s", "exclusiveMinimum": 0, "description": "Duration for which severe flooding overload must be sustained.", "semantic_id": "config.flooding_sustained_overload"},
+-        "flooding_recovery_rate_multiplier": {"name": "flooding_recovery_rate_multiplier", "type": "number", "required": false, "nullable": false, "exclusiveMinimum": 0, "exclusiveMaximum": 1, "description": "Receiver-rate multiplier below which flooding recovery is eligible.", "semantic_id": "config.flooding_recovery_rate_multiplier"},
+-        "flooding_recovery_hold_s": {"name": "flooding_recovery_hold_s", "type": "number", "required": false, "nullable": false, "unit": "s", "exclusiveMinimum": 0, "description": "Duration for which the recovery rate must remain below threshold.", "semantic_id": "config.flooding_recovery_hold"},
+-        "flooding_token_refill_rate_pps": {"name": "flooding_token_refill_rate_pps", "type": "number", "required": false, "nullable": false, "unit": "packet/s", "exclusiveMinimum": 0, "description": "Flooding-defense token refill rate.", "semantic_id": "config.flooding_token_refill_rate"},
+-        "flooding_token_bucket_capacity": {"name": "flooding_token_bucket_capacity", "type": "number", "required": false, "nullable": false, "unit": "packet", "exclusiveMinimum": 0, "description": "Flooding-defense token bucket capacity.", "semantic_id": "config.flooding_token_bucket_capacity"},
+         "replay_timestamp_freshness_s": {"name": "replay_timestamp_freshness_s", "type": "number", "required": true, "nullable": false, "unit": "s", "exclusiveMinimum": 0, "description": "Maximum accepted application timestamp age before session/sequence replay checks.", "semantic_id": "config.replay_timestamp_freshness"},
+         "replay_reorder_window_size": {"name": "replay_reorder_window_size", "type": "integer", "required": true, "nullable": false, "minimum": 1, "description": "Legal replay/reorder sequence window.", "semantic_id": "config.replay_window"},
+         "security_summary_window_s": {"name": "security_summary_window_s", "type": "number", "required": true, "nullable": false, "unit": "s", "exclusiveMinimum": 0, "description": "Leader aggregation window.", "semantic_id": "config.security_summary_window"},
+diff --git "a/v8_platform/docs/\345\211\215\347\253\257\345\220\214\345\255\246\344\272\244\346\216\245_DoS\351\230\262\345\276\241\345\261\225\347\244\272\344\270\216\346\224\271\351\200\240\345\273\272\350\256\256.md" "b/v8_platform/docs/\345\211\215\347\253\257\345\220\214\345\255\246\344\272\244\346\216\245_DoS\351\230\262\345\276\241\345\261\225\347\244\272\344\270\216\346\224\271\351\200\240\345\273\272\350\256\256.md"
+deleted file mode 100644
+index 34a9b51..0000000
+--- "a/v8_platform/docs/\345\211\215\347\253\257\345\220\214\345\255\246\344\272\244\346\216\245_DoS\351\230\262\345\276\241\345\261\225\347\244\272\344\270\216\346\224\271\351\200\240\345\273\272\350\256\256.md"
++++ /dev/null
+@@ -1,431 +0,0 @@
+-# 前端同学交接：DoS 防御展示与改造建议
+-
+-## 1. 文档目的
+-
+-本文用于说明本轮后端已经完成的 DoS/Flooding 防御改造，以及前端需要同步调整的页面、接口类型和展示内容。
+-
+-本轮后端只处理**应用层报文洪泛（DOS/FLOODING）**，没有修改其他四类攻击的检测逻辑，也没有修改现有 Vue 前端。前端改造的重点是把原来的“达到速率阈值后告警、非法报文由 HMAC 丢弃”，更新为现在已经落地的“告警、动态限流、恢复”完整过程。
+-
+----
+-
+-## 2. 后端本轮已经完成的内容
+-
+-### 2.1 原有逻辑
+-
+-原平台的 DoS 页面主要展示两件事：
+-
+-1. 接收节点统计单位时间内收到的所有报文，到达速率超过阈值后产生 Flooding 告警。
+-2. 外部攻击者发送的非法报文无法通过 Application HMAC 校验，因此在进入普通接收队列前被丢弃。
+-
+-这套逻辑能够发现洪泛并过滤未认证报文，但“产生告警”本身不会降低后续报文处理压力；持有合法密钥的失陷节点也可能通过 HMAC 后继续高速发送。
+-
+-### 2.2 新增的完整处理顺序
+-
+-后端现在按照以下顺序处理成功解码的报文：
+-
+-1. **统计接收端总体到达速率**：所有成功解码报文先进入速率统计，被限流的报文也会被计数。
+-2. **HMAC 前入口限流**：在执行解密和 HMAC 之前，先经过接收端全局桶和直接入口桶。
+-3. **加解密与 Application HMAC 校验**：入口允许后才进行原有安全校验。
+-4. **HMAC 后设备限流**：认证通过后，再按已认证的设备身份执行设备级限流。
+-5. **进入普通接收队列**：只有以上步骤全部通过的报文才进入后续业务处理。
+-
+-这一区分很重要：HMAC 前不能相信报文中声明的源节点 ID，因此入口限流只使用接收端能够直接看到的发送节点和链路；只有 HMAC 通过后，才允许按认证设备身份限流。
+-
+-### 2.3 三类令牌桶
+-
+-| 限流范围 | 后端标识 | 作用 |
+-| --- | --- | --- |
+-| 接收端全局桶 | `receiver_global` | 限制某个接收节点进入认证流程的总体流量，防止多个入口共同洪泛。 |
+-| 直接入口桶 | `ingress` | 按直接发送节点和链路限制流量，防止单个入口持续占用资源。 |
+-| 认证设备桶 | `authenticated_device` | HMAC 通过后按真实认证设备限流，用于限制持有合法密钥但发送过快的失陷节点。 |
+-
+-默认令牌补充速率为 `8 token/s`，桶容量为 `12 token`。短时间突发可以使用桶内已有令牌通过，持续高流量才会逐渐被限制。
+-
+-### 2.4 DoS 防御状态机
+-
+-每个接收节点分别维护防御状态：
+-
+-| 状态 | 中文含义 | 默认进入条件 | 系统行为 |
+-| --- | --- | --- | --- |
+-| `NORMAL` | 正常 | 到达速率低于告警阈值 | 只统计，不启用新增限流。 |
+-| `ALERT` | 告警 | 到达速率达到告警阈值，默认 `8 pps` | 产生告警并提高监测等级。 |
+-| `LIMITING` | 限流中 | 达到严重阈值，或持续超过告警阈值 | 启用 HMAC 前和 HMAC 后令牌桶限流。 |
+-| `RECOVERING` | 恢复观察 | 速率下降到恢复阈值以下 | 暂停新增限流并观察流量是否稳定。 |
+-
+-默认严重阈值为 `告警阈值 × 1.5`，即 `12 pps`；默认恢复阈值为 `告警阈值 × 0.7`，即 `5.6 pps`。速率连续低于恢复阈值 `2.0 s` 后回到 `NORMAL`。恢复期间如果速率再次升高，会重新进入 `LIMITING`。
+-
+-状态恢复由仿真时钟驱动，即使没有新报文到达，也能从 `RECOVERING` 自动回到 `NORMAL`。
+-
+-### 2.5 新增运行参数
+-
+-创建仿真运行时，`POST /api/runs` 已支持以下参数：
+-
+-| 字段 | 中文解释 | 默认值 | 约束 |
+-| --- | --- | ---: | --- |
+-| `flooding_detection_enabled` | 是否启用 Flooding 检测和自动限流 | `true` | 布尔值 |
+-| `flooding_packet_rate_threshold_pps` | 告警速率阈值 | `8.0` | 大于 0，单位 pps |
+-| `flooding_severe_rate_multiplier` | 严重阈值相对告警阈值的倍率 | `1.5` | 大于等于 1 |
+-| `flooding_sustained_overload_s` | 持续超限多久后进入限流 | `0.5` | 大于 0，单位秒 |
+-| `flooding_recovery_rate_multiplier` | 恢复阈值相对告警阈值的倍率 | `0.7` | 大于 0 且小于 1 |
+-| `flooding_recovery_hold_s` | 低流量保持多久后恢复正常 | `2.0` | 大于 0，单位秒 |
+-| `flooding_token_refill_rate_pps` | 令牌补充速率 | `8.0` | 大于 0，单位 token/s |
+-| `flooding_token_bucket_capacity` | 令牌桶容量 | `12.0` | 大于 0，单位 token |
+-
+-前端当前的 `CreateRunRequest` 类型只有前两个字段，需要补上其余六个字段。前端不填写时，后端会使用默认值。
+-
+-### 2.6 已完成的验证
+-
+-后端完整测试已经通过 `666` 项测试。测试覆盖：
+-
+-- 正常低速流量不告警、不限流；
+-- 短时突发在令牌容量内正常通过；
+-- 未认证攻击流量触发 HMAC 前限流；
+-- 认证设备持续洪泛触发 HMAC 后限流；
+-- 多入口洪泛由接收端全局桶限制；
+-- 攻击停止后自动恢复；
+-- 其他四类攻击的原有逻辑不受影响。
+-
+----
+-
+-## 3. 前端当前与后端不一致的地方
+-
+-当前 `DosView.vue` 仍然将 DoS 防护概括为：
+-
+-1. 总体速率告警；
+-2. Application HMAC 前置过滤。
+-
+-页面尚未展示以下已经实现的后端能力：
+-
+-- `NORMAL → ALERT → LIMITING → RECOVERING → NORMAL` 状态变化；
+-- HMAC 前入口限流；
+-- HMAC 后认证设备限流；
+-- 全局桶、入口桶和认证设备桶的限流范围；
+-- 前置限流数量、后置限流数量和 HMAC 拒绝数量的区别；
+-- 攻击结束后的恢复时间和最终恢复状态；
+-- 新增的六个 DoS 防御配置参数。
+-
+-因此，现有页面不能完整说明“系统已经真正降低洪泛流量处理压力”，容易让使用者仍然认为后端只有告警和 HMAC 丢弃。
+-
+----
+-
+-## 4. 前端必须完成的改造
+-
+-### 4.1 补充 API 类型与接口
+-
+-建议修改 `src/api/index.ts`。
+-
+-#### 4.1.1 补充创建运行参数
+-
+-在 `CreateRunRequest` 中增加：
+-
+-```ts
+-flooding_severe_rate_multiplier?: number
+-flooding_sustained_overload_s?: number
+-flooding_recovery_rate_multiplier?: number
+-flooding_recovery_hold_s?: number
+-flooding_token_refill_rate_pps?: number
+-flooding_token_bucket_capacity?: number
+-```
+-
+-#### 4.1.2 增加节点观测接口
+-
+-后端已有：
+-
+-```http
+-GET /api/observations/{node_id}
+-```
+-
+-建议前端增加：
+-
+-```ts
+-export const getNodeObservation = (nodeId: number) =>
+-  get<NodeObservation>(`/observations/${encodeURIComponent(nodeId)}`)
+-```
+-
+-最低限度的类型可以定义为：
+-
+-```ts
+-export interface FloodDefenseResource {
+-  dos_defense_state: 'NORMAL' | 'ALERT' | 'LIMITING' | 'RECOVERING'
+-  packet_rate_pps: number
+-  alert_threshold_pps: number
+-  severe_threshold_pps: number
+-  recovery_threshold_pps: number
+-  rate_limit_active: boolean
+-  global_bucket_tokens: number | null
+-  pre_auth_limited_count: number
+-  post_auth_limited_count: number
+-  hmac_rejected_count: number
+-  limiting_started_at_s: number | null
+-  recovered_at_s: number | null
+-}
+-
+-export interface NodeObservation {
+-  run_id: string
+-  observer_node_id: number
+-  sim_time_s: number
+-  defense_resource: FloodDefenseResource
+-}
+-```
+-
+-### 4.2 在状态仓库中保存目标节点观测
+-
+-建议修改 `src/stores/simulation.ts`：
+-
+-- 增加 `targetNodeObservation` 状态；
+-- 当前运行是 DOS 场景并且已经取得目标节点 ID 时，调用节点观测接口；
+-- 与现有约 `700 ms` 的 Runtime 轮询同步刷新，不需要额外建立第二个定时器；
+-- 新运行、重置运行或切换场景时清空旧观测；
+-- 必须检查 `run_id`，避免上一轮运行的数据显示到当前页面；
+-- 节点观测接口暂时失败时保留页面基本运行信息，并把防御状态显示为“数据暂不可用”，不要把它显示成 `NORMAL`。
+-
+-### 4.3 更新 DoS 页面顶部说明
+-
+-建议把原来的说明：
+-
+-```text
+-检测机制：Receiver Total Arrival Rate
+-过滤机制：Application HMAC Gate
+-```
+-
+-更新为更完整、易懂的表述：
+-
+-```text
+-检测机制：接收端总体到达速率与持续超限判断
+-防御机制：认证前入口限流 + HMAC 校验 + 认证后设备限流
+-```
+-
+-不要把令牌桶写成“永久拉黑”或“隔离节点”。当前 DoS 限流是接收节点本地的临时防护，攻击结束后会自动恢复，也不会把来源加入永久 `rate_limited_peer_ids`。
+-
+-### 4.4 增加防御状态面板
+-
+-建议在现有“攻击目标接收端的 Flooding 检测”区域增加状态面板，至少显示：
+-
+-- 当前状态；
+-- 当前接收速率；
+-- 是否正在限流；
+-- 开始限流时间；
+-- 最近恢复时间。
+-
+-建议颜色：
+-
+-| 状态 | 建议颜色 | 页面文字 |
+-| --- | --- | --- |
+-| `NORMAL` | 绿色 | 正常 |
+-| `ALERT` | 黄色 | 流量告警 |
+-| `LIMITING` | 红色 | 正在限流 |
+-| `RECOVERING` | 蓝色 | 恢复观察 |
+-| 数据缺失 | 灰色 | 数据暂不可用 |
+-
+-状态颜色只用于辅助识别，页面上必须同时显示中文状态文字。
+-
+-### 4.5 完善速率趋势图
+-
+-现有趋势图只有“目标接收窗口速率”和“检测阈值”。建议增加：
+-
+-- 当前接收速率；
+-- 告警阈值；
+-- 严重阈值；
+-- 恢复阈值。
+-
+-阈值应使用节点观测接口返回的实际值，不要在前端重复计算。这样当后端参数改变时，页面仍然与实际运行一致。
+-
+-现有 `receiver_rate_observations` 历史样本中只有告警阈值，严重阈值和恢复阈值目前是当前值。前端第一版可以在整张图上绘制当前运行的水平阈值线；不要伪造不存在的历史阈值变化。
+-
+-### 4.6 增加拦截结果统计
+-
+-建议增加一组并列统计，分别显示：
+-
+-| 字段 | 中文名称 | 说明 |
+-| --- | --- | --- |
+-| `pre_auth_limited_count` | 认证前限流数量 | 报文在解密和 HMAC 前被入口令牌桶拒绝。 |
+-| `post_auth_limited_count` | 认证后限流数量 | 报文通过认证后，因认证设备发送过快被拒绝。 |
+-| `hmac_rejected_count` | HMAC 拒绝数量 | 已进入认证流程，但 Application HMAC 校验失败。 |
+-
+-这三个数字不能合并成一个“拦截数量”，否则无法说明系统节省了哪一阶段的处理资源。
+-
+-### 4.7 更新“防护链”说明
+-
+-现有“两条真实防护链”建议改为“分层防御过程”：
+-
+-1. **接收速率监测**：所有成功解码报文都参与统计。
+-2. **认证前入口限流**：限制接收端总流量和直接入口流量。
+-3. **加解密与 HMAC 校验**：拒绝无法认证或被篡改的报文。
+-4. **认证后设备限流**：限制持有合法凭据但发送过快的设备。
+-5. **自动恢复**：流量稳定下降后解除临时限流。
+-
+-建议使用简单的横向步骤条或纵向步骤列表，不需要制作复杂动画。
+-
+-### 4.8 增加状态变化和限流事件列表
+-
+-现有 `/api/runtime` 已经提供增量事件。前端可以直接筛选以下事件：
+-
+-#### 状态变化事件
+-
+-```text
+-event_type = NODE_STATE
+-extensions.flood_defense_transition 存在
+-```
+-
+-字段包括：
+-
+-| 字段 | 中文解释 |
+-| --- | --- |
+-| `from_state` | 变化前状态 |
+-| `to_state` | 变化后状态 |
+-| `packet_rate_pps` | 发生变化时的接收速率 |
+-| `rate_limit_active` | 变化后是否处于限流状态 |
+-
+-#### 限流丢弃事件
+-
+-```text
+-event_type = DEFENSE_RESULT
+-extensions.rate_limit_admission 存在
+-```
+-
+-字段包括：
+-
+-| 字段 | 中文解释 |
+-| --- | --- |
+-| `stage` | `PRE_AUTH_RATE_LIMIT` 或 `POST_AUTH_RATE_LIMIT` |
+-| `allowed` | 当前为 `false`，表示报文被拒绝 |
+-| `reason` | 限流原因 |
+-| `bucket_scope` | 触发限流的桶范围 |
+-| `tokens_remaining` | 拒绝时剩余令牌数 |
+-| `evidence_event_id` | 对应的接收证据事件 ID |
+-
+-页面可以将这两类事件合并成一张“DoS 防御过程”时间线，按仿真时间排序展示。
+-
+----
+-
+-## 5. 建议增加的前端模块
+-
+-以下模块不影响基本联调，但能明显提升平台的解释能力。
+-
+-### 5.1 DoS 防御总览模块
+-
+-建议在 DoS 页面靠前位置集中显示：
+-
+-- 当前防御状态；
+-- 当前速率与三个阈值；
+-- 是否正在限流；
+-- 三类累计处理结果；
+-- 是否已经恢复。
+-
+-该模块用于回答“现在有没有攻击、系统是否开始限制、限制发生在哪一层、最后是否恢复”四个核心问题。
+-
+-### 5.2 令牌桶资源模块
+-
+-后端当前节点观测接口只直接提供：
+-
+-- `global_bucket_tokens`：接收端全局桶当前令牌数；
+-- 限流事件中的 `bucket_scope` 和当次 `tokens_remaining`。
+-
+-因此第一版前端可以展示全局桶当前余额，并通过事件列表展示入口桶或认证设备桶触发情况。
+-
+-**不要在当前接口基础上绘制三个实时令牌余额仪表盘。** 如果后续确实需要三个桶的完整实时余额，需要后端扩展观测接口，提供入口桶列表和认证设备桶列表后再开发。
+-
+-### 5.3 状态时间线模块
+-
+-使用 `flood_defense_transition` 事件展示：
+-
+-```text
+-NORMAL → ALERT → LIMITING → RECOVERING → NORMAL
+-```
+-
+-每个节点显示发生时间、当时速率和状态中文解释。没有发生的状态不要预先标记为已经完成。
+-
+-### 5.4 高级参数模块
+-
+-在“下一次启动参数”区域增加可折叠的“高级防御参数”，包含六个新增配置字段。普通演示可以继续使用默认值，实验人员展开后才能修改。
+-
+-建议提供恢复默认值按钮，并在前端执行与后端一致的输入校验。后端返回 `422` 时，应显示具体字段错误，不要只提示“启动失败”。
+-
+-### 5.5 在线数据与离线评价分区
+-
+-页面继续保留现有来源标识：
+-
+-- **在线 Runtime**：当前状态、速率、限流次数和事件；
+-- **离线评价**：仿真结束后的攻击阻断效果和合法业务影响。
+-
+-不要用离线攻击标签驱动在线状态灯。在线页面只能显示后端在线观测和检测结果。
+-
+----
+-
+-## 6. 推荐页面结构
+-
+-建议保持现有 DoS 页面框架，按以下顺序调整：
+-
+-1. 页面标题和机制说明；
+-2. 启动参数，新增可折叠的高级防御参数；
+-3. 场景拓扑；
+-4. 当前防御状态总览；
+-5. 接收速率与三条阈值线；
+-6. 分层防御过程；
+-7. 认证前限流、HMAC 拒绝、认证后限流统计；
+-8. 状态变化与限流事件时间线；
+-9. 仿真结束后的离线评价。
+-
+-页面无需增加新的一级导航，所有内容放在现有 DoS 页面中即可。
+-
+----
+-
+-## 7. 建议修改的前端文件
+-
+-| 文件 | 建议修改内容 |
+-| --- | --- |
+-| `src/api/index.ts` | 补充六个运行参数、节点观测类型和 `getNodeObservation`。 |
+-| `src/stores/simulation.ts` | 保存并轮询目标节点观测，运行切换时清理旧数据。 |
+-| `src/views/attacks/DosView.vue` | 更新机制说明，增加状态、阈值、计数和恢复展示。 |
+-| `src/utils/dosPresentation.ts` | 增加状态中文映射、状态颜色、限流阶段和桶范围的中文映射。 |
+-| `src/components/common/` | 可选：增加复用的防御状态面板或防御时间线组件。 |
+-
+-建议先在 `DosView.vue` 内完成最小版本，确认数据正确后再抽取公共组件，避免为单一页面提前建立复杂组件体系。
+-
+----
+-
+-## 8. 空值与兼容规则
+-
+-1. 新字段缺失或为 `null` 时显示 `—` 或“数据暂不可用”，不能显示为 `0`。
+-2. `rate_limit_active=false` 表示当前未限流，不代表本轮从未发生过限流。
+-3. `limiting_started_at_s` 和 `recovered_at_s` 是仿真时间，单位为秒。
+-4. 三个累计数量是当前节点、当前运行内的累计值，新运行开始后应清零。
+-5. 节点观测的 `run_id` 与当前运行不一致时必须丢弃。
+-6. `flooding_detection_enabled=false` 时仍可能存在基础到达统计，但不应显示 Flooding 告警或自动令牌桶限流。
+-7. 老数据没有新增字段时，页面应正常降级，不能导致整个 DoS 页面报错。
+-
+----
+-
+-## 9. 建议实施顺序
+-
+-1. 补充 TypeScript 类型和节点观测 API。
+-2. 在 Store 中接入目标节点观测并处理运行隔离。
+-3. 先显示当前状态、三类计数和恢复时间，完成最小联调。
+-4. 更新速率图，增加严重阈值和恢复阈值。
+-5. 筛选 Runtime 事件，增加状态时间线和限流事件表。
+-6. 最后增加高级参数输入和页面细节优化。
+-
+----
+-
+-## 10. 前端验收标准
+-
+-前端完成后至少验证以下场景：
+-
+-1. 正常流量下状态为 `NORMAL`，三个处理计数为 0。
+-2. 流量达到告警阈值时显示 `ALERT`，页面不误写成已经限流。
+-3. 持续或严重洪泛时显示 `LIMITING`，并能看到认证前或认证后限流数量增加。
+-4. HMAC 拒绝和令牌桶限流分别统计，不重复解释为同一种处置。
+-5. 攻击结束后先显示 `RECOVERING`，最终回到 `NORMAL`。
+-6. 页面刷新后能够从当前运行恢复目标节点状态。
+-7. 重置或启动新运行后，不保留上一轮状态、计数和时间线。
+-8. 节点观测接口短暂失败时页面不崩溃，也不把缺失数据显示成正常状态。
+-9. 六个新增参数能够随创建运行请求传给后端，非法输入能够给出明确提示。
+-10. Spoofing、FDI、Replay 和 Eavesdropping 页面行为保持不变。
+-
+----
+-
+-## 11. 本次交接结论
+-
+-后端已经从“只告警、主要依赖 HMAC 丢弃”升级为“接收速率检测、认证前限流、安全认证、认证后限流、自动恢复”的完整 DoS 防御链路。前端不需要重新设计 DoS 攻击场景，主要工作是接入已有节点观测接口，把状态、限流层次、统计数量和恢复过程完整展示出来。
+-
+-第一版应优先保证数据来源和含义正确，再进行样式优化。当前接口足以完成状态、阈值、全局桶余额、三类计数和事件时间线；入口桶及认证设备桶的完整实时余额暂未作为节点观测字段提供，不应由前端自行推测。
+diff --git a/v8_platform/swarm_sim/flood_defense.py b/v8_platform/swarm_sim/flood_defense.py
+deleted file mode 100644
+index 9c23b8c..0000000
+--- a/v8_platform/swarm_sim/flood_defense.py
++++ /dev/null
+@@ -1,501 +0,0 @@
+-"""Pure flooding-defense state machine and token buckets."""
+-
+-from __future__ import annotations
+-
+-from collections import deque
+-from dataclasses import dataclass
+-from enum import Enum
+-import math
+-from typing import Deque
+-
+-
+-class FloodDefenseState(str, Enum):
+-    NORMAL = "NORMAL"
+-    ALERT = "ALERT"
+-    LIMITING = "LIMITING"
+-    RECOVERING = "RECOVERING"
+-
+-
+-@dataclass(frozen=True, slots=True)
+-class AdmissionDecision:
+-    allowed: bool
+-    reason: str | None
+-    bucket_scope: str | None
+-    tokens_remaining: float | None
+-
+-
+-def _positive_finite(value: float, name: str) -> float:
+-    if (
+-        not isinstance(value, (int, float))
+-        or isinstance(value, bool)
+-        or not math.isfinite(value)
+-        or value <= 0
+-    ):
+-        raise ValueError(f"{name} must be a positive finite number")
+-    return float(value)
+-
+-
+-def _finite_time(now_s: float) -> float:
+-    if (
+-        not isinstance(now_s, (int, float))
+-        or isinstance(now_s, bool)
+-        or not math.isfinite(now_s)
+-    ):
+-        raise ValueError("simulation time must be finite")
+-    return float(now_s)
+-
+-
+-class TokenBucket:
+-    def __init__(
+-        self,
+-        *,
+-        refill_rate_per_s: float,
+-        capacity: float,
+-        bucket_scope: str | None = None,
+-    ) -> None:
+-        self.refill_rate_per_s = _positive_finite(
+-            refill_rate_per_s, "refill_rate_per_s"
+-        )
+-        self.capacity = _positive_finite(capacity, "capacity")
+-        self.bucket_scope = bucket_scope
+-        self._tokens = self.capacity
+-        self._last_time_s: float | None = None
+-
+-    def _refill(self, now_s: float) -> None:
+-        now_s = _finite_time(now_s)
+-        if self._last_time_s is not None and now_s < self._last_time_s:
+-            raise ValueError("simulation time cannot decrease")
+-        if self._last_time_s is not None:
+-            elapsed_s = now_s - self._last_time_s
+-            self._tokens = min(
+-                self.capacity,
+-                self._tokens + elapsed_s * self.refill_rate_per_s,
+-            )
+-        self._last_time_s = now_s
+-
+-    def _can_consume(self, amount: float) -> bool:
+-        return self._tokens >= amount
+-
+-    def _consume(self, amount: float) -> None:
+-        self._tokens -= amount
+-
+-    def admit(self, now_s: float, amount: float = 1.0) -> AdmissionDecision:
+-        amount = _positive_finite(amount, "amount")
+-        self._refill(now_s)
+-        if not self._can_consume(amount):
+-            return AdmissionDecision(
+-                allowed=False,
+-                reason="token_bucket_exhausted",
+-                bucket_scope=self.bucket_scope,
+-                tokens_remaining=self._tokens,
+-            )
+-        self._consume(amount)
+-        return AdmissionDecision(
+-            allowed=True,
+-            reason=None,
+-            bucket_scope=self.bucket_scope,
+-            tokens_remaining=self._tokens,
+-        )
+-
+-    def refund(self, now_s: float, amount: float = 1.0) -> None:
+-        amount = _positive_finite(amount, "amount")
+-        self._refill(now_s)
+-        self._tokens = min(self.capacity, self._tokens + amount)
+-
+-    def _snapshot(self) -> dict[str, object]:
+-        return {
+-            "capacity": self.capacity,
+-            "refill_rate_per_s": self.refill_rate_per_s,
+-            "tokens": self._tokens,
+-        }
+-
+-
+-class FloodDefenseController:
+-    def __init__(
+-        self,
+-        *,
+-        window_s: float,
+-        alert_threshold_pps: float,
+-        severe_multiplier: float,
+-        sustained_overload_s: float,
+-        recovery_multiplier: float,
+-        recovery_hold_s: float,
+-        token_refill_rate_pps: float,
+-        token_bucket_capacity: float,
+-        enabled: bool,
+-    ) -> None:
+-        self.window_s = _positive_finite(window_s, "window_s")
+-        self.alert_threshold_pps = _positive_finite(
+-            alert_threshold_pps, "alert_threshold_pps"
+-        )
+-        self.severe_multiplier = _positive_finite(
+-            severe_multiplier, "severe_multiplier"
+-        )
+-        if self.severe_multiplier < 1:
+-            raise ValueError("severe_multiplier must be at least 1")
+-        self.sustained_overload_s = _positive_finite(
+-            sustained_overload_s, "sustained_overload_s"
+-        )
+-        self.recovery_multiplier = _positive_finite(
+-            recovery_multiplier, "recovery_multiplier"
+-        )
+-        if self.recovery_multiplier >= 1:
+-            raise ValueError("recovery_multiplier must be below 1")
+-        self.recovery_hold_s = _positive_finite(
+-            recovery_hold_s, "recovery_hold_s"
+-        )
+-        self.token_refill_rate_pps = _positive_finite(
+-            token_refill_rate_pps, "token_refill_rate_pps"
+-        )
+-        self.token_bucket_capacity = _positive_finite(
+-            token_bucket_capacity, "token_bucket_capacity"
+-        )
+-        if not isinstance(enabled, bool):
+-            raise ValueError("enabled must be boolean")
+-        self.enabled = enabled
+-        self.reset()
+-
+-    @property
+-    def severe_threshold_pps(self) -> float:
+-        return self.alert_threshold_pps * self.severe_multiplier
+-
+-    @property
+-    def recovery_threshold_pps(self) -> float:
+-        return self.alert_threshold_pps * self.recovery_multiplier
+-
+-    def reset(self) -> None:
+-        self._arrivals: Deque[float] = deque()
+-        self._total_arrival_count = 0
+-        self._state = FloodDefenseState.NORMAL
+-        self._previous_state = FloodDefenseState.NORMAL
+-        self._state_entered_at_s: float | None = None
+-        self._overload_started_at_s: float | None = None
+-        self._recovery_started_at_s: float | None = None
+-        self._limiting_started_at_s: float | None = None
+-        self._recovered_at_s: float | None = None
+-        self._last_time_s: float | None = None
+-        self._receiver_global_bucket: TokenBucket | None = None
+-        self._ingress_buckets: dict[tuple[int, str], TokenBucket] = {}
+-        self._pre_auth_reservations: dict[tuple[int, str], set[str]] = {}
+-        self._authenticated_device_buckets: dict[int, TokenBucket] = {}
+-        self._pre_auth_drop_count = 0
+-        self._post_auth_drop_count = 0
+-        self._hmac_rejected_count = 0
+-
+-    def _observe_time(self, now_s: float) -> float:
+-        now_s = _finite_time(now_s)
+-        if self._last_time_s is not None and now_s < self._last_time_s:
+-            raise ValueError("simulation time cannot decrease")
+-        self._last_time_s = now_s
+-        return now_s
+-
+-    def _evict_old_arrivals(self, now_s: float) -> None:
+-        cutoff_s = now_s - self.window_s
+-        while self._arrivals and self._arrivals[0] < cutoff_s:
+-            self._arrivals.popleft()
+-
+-    def _rate_pps(self) -> float:
+-        return len(self._arrivals) / self.window_s
+-
+-    def _transition(self, state: FloodDefenseState, now_s: float) -> None:
+-        if state == self._state:
+-            return
+-        previous = self._state
+-        self._previous_state = previous
+-        self._state = state
+-        self._state_entered_at_s = now_s
+-        if state == FloodDefenseState.LIMITING:
+-            self._limiting_started_at_s = now_s
+-            self._recovered_at_s = None
+-        elif previous == FloodDefenseState.RECOVERING and state == FloodDefenseState.NORMAL:
+-            self._recovered_at_s = now_s
+-            self._receiver_global_bucket = None
+-            self._ingress_buckets.clear()
+-            self._authenticated_device_buckets.clear()
+-            self._pre_auth_reservations.clear()
+-
+-    @staticmethod
+-    def _held_for(now_s: float, started_at_s: float, duration_s: float) -> bool:
+-        elapsed_s = now_s - started_at_s
+-        return elapsed_s > duration_s or math.isclose(
+-            elapsed_s, duration_s, rel_tol=0.0, abs_tol=1e-12
+-        )
+-
+-    def _evaluate_state(self, now_s: float) -> None:
+-        if not self.enabled:
+-            self._state = FloodDefenseState.NORMAL
+-            self._previous_state = FloodDefenseState.NORMAL
+-            self._state_entered_at_s = None
+-            self._overload_started_at_s = None
+-            self._recovery_started_at_s = None
+-            return
+-
+-        rate_pps = self._rate_pps()
+-        if self._state == FloodDefenseState.NORMAL:
+-            if rate_pps >= self.severe_threshold_pps:
+-                self._transition(FloodDefenseState.LIMITING, now_s)
+-            elif rate_pps >= self.alert_threshold_pps:
+-                self._transition(FloodDefenseState.ALERT, now_s)
+-                self._overload_started_at_s = (
+-                    now_s if rate_pps > self.alert_threshold_pps else None
+-                )
+-            return
+-
+-        if self._state == FloodDefenseState.ALERT:
+-            if rate_pps >= self.severe_threshold_pps:
+-                self._overload_started_at_s = None
+-                self._transition(FloodDefenseState.LIMITING, now_s)
+-            elif rate_pps > self.alert_threshold_pps:
+-                if self._overload_started_at_s is None:
+-                    self._overload_started_at_s = now_s
+-                elif self._held_for(
+-                    now_s,
+-                    self._overload_started_at_s,
+-                    self.sustained_overload_s,
+-                ):
+-                    self._overload_started_at_s = None
+-                    self._transition(FloodDefenseState.LIMITING, now_s)
+-            elif rate_pps < self.alert_threshold_pps:
+-                self._overload_started_at_s = None
+-                self._transition(FloodDefenseState.NORMAL, now_s)
+-            else:
+-                self._overload_started_at_s = None
+-            return
+-
+-        if self._state == FloodDefenseState.LIMITING:
+-            if rate_pps < self.recovery_threshold_pps:
+-                self._recovery_started_at_s = now_s
+-                self._transition(FloodDefenseState.RECOVERING, now_s)
+-            return
+-
+-        if rate_pps >= self.alert_threshold_pps:
+-            self._recovery_started_at_s = None
+-            self._transition(FloodDefenseState.LIMITING, now_s)
+-        elif rate_pps < self.recovery_threshold_pps:
+-            if self._recovery_started_at_s is None:
+-                self._recovery_started_at_s = now_s
+-            elif self._held_for(
+-                now_s, self._recovery_started_at_s, self.recovery_hold_s
+-            ):
+-                self._recovery_started_at_s = None
+-                self._transition(FloodDefenseState.NORMAL, now_s)
+-        else:
+-            self._recovery_started_at_s = None
+-
+-    def _update(self, now_s: float) -> float:
+-        now_s = self._observe_time(now_s)
+-        self._evict_old_arrivals(now_s)
+-        self._evaluate_state(now_s)
+-        return now_s
+-
+-    def record_arrival(self, now_s: float) -> dict[str, object]:
+-        now_s = self._observe_time(now_s)
+-        self._evict_old_arrivals(now_s)
+-        self._evaluate_state(now_s)
+-        self._arrivals.append(now_s)
+-        self._total_arrival_count += 1
+-        self._evaluate_state(now_s)
+-        return self._snapshot()
+-
+-    def record_hmac_rejection(self) -> None:
+-        self._hmac_rejected_count += 1
+-
+-    def advance(self, now_s: float) -> dict[str, object]:
+-        now_s = self._update(now_s)
+-        if self._receiver_global_bucket is not None:
+-            self._receiver_global_bucket._refill(now_s)
+-        for ingress_key, bucket in list(self._ingress_buckets.items()):
+-            bucket._refill(now_s)
+-            if (
+-                bucket._tokens >= bucket.capacity
+-                and not self._pre_auth_reservations.get(ingress_key)
+-            ):
+-                self._ingress_buckets.pop(ingress_key)
+-        for bucket in self._authenticated_device_buckets.values():
+-            bucket._refill(now_s)
+-        return self._snapshot()
+-
+-    def _new_bucket(self, scope: str) -> TokenBucket:
+-        return TokenBucket(
+-            refill_rate_per_s=self.token_refill_rate_pps,
+-            capacity=self.token_bucket_capacity,
+-            bucket_scope=scope,
+-        )
+-
+-    @staticmethod
+-    def _unlimited_decision() -> AdmissionDecision:
+-        return AdmissionDecision(True, None, None, None)
+-
+-    def admit_pre_auth(
+-        self,
+-        now_s: float,
+-        link_sender_id: int,
+-        link_id: str,
+-        reservation_id: str | None = None,
+-    ) -> AdmissionDecision:
+-        now_s = self._observe_time(now_s)
+-        if not self.enabled or self._state != FloodDefenseState.LIMITING:
+-            return self._unlimited_decision()
+-        if not isinstance(reservation_id, str) or not reservation_id:
+-            raise ValueError("reservation_id is required while limiting")
+-
+-        if self._receiver_global_bucket is None:
+-            self._receiver_global_bucket = self._new_bucket("receiver_global")
+-        ingress_key = (link_sender_id, link_id)
+-        reservations = self._pre_auth_reservations.get(ingress_key)
+-        if reservations is not None and reservation_id in reservations:
+-            raise ValueError("reservation_id is already outstanding")
+-        receiver_bucket = self._receiver_global_bucket
+-        receiver_bucket._refill(now_s)
+-
+-        if not receiver_bucket._can_consume(1.0):
+-            self._pre_auth_drop_count += 1
+-            return AdmissionDecision(
+-                False,
+-                "token_bucket_exhausted",
+-                "receiver_global",
+-                receiver_bucket._tokens,
+-            )
+-        ingress_bucket = self._ingress_buckets.get(ingress_key)
+-        if ingress_bucket is None:
+-            ingress_bucket = self._new_bucket("ingress")
+-            self._ingress_buckets[ingress_key] = ingress_bucket
+-        ingress_bucket._refill(now_s)
+-        if not ingress_bucket._can_consume(1.0):
+-            self._pre_auth_drop_count += 1
+-            return AdmissionDecision(
+-                False,
+-                "token_bucket_exhausted",
+-                "ingress",
+-                ingress_bucket._tokens,
+-            )
+-
+-        receiver_bucket._consume(1.0)
+-        ingress_bucket._consume(1.0)
+-        if reservations is None:
+-            reservations = set()
+-            self._pre_auth_reservations[ingress_key] = reservations
+-        reservations.add(reservation_id)
+-        return AdmissionDecision(
+-            True,
+-            None,
+-            "receiver_global+ingress",
+-            min(receiver_bucket._tokens, ingress_bucket._tokens),
+-        )
+-
+-    def admit_post_auth(
+-        self, now_s: float, authenticated_device_id: int
+-    ) -> AdmissionDecision:
+-        now_s = self._observe_time(now_s)
+-        if not self.enabled or self._state != FloodDefenseState.LIMITING:
+-            return self._unlimited_decision()
+-
+-        bucket = self._authenticated_device_buckets.get(authenticated_device_id)
+-        if bucket is None:
+-            bucket = self._new_bucket("authenticated_device")
+-            self._authenticated_device_buckets[authenticated_device_id] = bucket
+-        decision = bucket.admit(now_s)
+-        if not decision.allowed:
+-            self._post_auth_drop_count += 1
+-        return decision
+-
+-    def release_pre_auth(
+-        self,
+-        now_s: float,
+-        link_sender_id: int,
+-        link_id: str,
+-        reservation_id: str,
+-    ) -> None:
+-        now_s = self._observe_time(now_s)
+-        if (
+-            not self.enabled
+-            or self._state != FloodDefenseState.LIMITING
+-            or self._receiver_global_bucket is None
+-        ):
+-            return
+-        ingress_key = (link_sender_id, link_id)
+-        reservations = self._pre_auth_reservations.get(ingress_key)
+-        ingress_bucket = self._ingress_buckets.get(ingress_key)
+-        if (
+-            reservations is None
+-            or reservation_id not in reservations
+-            or ingress_bucket is None
+-        ):
+-            return
+-        self._receiver_global_bucket.refund(now_s)
+-        ingress_bucket.refund(now_s)
+-        reservations.remove(reservation_id)
+-        if not reservations:
+-            self._pre_auth_reservations.pop(ingress_key, None)
+-
+-    def finalize_pre_auth(
+-        self,
+-        now_s: float,
+-        link_sender_id: int,
+-        link_id: str,
+-        reservation_id: str,
+-    ) -> None:
+-        self._observe_time(now_s)
+-        ingress_key = (link_sender_id, link_id)
+-        reservations = self._pre_auth_reservations.get(ingress_key)
+-        if reservations is None or reservation_id not in reservations:
+-            return
+-        reservations.remove(reservation_id)
+-        if not reservations:
+-            self._pre_auth_reservations.pop(ingress_key, None)
+-
+-    def snapshot(self, now_s: float) -> dict[str, object]:
+-        now_s = _finite_time(now_s)
+-        if self._last_time_s is not None and now_s < self._last_time_s:
+-            raise ValueError("simulation time cannot decrease")
+-        return self._snapshot()
+-
+-    def _snapshot(self) -> dict[str, object]:
+-        receiver_global = (
+-            None
+-            if self._receiver_global_bucket is None
+-            else self._receiver_global_bucket._snapshot()
+-        )
+-        ingress = []
+-        for (link_sender_id, link_id), bucket in sorted(
+-            self._ingress_buckets.items(), key=lambda item: item[0]
+-        ):
+-            ingress.append(
+-                {
+-                    "link_sender_id": link_sender_id,
+-                    "link_id": link_id,
+-                    **bucket._snapshot(),
+-                }
+-            )
+-        authenticated_devices = []
+-        for device_id, bucket in sorted(self._authenticated_device_buckets.items()):
+-            authenticated_devices.append(
+-                {"device_id": device_id, **bucket._snapshot()}
+-            )
+-
+-        return {
+-            "enabled": self.enabled,
+-            "state": self._state.value,
+-            "previous_state": self._previous_state.value,
+-            "state_entered_at_s": self._state_entered_at_s,
+-            "last_observed_at_s": self._last_time_s,
+-            "window_s": self.window_s,
+-            "arrival_count": len(self._arrivals),
+-            "total_arrival_count": self._total_arrival_count,
+-            "rate_pps": self._rate_pps(),
+-            "alert_threshold_pps": self.alert_threshold_pps,
+-            "severe_threshold_pps": self.severe_threshold_pps,
+-            "recovery_threshold_pps": self.recovery_threshold_pps,
+-            "overload_started_at_s": self._overload_started_at_s,
+-            "recovery_started_at_s": self._recovery_started_at_s,
+-            "limiting_started_at_s": self._limiting_started_at_s,
+-            "recovered_at_s": self._recovered_at_s,
+-            "pre_auth_drop_count": self._pre_auth_drop_count,
+-            "post_auth_drop_count": self._post_auth_drop_count,
+-            "hmac_rejected_count": self._hmac_rejected_count,
+-            "buckets": {
+-                "receiver_global": receiver_global,
+-                "ingress": ingress,
+-                "authenticated_devices": authenticated_devices,
+-            },
+-        }
+diff --git a/v8_platform/swarm_sim/runtime.py b/v8_platform/swarm_sim/runtime.py
+index ced322e..b8d29c4 100644
+--- a/v8_platform/swarm_sim/runtime.py
++++ b/v8_platform/swarm_sim/runtime.py
+@@ -194,12 +194,6 @@ class PlatformRuntime:
+                 traffic_window_s=self.config.traffic_statistics_window_s,
+                 flooding_threshold_pps=self.config.flooding_packet_rate_threshold_pps,
+                 flooding_detection_enabled=self.config.flooding_detection_enabled,
+-                flooding_severe_rate_multiplier=self.config.flooding_severe_rate_multiplier,
+-                flooding_sustained_overload_s=self.config.flooding_sustained_overload_s,
+-                flooding_recovery_rate_multiplier=self.config.flooding_recovery_rate_multiplier,
+-                flooding_recovery_hold_s=self.config.flooding_recovery_hold_s,
+-                flooding_token_refill_rate_pps=self.config.flooding_token_refill_rate_pps,
+-                flooding_token_bucket_capacity=self.config.flooding_token_bucket_capacity,
+             )
+             for node_id in self.nodes
+         }
+@@ -400,14 +394,7 @@ class PlatformRuntime:
+                 traffic_window_s=self.config.traffic_statistics_window_s,
+                 flooding_threshold_pps=self.config.flooding_packet_rate_threshold_pps,
+                 flooding_detection_enabled=self.config.flooding_detection_enabled,
+-                flooding_severe_rate_multiplier=self.config.flooding_severe_rate_multiplier,
+-                flooding_sustained_overload_s=self.config.flooding_sustained_overload_s,
+-                flooding_recovery_rate_multiplier=self.config.flooding_recovery_rate_multiplier,
+-                flooding_recovery_hold_s=self.config.flooding_recovery_hold_s,
+-                flooding_token_refill_rate_pps=self.config.flooding_token_refill_rate_pps,
+-                flooding_token_bucket_capacity=self.config.flooding_token_bucket_capacity,
+             )
+-            self.rules[node_id].advance_flood_defense(self.context.clock.now_s)
+         return self.nodes[node_id]
+ 
+     def _application_direction(self, src_id: int, dst_id: int) -> str:
+@@ -863,16 +850,6 @@ class PlatformRuntime:
+         )
+         self._tick_index += 1
+         now_s = self.context.clock.now_s
+-        for node_id in sorted(self.rules):
+-            detection, snapshot = self.rules[node_id].advance_flood_defense(now_s)
+-            if snapshot["transitioned"]:
+-                state_event = self._emit_flood_transition(
+-                    self.nodes[node_id], snapshot
+-                )
+-                if detection is not None:
+-                    self._handle_detection(
+-                        self.nodes[node_id], None, detection, state_event["event_id"]
+-                    )
+         if self.security_coordinator is not None:
+             self.security_coordinator.advance(now_s)
+         self.attack_scheduler.update(now_s)
+@@ -1960,13 +1937,9 @@ class PlatformRuntime:
+ 
+         if outcome.decode_success:
+             self.packet_accounting.arrived(frame, replay_record, emission)
+-            rule_engine = self.rules[receiver.node_id]
+-            previous_flood_state = rule_engine.flood_defense_snapshot(
+-                self.context.clock.now_s
+-            )["state"]
+-            arrival_detection, arrival_statistics = rule_engine.record_arrival(
+-                self.context.clock.now_s
+-            )
++            arrival_detection, arrival_statistics = self.rules[
++                receiver.node_id
++            ].record_arrival(self.context.clock.now_s)
+             self.receiver_rate_observations.arrival(receiver.node_id, self.context.clock.now_s, arrival_statistics)
+             rx_event = build_event(
+                 self.context,
+@@ -1991,40 +1964,19 @@ class PlatformRuntime:
+             if frame.runtime_attack_id:
+                 self._attack_event_ids.add(rx_event["event_id"])
+             self._metric_totals["rx_success"] += 1
+-            if arrival_statistics["dos_defense_state"] != previous_flood_state:
+-                self._emit_flood_transition(
+-                    receiver,
+-                    {
+-                        "transition_from": previous_flood_state,
+-                        "transition_to": arrival_statistics["dos_defense_state"],
+-                        "rate_pps": arrival_statistics["packet_rate_pps"],
+-                    },
+-                )
+             if arrival_detection is not None:
+                 self._handle_detection(
+                     receiver, frame, arrival_detection, rx_event["event_id"]
+                 )
+             received = ReceivedFrame(frame, observation, self.context.clock.now_s)
+             rejected_at_ingress = False
+-            pre_auth_decision = rule_engine.admit_flood_pre_auth(
+-                self.context.clock.now_s,
+-                frame.link_sender_id,
+-                frame.link_id,
+-                rx_event["event_id"],
+-            )
+-            if not pre_auth_decision.allowed:
+-                receiver.drop_count += 1
+-                self._record_attack_blocked(frame)
+-                self._mark_report_failed_from_frame(frame)
+-                self._emit_rate_limit_admission_drop(
+-                    receiver,
+-                    frame,
+-                    pre_auth_decision,
+-                    stage="PRE_AUTH_RATE_LIMIT",
+-                    evidence_event_id=rx_event["event_id"],
+-                )
+-                rejected_at_ingress = True
+-            else:
++            if (
++                not frame.encrypted
++                and self.application_auth.applies_to(frame.packet_type)
++            ):
++                # Receiver-total arrival accounting above deliberately sees
++                # every decoded frame.  Plaintext business traffic is then
++                # authenticated before it can consume the normal RX queue.
+                 opened = self.crypto.open(frame, receiver.node_id)
+                 application_verification = self._application_verification(
+                     frame, opened
+@@ -2033,24 +1985,10 @@ class PlatformRuntime:
+                     opened.auth_result != "PASS"
+                     or not application_verification.passed
+                 ):
+-                    rule_engine.finalize_flood_pre_auth(
+-                        self.context.clock.now_s,
+-                        frame.link_sender_id,
+-                        frame.link_id,
+-                        rx_event["event_id"],
+-                    )
+                     if not application_verification.passed:
+-                        actual_application_hmac_failure = (
+-                            opened.auth_result == "PASS"
+-                            and self.application_auth.applies_to(frame.packet_type)
+-                            and application_verification.result
+-                            in {"FAIL", "UNKNOWN_DEVICE", "MISSING"}
++                        self._record_application_hmac_rejection(
++                            frame, application_verification
+                         )
+-                        if actual_application_hmac_failure:
+-                            rule_engine.record_flood_hmac_rejection()
+-                            self._record_application_hmac_rejection(
+-                                frame, application_verification
+-                            )
+                     self._inspect_received_security(
+                         receiver, received, opened, application_verification
+                     )
+@@ -2059,35 +1997,12 @@ class PlatformRuntime:
+                     self._mark_report_failed_from_frame(frame)
+                     rejected_at_ingress = True
+                 else:
+-                    rule_engine.release_flood_pre_auth(
+-                        self.context.clock.now_s,
+-                        frame.link_sender_id,
+-                        frame.link_id,
+-                        rx_event["event_id"],
+-                    )
+                     received.application_hmac_checked = True
+                     received.application_hmac_result = application_verification.result
+                     received.application_hmac_failure_reason = (
+                         application_verification.failure_reason
+                     )
+                     received.application_hmac_key_id = application_verification.key_id
+-                    if application_verification.result != "NOT_APPLICABLE":
+-                        post_auth_decision = rule_engine.admit_flood_post_auth(
+-                            self.context.clock.now_s,
+-                            int(frame.claimed_src_id),
+-                        )
+-                        if not post_auth_decision.allowed:
+-                            receiver.drop_count += 1
+-                            self._record_attack_blocked(frame)
+-                            self._mark_report_failed_from_frame(frame)
+-                            self._emit_rate_limit_admission_drop(
+-                                receiver,
+-                                frame,
+-                                post_auth_decision,
+-                                stage="POST_AUTH_RATE_LIMIT",
+-                                evidence_event_id=rx_event["event_id"],
+-                            )
+-                            rejected_at_ingress = True
+             if not rejected_at_ingress and not receiver.enqueue_rx(received):
+                 self._mark_report_failed_from_frame(frame)
+         else:
+@@ -2135,40 +2050,6 @@ class PlatformRuntime:
+             AttackOutcomePolicy.refresh(replay_record)
+         self._record_attack_air_outcome(frame, outcome.decode_success)
+ 
+-    def _emit_rate_limit_admission_drop(
+-        self,
+-        receiver: Node,
+-        frame: Frame,
+-        decision: Any,
+-        *,
+-        stage: str,
+-        evidence_event_id: str,
+-    ) -> None:
+-        self._append_event(
+-            build_event(
+-                self.context,
+-                EventType.DEFENSE_RESULT,
+-                receiver,
+-                message=frame,
+-                availability={
+-                    "payload_available": False,
+-                    "phy_available": False,
+-                    "missing_reason": "RATE_LIMIT_ADMISSION_DROP",
+-                },
+-                extensions={
+-                    "rate_limit_admission": {
+-                        "stage": stage,
+-                        "allowed": False,
+-                        "reason": decision.reason,
+-                        "bucket_scope": decision.bucket_scope,
+-                        "tokens_remaining": decision.tokens_remaining,
+-                        "evidence_event_id": evidence_event_id,
+-                    }
+-                },
+-                leader_id=self.leader_node_id,
+-            )
+-        )
+-
+     def _transmit_replay_frame(
+         self,
+         frame: Frame,
+@@ -2456,32 +2337,6 @@ class PlatformRuntime:
+         if detection:
+             self._handle_detection(node, frame, detection, evidence_event["event_id"])
+ 
+-    def _emit_flood_transition(
+-        self, node: Node, snapshot: dict[str, object]
+-    ) -> dict[str, Any]:
+-        to_state = str(snapshot["transition_to"])
+-        event = build_event(
+-            self.context,
+-            EventType.NODE_STATE,
+-            node,
+-            availability={
+-                "payload_available": False,
+-                "phy_available": False,
+-                "missing_reason": "FLOOD_DEFENSE_TRANSITION",
+-            },
+-            extensions={
+-                "flood_defense_transition": {
+-                    "from_state": snapshot["transition_from"],
+-                    "to_state": to_state,
+-                    "packet_rate_pps": snapshot["rate_pps"],
+-                    "rate_limit_active": to_state == "LIMITING",
+-                }
+-            },
+-            leader_id=self.leader_node_id,
+-        )
+-        self._append_event(event)
+-        return event
+-
+     def _handle_detection(
+         self,
+         node: Node,
+@@ -2541,12 +2396,6 @@ class PlatformRuntime:
+             session_id=frame.session_id if frame else None,
+             requested_time_s=self.context.clock.now_s,
+             reason=detection.label,
+-            outcome_scope=(
+-                "RECEIVER_FLOOD_GUARD"
+-                if detection.label == "DOS"
+-                and detection.recommended_action == DefenseAction.RATE_LIMIT
+-                else None
+-            ),
+         )
+         defense_result = self.defense.execute(request, node, self.context.clock.now_s)
+         result_dict = defense_result.to_dict()
+@@ -2782,11 +2631,7 @@ class PlatformRuntime:
+             ):
+                 continue
+             record.outcome["detected"] = True
+-            if (
+-                detection.label == "AUTH_FAILURE"
+-                and detection.evidence.get("authentication_layer")
+-                == "APPLICATION_HMAC"
+-            ):
++            if detection.label == "AUTH_FAILURE":
+                 record.outcome["application_hmac_rejected"] = True
+                 record.outcome["application_hmac_failure_reason"] = (
+                     detection.evidence.get("reason")
+@@ -4286,26 +4131,6 @@ class PlatformRuntime:
+         )
+         return result
+ 
+-    def _flood_defense_resource(self, node_id: int) -> dict[str, Any]:
+-        snapshot = self.rules[node_id].flood_defense_snapshot(self.context.clock.now_s)
+-        global_bucket = snapshot["buckets"]["receiver_global"]
+-        return {
+-            "dos_defense_state": snapshot["state"],
+-            "packet_rate_pps": snapshot["rate_pps"],
+-            "alert_threshold_pps": snapshot["alert_threshold_pps"],
+-            "severe_threshold_pps": snapshot["severe_threshold_pps"],
+-            "recovery_threshold_pps": snapshot["recovery_threshold_pps"],
+-            "rate_limit_active": snapshot["state"] == "LIMITING",
+-            "global_bucket_tokens": (
+-                None if global_bucket is None else global_bucket["tokens"]
+-            ),
+-            "pre_auth_limited_count": snapshot["pre_auth_drop_count"],
+-            "post_auth_limited_count": snapshot["post_auth_drop_count"],
+-            "hmac_rejected_count": snapshot["hmac_rejected_count"],
+-            "limiting_started_at_s": snapshot["limiting_started_at_s"],
+-            "recovered_at_s": snapshot["recovered_at_s"],
+-        }
+-
+     def observation(self, node_id: int) -> dict[str, Any]:
+         if node_id not in self.nodes:
+             raise KeyError(f"unknown node: {node_id}")
+@@ -4334,7 +4159,6 @@ class PlatformRuntime:
+             "model_health": {
+                 name: adapter.health() for name, adapter in self.model_adapters.items()
+             },
+-            "defense_resource": self._flood_defense_resource(node_id),
+         }
+ 
+     def rl_observation(self, node_id: int) -> dict[str, Any]:
+@@ -4479,7 +4303,6 @@ class PlatformRuntime:
+                 if link_id in self.phy.states
+             }
+         )
+-        flood_resource = self._flood_defense_resource(node_id)
+         return {
+             "schema_version": SCHEMA_VERSION,
+             "run_id": self.run_id,
+@@ -4540,13 +4363,11 @@ class PlatformRuntime:
+                 "current_channel": channels[0] if len(channels) == 1 else channels,
+             },
+             "defense_resource": {
+-                **flood_resource,
+                 "active_actions": {
+                     "rate_limited_peer_ids": sorted(node.rate_limited_peer_ids),
+                     "isolated_peer_ids": sorted(node.isolated_peer_ids),
+                 },
+-                "rate_limit_state": bool(node.rate_limited_peer_ids)
+-                or flood_resource["rate_limit_active"],
++                "rate_limit_state": bool(node.rate_limited_peer_ids),
+                 "isolated_data_source": (
+                     sorted(node.isolated_peer_ids)
+                     if node.isolated_peer_ids
+diff --git a/v8_platform/swarm_sim/security.py b/v8_platform/swarm_sim/security.py
+index 625188e..0b22210 100644
+--- a/v8_platform/swarm_sim/security.py
++++ b/v8_platform/swarm_sim/security.py
+@@ -2,13 +2,13 @@
+ 
+ from __future__ import annotations
+ 
++from collections import deque
+ from dataclasses import asdict, dataclass, field
+ from enum import Enum
+-from typing import Any
++from typing import Any, Deque
+ 
+ from .adapters import KeyProvider
+ from .domain import Frame, Node
+-from .flood_defense import AdmissionDecision, FloodDefenseController, FloodDefenseState
+ from .network import FormationTopology
+ from .phy import PersistentPhyModel
+ 
+@@ -51,12 +51,6 @@ class DeterministicRuleEngine:
+         traffic_window_s: float = 1.0,
+         flooding_threshold_pps: float = 8.0,
+         flooding_detection_enabled: bool = True,
+-        flooding_severe_rate_multiplier: float = 1.5,
+-        flooding_sustained_overload_s: float = 0.5,
+-        flooding_recovery_rate_multiplier: float = 0.7,
+-        flooding_recovery_hold_s: float = 2.0,
+-        flooding_token_refill_rate_pps: float = 8.0,
+-        flooding_token_bucket_capacity: float = 12.0,
+     ) -> None:
+         self.replay_window_size = replay_window_size
+         self.replay_timestamp_freshness_s = float(replay_timestamp_freshness_s)
+@@ -68,140 +62,49 @@ class DeterministicRuleEngine:
+             tuple[int, int, int], set[tuple[str, str]]
+         ] = {}
+         self._stale_sessions: set[tuple[int, int, int, str, str]] = set()
+-        self._flood_defense = FloodDefenseController(
+-            window_s=self.traffic_window_s,
+-            alert_threshold_pps=self.flooding_threshold_pps,
+-            severe_multiplier=flooding_severe_rate_multiplier,
+-            sustained_overload_s=flooding_sustained_overload_s,
+-            recovery_multiplier=flooding_recovery_rate_multiplier,
+-            recovery_hold_s=flooding_recovery_hold_s,
+-            token_refill_rate_pps=flooding_token_refill_rate_pps,
+-            token_bucket_capacity=flooding_token_bucket_capacity,
+-            enabled=self.flooding_detection_enabled,
+-        )
+-        self._observed_flood_state = FloodDefenseState.NORMAL.value
++        # One engine belongs to one receiver.  Deliberately do not partition
++        # arrivals by sender: flooding is detected from total receiver load.
++        self._arrivals: Deque[float] = deque()
++        self._flood_alert_active = False
+ 
+     def record_arrival(
+         self, sim_time_s: float
+-    ) -> tuple[Detection | None, dict[str, object]]:
++    ) -> tuple[Detection | None, dict[str, float | int]]:
+         """Count every successfully decoded arrival before application HMAC."""
+ 
+-        snapshot = self._flood_defense.record_arrival(sim_time_s)
+-        statistics = self._flood_statistics(snapshot)
+-        detection = self._flood_transition_detection(snapshot, statistics)
+-        self._observed_flood_state = str(snapshot["state"])
+-        return detection, statistics
+-
+-    def _flood_statistics(self, snapshot: dict[str, object]) -> dict[str, object]:
+-        state = str(snapshot["state"])
+-        rate = float(snapshot["rate_pps"])
+-        return {
++        self._arrivals.append(float(sim_time_s))
++        cutoff = float(sim_time_s) - self.traffic_window_s
++        while self._arrivals and self._arrivals[0] < cutoff:
++            self._arrivals.popleft()
++        count = len(self._arrivals)
++        rate = count / self.traffic_window_s
++        statistics: dict[str, float | int] = {
+             "packet_rate_pps": round(rate, 6),
+-            "total_packet_count": int(snapshot["arrival_count"]),
++            "total_packet_count": count,
+             "statistics_window_s": self.traffic_window_s,
+             "flooding_threshold_pps": self.flooding_threshold_pps,
+-            "dos_defense_state": state,
+-            "alert_threshold_pps": snapshot["alert_threshold_pps"],
+-            "severe_threshold_pps": snapshot["severe_threshold_pps"],
+-            "recovery_threshold_pps": snapshot["recovery_threshold_pps"],
+-            "rate_limit_active": state == FloodDefenseState.LIMITING.value,
+-        }
+-
+-    def _flood_transition_detection(
+-        self, snapshot: dict[str, object], statistics: dict[str, object]
+-    ) -> Detection | None:
+-        state = str(snapshot["state"])
+-        if not self.flooding_detection_enabled or state == self._observed_flood_state:
+-            return None
+-
+-        action_by_state = {
+-            FloodDefenseState.ALERT.value: DefenseAction.INCREASE_MONITORING,
+-            FloodDefenseState.LIMITING.value: DefenseAction.RATE_LIMIT,
+-        }
+-        action = action_by_state.get(state)
+-        if action is None:
+-            return None
+-
+-        rate = float(snapshot["rate_pps"])
+-        evidence = {
+-            **snapshot,
+-            **statistics,
+-            "observable_subtype": "FLOODING",
+-            "window_s": self.traffic_window_s,
+-            "threshold_pps": self.flooding_threshold_pps,
+-            "scope": "RECEIVER_TOTAL_ARRIVALS",
+-        }
+-        return Detection(
+-            "DOS",
+-            min(1.0, 0.75 + 0.02 * max(0.0, rate - self.flooding_threshold_pps)),
+-            evidence,
+-            action,
+-        )
+-
+-    def advance_flood_defense(
+-        self, sim_time_s: float
+-    ) -> tuple[Detection | None, dict[str, object]]:
+-        snapshot = self._flood_defense.advance(sim_time_s)
+-        previous = self._observed_flood_state
+-        current = str(snapshot["state"])
+-        detection = self._flood_transition_detection(
+-            snapshot, self._flood_statistics(snapshot)
+-        )
+-        self._observed_flood_state = current
+-        return detection, {
+-            **snapshot,
+-            "transitioned": current != previous,
+-            "transition_from": previous if current != previous else None,
+-            "transition_to": current if current != previous else None,
+         }
+-
+-    def admit_flood_pre_auth(
+-        self,
+-        sim_time_s: float,
+-        link_sender_id: int,
+-        link_id: str,
+-        reservation_id: str | None = None,
+-    ) -> AdmissionDecision:
+-        decision = self._flood_defense.admit_pre_auth(
+-            sim_time_s, link_sender_id, link_id, reservation_id
+-        )
+-        return decision
+-
+-    def admit_flood_post_auth(
+-        self, sim_time_s: float, authenticated_device_id: int
+-    ) -> AdmissionDecision:
+-        decision = self._flood_defense.admit_post_auth(
+-            sim_time_s, authenticated_device_id
+-        )
+-        return decision
+-
+-    def release_flood_pre_auth(
+-        self,
+-        sim_time_s: float,
+-        link_sender_id: int,
+-        link_id: str,
+-        reservation_id: str,
+-    ) -> None:
+-        self._flood_defense.release_pre_auth(
+-            sim_time_s, link_sender_id, link_id, reservation_id
+-        )
+-
+-    def finalize_flood_pre_auth(
+-        self,
+-        sim_time_s: float,
+-        link_sender_id: int,
+-        link_id: str,
+-        reservation_id: str,
+-    ) -> None:
+-        self._flood_defense.finalize_pre_auth(
+-            sim_time_s, link_sender_id, link_id, reservation_id
+-        )
+-
+-    def flood_defense_snapshot(self, sim_time_s: float) -> dict[str, object]:
+-        return self._flood_defense.snapshot(sim_time_s)
+-
+-    def record_flood_hmac_rejection(self) -> None:
+-        self._flood_defense.record_hmac_rejection()
++        # Keep the physical arrival accumulator even when this specialized
++        # detector is not participating. Authentication/replay are independent.
++        if not self.flooding_detection_enabled:
++            return None, statistics
++        over_threshold = rate >= self.flooding_threshold_pps
++        detection = None
++        if over_threshold and not self._flood_alert_active:
++            detection = Detection(
++                "DOS",
++                min(1.0, 0.75 + 0.02 * max(0.0, rate - self.flooding_threshold_pps)),
++                {
++                    "observable_subtype": "FLOODING",
++                    **statistics,
++                    "window_s": self.traffic_window_s,
++                    "threshold_pps": self.flooding_threshold_pps,
++                    "scope": "RECEIVER_TOTAL_ARRIVALS",
++                },
++                DefenseAction.INCREASE_MONITORING,
++            )
++        self._flood_alert_active = over_threshold
++        return detection, statistics
+ 
+     def activate_session(
+         self,
+@@ -476,8 +379,8 @@ class DeterministicRuleEngine:
+         self._replay.clear()
+         self._active_sessions.clear()
+         self._stale_sessions.clear()
+-        self._flood_defense.reset()
+-        self._observed_flood_state = FloodDefenseState.NORMAL.value
++        self._arrivals.clear()
++        self._flood_alert_active = False
+ 
+ 
+ @dataclass(slots=True)
+@@ -491,7 +394,6 @@ class DefenseRequest:
+     session_id: str | None = None
+     requested_time_s: float = 0.0
+     reason: str | None = None
+-    outcome_scope: str | None = None
+ 
+ 
+ @dataclass(slots=True)
+@@ -538,12 +440,7 @@ class DefenseExecutor:
+         elif action == DefenseAction.DROP_PACKET:
+             executed = True
+         elif action == DefenseAction.RATE_LIMIT:
+-            if (
+-                request.outcome_scope == "RECEIVER_FLOOD_GUARD"
+-                or (request.reason or "").casefold() == "dos"
+-            ):
+-                executed = True
+-            elif request.peer_id is None:
++            if request.peer_id is None:
+                 failure = "PEER_REQUIRED"
+             else:
+                 node.rate_limited_peer_ids.add(request.peer_id)
+@@ -617,7 +514,6 @@ class DefenseExecutor:
+             executed=executed,
+             failure_reason=failure,
+             outcome={
+-                "scope": request.outcome_scope,
+                 "attack_impact": None,
+                 "malicious_traffic_blocked": None,
+                 "legitimate_traffic_harmed": None,
+diff --git a/v8_platform/swarm_sim/simulation.py b/v8_platform/swarm_sim/simulation.py
+index de08b18..f991b2c 100644
+--- a/v8_platform/swarm_sim/simulation.py
++++ b/v8_platform/swarm_sim/simulation.py
+@@ -7,7 +7,6 @@ from dataclasses import asdict, dataclass, field, is_dataclass
+ import hashlib
+ import heapq
+ import json
+-import math
+ import random
+ from typing import Any
+ from uuid import uuid4
+@@ -121,12 +120,6 @@ class RunConfig:
+     traffic_statistics_window_s: float = 1.0
+     flooding_packet_rate_threshold_pps: float = 8.0
+     flooding_detection_enabled: bool = True
+-    flooding_severe_rate_multiplier: float = 1.5
+-    flooding_sustained_overload_s: float = 0.5
+-    flooding_recovery_rate_multiplier: float = 0.7
+-    flooding_recovery_hold_s: float = 2.0
+-    flooding_token_refill_rate_pps: float = 8.0
+-    flooding_token_bucket_capacity: float = 12.0
+     replay_timestamp_freshness_s: float = 2.0
+     replay_reorder_window_size: int = 32
+     security_summary_window_s: float = 0.5
+@@ -169,27 +162,6 @@ class RunConfig:
+             raise ValueError("traffic_statistics_window_s must be positive")
+         if self.flooding_packet_rate_threshold_pps <= 0:
+             raise ValueError("flooding_packet_rate_threshold_pps must be positive")
+-        dos_defense_fields = (
+-            "flooding_severe_rate_multiplier",
+-            "flooding_sustained_overload_s",
+-            "flooding_recovery_rate_multiplier",
+-            "flooding_recovery_hold_s",
+-            "flooding_token_refill_rate_pps",
+-            "flooding_token_bucket_capacity",
+-        )
+-        for field_name in dos_defense_fields:
+-            value = getattr(self, field_name)
+-            if (
+-                not isinstance(value, (int, float))
+-                or isinstance(value, bool)
+-                or not math.isfinite(value)
+-                or value <= 0
+-            ):
+-                raise ValueError(f"{field_name} must be a positive number")
+-        if self.flooding_severe_rate_multiplier < 1:
+-            raise ValueError("flooding_severe_rate_multiplier must be at least 1")
+-        if self.flooding_recovery_rate_multiplier >= 1:
+-            raise ValueError("flooding_recovery_rate_multiplier must be below 1")
+         if self.replay_timestamp_freshness_s <= 0:
+             raise ValueError("replay_timestamp_freshness_s must be positive")
+         if self.replay_reorder_window_size < 1:
+@@ -297,17 +269,6 @@ class RunConfig:
+         # disabling a detector changes emitted behavior and remains in the hash.
+         if self.flooding_detection_enabled:
+             semantic_config.pop("flooding_detection_enabled", None)
+-        dos_defaults = {
+-            "flooding_severe_rate_multiplier": 1.5,
+-            "flooding_sustained_overload_s": 0.5,
+-            "flooding_recovery_rate_multiplier": 0.7,
+-            "flooding_recovery_hold_s": 2.0,
+-            "flooding_token_refill_rate_pps": 8.0,
+-            "flooding_token_bucket_capacity": 12.0,
+-        }
+-        for field_name, default in dos_defaults.items():
+-            if semantic_config[field_name] == default:
+-                semantic_config.pop(field_name)
+         semantic_config["attack_specs"] = canonical_plans(
+             self.attack_specs if attack_plans is None else attack_plans,
+             identity_field="attack_id",
+diff --git a/v8_platform/tests/acceptance/test_dos_defense_configuration.py b/v8_platform/tests/acceptance/test_dos_defense_configuration.py
+deleted file mode 100644
+index 7278e27..0000000
+--- a/v8_platform/tests/acceptance/test_dos_defense_configuration.py
++++ /dev/null
+@@ -1,79 +0,0 @@
+-import pytest
+-
+-from app.app import CreateRunRequest
+-from swarm_sim import RunConfig
+-
+-
+-DOS_DEFENSE_DEFAULTS = {
+-    "flooding_severe_rate_multiplier": 1.5,
+-    "flooding_sustained_overload_s": 0.5,
+-    "flooding_recovery_rate_multiplier": 0.7,
+-    "flooding_recovery_hold_s": 2.0,
+-    "flooding_token_refill_rate_pps": 8.0,
+-    "flooding_token_bucket_capacity": 12.0,
+-}
+-
+-
+-@pytest.mark.parametrize("config_type", [RunConfig, CreateRunRequest])
+-def test_dos_defense_defaults_match_across_configuration_surfaces(config_type):
+-    config = config_type()
+-
+-    for field_name, expected in DOS_DEFENSE_DEFAULTS.items():
+-        assert getattr(config, field_name) == expected
+-
+-
+-@pytest.mark.parametrize("config_type", [RunConfig, CreateRunRequest])
+-@pytest.mark.parametrize(
+-    ("field_name", "invalid_value"),
+-    [
+-        pytest.param("flooding_severe_rate_multiplier", -1.0, id="severe-negative"),
+-        pytest.param("flooding_severe_rate_multiplier", 0.0, id="severe-zero"),
+-        pytest.param("flooding_severe_rate_multiplier", 0.99, id="severe-below-one"),
+-        pytest.param("flooding_severe_rate_multiplier", False, id="severe-false"),
+-        pytest.param("flooding_severe_rate_multiplier", True, id="severe-true"),
+-        pytest.param("flooding_sustained_overload_s", -1.0, id="overload-negative"),
+-        pytest.param("flooding_sustained_overload_s", 0.0, id="overload-zero"),
+-        pytest.param("flooding_sustained_overload_s", False, id="overload-false"),
+-        pytest.param("flooding_sustained_overload_s", True, id="overload-true"),
+-        pytest.param("flooding_recovery_rate_multiplier", -1.0, id="recovery-negative"),
+-        pytest.param("flooding_recovery_rate_multiplier", 0.0, id="recovery-zero"),
+-        pytest.param("flooding_recovery_rate_multiplier", 1.0, id="recovery-one"),
+-        pytest.param("flooding_recovery_rate_multiplier", 1.01, id="recovery-above-one"),
+-        pytest.param("flooding_recovery_rate_multiplier", False, id="recovery-false"),
+-        pytest.param("flooding_recovery_rate_multiplier", True, id="recovery-true"),
+-        pytest.param("flooding_recovery_hold_s", -1.0, id="hold-negative"),
+-        pytest.param("flooding_recovery_hold_s", 0.0, id="hold-zero"),
+-        pytest.param("flooding_recovery_hold_s", False, id="hold-false"),
+-        pytest.param("flooding_recovery_hold_s", True, id="hold-true"),
+-        pytest.param("flooding_token_refill_rate_pps", -1.0, id="refill-negative"),
+-        pytest.param("flooding_token_refill_rate_pps", 0.0, id="refill-zero"),
+-        pytest.param("flooding_token_refill_rate_pps", False, id="refill-false"),
+-        pytest.param("flooding_token_refill_rate_pps", True, id="refill-true"),
+-        pytest.param("flooding_token_bucket_capacity", -1.0, id="capacity-negative"),
+-        pytest.param("flooding_token_bucket_capacity", 0.0, id="capacity-zero"),
+-        pytest.param("flooding_token_bucket_capacity", False, id="capacity-false"),
+-        pytest.param("flooding_token_bucket_capacity", True, id="capacity-true"),
+-    ],
+-)
+-def test_dos_defense_configuration_rejects_invalid_values(
+-    config_type, field_name, invalid_value
+-):
+-    with pytest.raises(ValueError):
+-        config_type(**{field_name: invalid_value})
+-
+-
+-@pytest.mark.parametrize("config_type", [RunConfig, CreateRunRequest])
+-@pytest.mark.parametrize("field_name", DOS_DEFENSE_DEFAULTS)
+-@pytest.mark.parametrize(
+-    "invalid_value",
+-    [
+-        pytest.param(float("nan"), id="nan"),
+-        pytest.param(float("inf"), id="positive-infinity"),
+-        pytest.param(float("-inf"), id="negative-infinity"),
+-    ],
+-)
+-def test_dos_defense_configuration_rejects_non_finite_values(
+-    config_type, field_name, invalid_value
+-):
+-    with pytest.raises(ValueError):
+-        config_type(**{field_name: invalid_value})
+diff --git a/v8_platform/tests/acceptance/test_v20_revised_detection_scope.py b/v8_platform/tests/acceptance/test_v20_revised_detection_scope.py
+index 0c535bb..41e0656 100644
+--- a/v8_platform/tests/acceptance/test_v20_revised_detection_scope.py
++++ b/v8_platform/tests/acceptance/test_v20_revised_detection_scope.py
+@@ -54,14 +54,10 @@ def test_detector_switch_does_not_change_arrival_statistics():
+     for index in range(12):
+         event, observed = enabled.record_arrival(index / 100)
+         silent, observed_disabled = disabled.record_arrival(index / 100)
+-        assert observed["packet_rate_pps"] == observed_disabled["packet_rate_pps"]
+-        assert observed["total_packet_count"] == observed_disabled["total_packet_count"]
+-        assert observed_disabled["dos_defense_state"] == "NORMAL"
++        assert observed == observed_disabled
+         assert silent is None
+         if event: alarms.append(event)
+-    assert disabled.admit_flood_pre_auth(0.11, 7, "link-7").allowed is True
+-    assert disabled.admit_flood_post_auth(0.11, 7).allowed is True
+-    assert len(alarms) == 2
++    assert len(alarms) == 1
+ 
+ 
+ @pytest.mark.parametrize("value", ["false", 0, 1, None])
+diff --git a/v8_platform/tests/integration/test_dos_layered_rate_limiting.py b/v8_platform/tests/integration/test_dos_layered_rate_limiting.py
+deleted file mode 100644
+index 540baa0..0000000
+--- a/v8_platform/tests/integration/test_dos_layered_rate_limiting.py
++++ /dev/null
+@@ -1,480 +0,0 @@
+-from __future__ import annotations
+-
+-import pytest
+-
+-from swarm_sim import AttackPlan, PlatformRuntime, RunConfig
+-from swarm_sim.adapters import CryptoOpenResult
+-from swarm_sim.security import DefenseAction, DefenseRequest
+-
+-
+-def _config(*, flooding_detection_enabled: bool = True, capacity: float = 2.0):
+-    return RunConfig(
+-        seed=42,
+-        duration_s=0.6,
+-        step_s=0.2,
+-        auto_traffic=False,
+-        queue_capacity=128,
+-        tx_service_per_step=64,
+-        rx_service_per_step=64,
+-        traffic_statistics_window_s=1.0,
+-        flooding_packet_rate_threshold_pps=1.0,
+-        flooding_detection_enabled=flooding_detection_enabled,
+-        flooding_severe_rate_multiplier=1.0,
+-        flooding_sustained_overload_s=0.1,
+-        flooding_recovery_rate_multiplier=0.5,
+-        flooding_recovery_hold_s=2.0,
+-        flooding_token_refill_rate_pps=0.01,
+-        flooding_token_bucket_capacity=capacity,
+-    )
+-
+-
+-def _flood(attacker_node_id: int, *, attack_id: str | None = None) -> AttackPlan:
+-    return AttackPlan(
+-        attack_family="DOS",
+-        attack_subtype="FLOODING",
+-        scheduled_start_s=0.0,
+-        impact_start_s=0.0,
+-        end_s=0.4,
+-        attacker_node_id=attacker_node_id,
+-        target_node_ids=[1],
+-        intensity={"value": 20.0, "unit": "pps"},
+-        parameters={"packet_type": "STATUS"},
+-        attack_id=attack_id,
+-    )
+-
+-
+-def _rate_limit_events(runtime: PlatformRuntime, stage: str | None = None):
+-    events = [
+-        event
+-        for event in runtime.events
+-        if event["event_type"] == "DEFENSE_RESULT"
+-        and "rate_limit_admission" in event["extensions"]
+-    ]
+-    if stage is None:
+-        return events
+-    return [
+-        event
+-        for event in events
+-        if event["extensions"]["rate_limit_admission"]["stage"] == stage
+-    ]
+-
+-
+-def _auth_events(runtime: PlatformRuntime):
+-    return [event for event in runtime.events if event["event_type"] == "AUTH_RESULT"]
+-
+-
+-def _message_events(runtime: PlatformRuntime, event_type: str, message_id: str):
+-    return [
+-        event
+-        for event in runtime.events
+-        if event["event_type"] == event_type and event["message_id"] == message_id
+-    ]
+-
+-
+-def test_link_crypto_failure_is_not_recorded_as_application_hmac_rejection(
+-    monkeypatch,
+-):
+-    runtime = PlatformRuntime(
+-        _config(capacity=4.0), run_id="layered-link-crypto-failure"
+-    )
+-    runtime.schedule_attack(
+-        AttackPlan(
+-            attack_family="SPOOFING",
+-            attack_subtype="KNOWN_ID_CONFLICT",
+-            scheduled_start_s=0.0,
+-            impact_start_s=0.0,
+-            end_s=0.4,
+-            attacker_node_id=-1,
+-            target_node_ids=[1],
+-            parameters={"claimed_src_id": 0},
+-        )
+-    )
+-
+-    def fail_link_crypto(frame, receiver_id):
+-        return CryptoOpenResult(
+-            status="ERROR",
+-            auth_result="FAIL",
+-            payload=None,
+-            key_state="AVAILABLE",
+-            key_epoch=frame.key_epoch,
+-            error_code="AUTH_TAG_MISMATCH",
+-        )
+-
+-    monkeypatch.setattr(runtime.crypto, "open", fail_link_crypto)
+-    runtime.start()
+-    runtime.step()
+-
+-    snapshot = runtime.rules[1].flood_defense_snapshot(runtime.context.clock.now_s)
+-    label = runtime.attack_scheduler.labels()[0]
+-    outcome = label["outcome"]
+-    generated_ids = set(label["truth"]["generated_message_ids"])
+-    failed_auth = [
+-        event for event in _auth_events(runtime) if event["message_id"] in generated_ids
+-    ]
+-    assert snapshot["hmac_rejected_count"] == 0
+-    assert "application_hmac_rejected" not in outcome
+-    assert "application_hmac_rejected_count" not in outcome
+-    assert "application_hmac_failure_reason" not in outcome
+-    assert len(failed_auth) == 1
+-    assert all(
+-        event["online_features"]["security_state"]["auth_result"] == "FAIL"
+-        and event["online_features"]["security_state"]["application_hmac_result"]
+-        == "UNAVAILABLE"
+-        for event in failed_auth
+-    )
+-
+-
+-def test_not_applicable_control_refunds_pre_auth_without_device_charge(monkeypatch):
+-    runtime = PlatformRuntime(_config(capacity=1.0), run_id="layered-not-applicable")
+-    verify_calls: list[str] = []
+-    real_verify = runtime.application_auth.verify
+-
+-    def counted_verify(frame, payload):
+-        verify_calls.append(frame.message_id)
+-        return real_verify(frame, payload)
+-
+-    monkeypatch.setattr(runtime.application_auth, "verify", counted_verify)
+-    message_id = runtime.queue_message(
+-        2,
+-        1,
+-        "SKG_CONTROL",
+-        {"phase": "TEST_CONTROL"},
+-        encrypt=False,
+-    )
+-
+-    runtime.run_to_completion()
+-
+-    snapshot = runtime.rules[1].flood_defense_snapshot(runtime.context.clock.now_s)
+-    auth = _message_events(runtime, "AUTH_RESULT", message_id)
+-    assert verify_calls == [message_id]
+-    assert len(auth) == 1
+-    assert auth[0]["online_features"]["security_state"][
+-        "application_hmac_result"
+-    ] == "NOT_APPLICABLE"
+-    assert snapshot["buckets"]["receiver_global"]["tokens"] == 1.0
+-    assert snapshot["buckets"]["ingress"] == []
+-    assert snapshot["buckets"]["authenticated_devices"] == []
+-
+-
+-@pytest.mark.parametrize("encrypted", [False, True], ids=["plaintext", "encrypted"])
+-def test_covered_frame_refunds_then_charges_device_and_verifies_hmac_once(
+-    monkeypatch, encrypted: bool
+-):
+-    runtime = PlatformRuntime(
+-        _config(capacity=1.0), run_id=f"layered-covered-{encrypted}"
+-    )
+-    verify_calls: list[str] = []
+-    real_verify = runtime.application_auth.verify
+-
+-    def counted_verify(frame, payload):
+-        verify_calls.append(frame.message_id)
+-        return real_verify(frame, payload)
+-
+-    monkeypatch.setattr(runtime.application_auth, "verify", counted_verify)
+-    message_id = runtime.queue_message(
+-        2,
+-        1,
+-        "STATUS",
+-        {"status_code": 1, "value": 9},
+-        encrypt=encrypted,
+-    )
+-
+-    runtime.start()
+-    runtime.step()
+-    runtime.step()
+-
+-    snapshot = runtime.rules[1].flood_defense_snapshot(runtime.context.clock.now_s)
+-    auth = _message_events(runtime, "AUTH_RESULT", message_id)
+-    assert verify_calls == [message_id]
+-    assert len(auth) == 1
+-    assert auth[0]["online_features"]["security_state"][
+-        "application_hmac_result"
+-    ] == "PASS"
+-    assert snapshot["buckets"]["receiver_global"]["tokens"] == 1.0
+-    assert snapshot["buckets"]["ingress"] == []
+-    assert snapshot["buckets"]["authenticated_devices"][0]["device_id"] == 2
+-    assert snapshot["buckets"]["authenticated_devices"][0]["tokens"] == pytest.approx(
+-        0.002
+-    )
+-    assert [message.message_id for message in runtime.nodes[1].delivered_messages] == [
+-        message_id
+-    ]
+-
+-
+-def test_authenticated_replay_uses_distinct_reservations_and_cached_hmac(monkeypatch):
+-    config = _config(capacity=2.0)
+-    config.duration_s = 1.0
+-    runtime = PlatformRuntime(config, run_id="layered-authenticated-replay")
+-    runtime.schedule_attack(
+-        AttackPlan(
+-            attack_family="REPLAY",
+-            attack_subtype="IMMEDIATE_REPLAY",
+-            scheduled_start_s=0.0,
+-            impact_start_s=0.4,
+-            end_s=0.8,
+-            attacker_node_id=-1,
+-            target_node_ids=[1],
+-            parameters={"max_capture_age_s": 1.0},
+-        )
+-    )
+-    verify_calls: list[str] = []
+-    real_verify = runtime.application_auth.verify
+-
+-    def counted_verify(frame, payload):
+-        verify_calls.append(frame.message_id)
+-        return real_verify(frame, payload)
+-
+-    monkeypatch.setattr(runtime.application_auth, "verify", counted_verify)
+-    message_id = runtime.queue_message(
+-        2, 1, "STATUS", {"status_code": 1, "value": 11}, encrypt=False
+-    )
+-
+-    runtime.run_to_completion()
+-
+-    snapshot = runtime.rules[1].flood_defense_snapshot(runtime.context.clock.now_s)
+-    auth = _message_events(runtime, "AUTH_RESULT", message_id)
+-    assert verify_calls.count(message_id) == 2
+-    assert len(_message_events(runtime, "RX_SUCCESS", message_id)) == 2
+-    assert len(auth) == 2
+-    assert {
+-        event["online_features"]["security_state"]["replay_check_result"]
+-        for event in auth
+-    } == {"PASS", "DUPLICATE"}
+-    assert {
+-        event["online_features"]["security_state"]["application_hmac_result"]
+-        for event in auth
+-    } == {"PASS"}
+-    assert snapshot["buckets"]["receiver_global"]["tokens"] == 2.0
+-    assert snapshot["buckets"]["ingress"] == []
+-    assert snapshot["buckets"]["authenticated_devices"][0]["tokens"] < 0.1
+-
+-
+-def test_external_invalid_hmac_flood_is_measured_then_pre_auth_limited():
+-    runtime = PlatformRuntime(_config(), run_id="layered-external-pre-auth")
+-    runtime.schedule_attack(_flood(-1))
+-
+-    runtime.run_to_completion()
+-
+-    arrivals = [
+-        event
+-        for event in runtime.events
+-        if event["event_type"] == "RX_SUCCESS" and event["observer_node_id"] == 1
+-    ]
+-    rejected_hmac = [
+-        event
+-        for event in _auth_events(runtime)
+-        if event["online_features"]["security_state"]["application_hmac_result"]
+-        == "UNKNOWN_DEVICE"
+-    ]
+-    pre_auth_drops = _rate_limit_events(runtime, "PRE_AUTH_RATE_LIMIT")
+-    snapshot = runtime.rules[1].flood_defense_snapshot(runtime.context.clock.now_s)
+-
+-    assert len(arrivals) == 4
+-    assert arrivals[-1]["online_features"]["traffic"]["total_packet_count"] == 4
+-    assert len(rejected_hmac) == 2
+-    assert len(pre_auth_drops) == 2
+-    assert snapshot["pre_auth_drop_count"] == 2
+-    assert snapshot["hmac_rejected_count"] == 2
+-    assert snapshot["buckets"]["receiver_global"]["tokens"] < 1.0
+-    assert snapshot["buckets"]["ingress"][0]["tokens"] < 1.0
+-    assert runtime.rules[1]._flood_defense._pre_auth_reservations == {}
+-    assert runtime.nodes[1].drop_count == 4
+-    assert not runtime.nodes[1].rx_queue
+-    assert not runtime.nodes[1].rate_limited_peer_ids
+-    dos_rate_limit = next(
+-        event
+-        for event in runtime.events
+-        if event["event_type"] == "DEFENSE_RESULT"
+-        and event["extensions"].get("defense_result", {}).get("request", {}).get(
+-            "action"
+-        )
+-        == "RATE_LIMIT"
+-        and event["extensions"]["defense_result"]["request"]["reason"] == "DOS"
+-    )
+-    assert dos_rate_limit["extensions"]["defense_result"]["executed"] is True
+-    assert (
+-        dos_rate_limit["extensions"]["defense_result"]["outcome"]["scope"]
+-        == "RECEIVER_FLOOD_GUARD"
+-    )
+-    for event in pre_auth_drops:
+-        admission = event["extensions"]["rate_limit_admission"]
+-        assert set(admission) == {
+-            "stage",
+-            "allowed",
+-            "reason",
+-            "bucket_scope",
+-            "tokens_remaining",
+-            "evidence_event_id",
+-        }
+-        assert admission["allowed"] is False
+-        assert admission["reason"] == "token_bucket_exhausted"
+-        assert admission["bucket_scope"] in {"receiver_global", "ingress"}
+-        assert admission["evidence_event_id"]
+-
+-
+-def test_authenticated_source_flood_refunds_pre_auth_then_post_auth_limits():
+-    runtime = PlatformRuntime(_config(), run_id="layered-authenticated-post-auth")
+-    runtime.schedule_attack(_flood(2))
+-
+-    runtime.run_to_completion()
+-
+-    snapshot = runtime.rules[1].flood_defense_snapshot(runtime.context.clock.now_s)
+-    pre_auth_drops = _rate_limit_events(runtime, "PRE_AUTH_RATE_LIMIT")
+-    post_auth_drops = _rate_limit_events(runtime, "POST_AUTH_RATE_LIMIT")
+-    passed_hmac = [
+-        event
+-        for event in _auth_events(runtime)
+-        if event["online_features"]["security_state"]["application_hmac_result"]
+-        == "PASS"
+-    ]
+-
+-    assert pre_auth_drops == []
+-    assert len(post_auth_drops) == 2
+-    assert snapshot["pre_auth_drop_count"] == 0
+-    assert snapshot["post_auth_drop_count"] == 2
+-    assert snapshot["buckets"]["receiver_global"]["tokens"] == 2.0
+-    assert snapshot["buckets"]["ingress"] == []
+-    assert len(passed_hmac) == 2
+-    assert len(runtime.nodes[1].delivered_messages) == 2
+-    assert not runtime.nodes[1].rate_limited_peer_ids
+-
+-
+-def test_distributed_external_flood_cannot_bypass_receiver_global_bucket():
+-    runtime = PlatformRuntime(_config(), run_id="layered-distributed-global")
+-    runtime.schedule_attack(_flood(-1, attack_id="external-a"))
+-    runtime.schedule_attack(_flood(-2, attack_id="external-b"))
+-
+-    runtime.run_to_completion()
+-
+-    snapshot = runtime.rules[1].flood_defense_snapshot(runtime.context.clock.now_s)
+-    pre_auth_drops = _rate_limit_events(runtime, "PRE_AUTH_RATE_LIMIT")
+-
+-    assert snapshot["total_arrival_count"] == 8
+-    assert snapshot["pre_auth_drop_count"] == 6
+-    assert len(pre_auth_drops) == 6
+-    assert any(
+-        event["extensions"]["rate_limit_admission"]["bucket_scope"]
+-        == "receiver_global"
+-        for event in pre_auth_drops
+-    )
+-    assert {bucket["link_sender_id"] for bucket in snapshot["buckets"]["ingress"]} == {-1}
+-    assert len(
+-        [
+-            event
+-            for event in _auth_events(runtime)
+-            if event["online_features"]["security_state"][
+-                "application_hmac_result"
+-            ]
+-            == "UNKNOWN_DEVICE"
+-        ]
+-    ) == 2
+-
+-
+-def test_rotating_invalid_hmac_flood_bounds_controller_metadata():
+-    runtime = PlatformRuntime(_config(capacity=3.0), run_id="layered-rotating-invalid")
+-    for index in range(1, 21):
+-        runtime.schedule_attack(_flood(-index, attack_id=f"rotating-{index}"))
+-
+-    runtime.run_to_completion()
+-
+-    snapshot = runtime.rules[1].flood_defense_snapshot(runtime.context.clock.now_s)
+-    rejected_hmac = [
+-        event
+-        for event in _auth_events(runtime)
+-        if event["online_features"]["security_state"]["application_hmac_result"]
+-        == "UNKNOWN_DEVICE"
+-    ]
+-    controller = runtime.rules[1]._flood_defense
+-
+-    assert snapshot["total_arrival_count"] == 80
+-    assert snapshot["pre_auth_drop_count"] == 77
+-    assert snapshot["hmac_rejected_count"] == len(rejected_hmac) == 3
+-    assert controller._pre_auth_reservations == {}
+-    assert {bucket["link_sender_id"] for bucket in snapshot["buckets"]["ingress"]} == {-1}
+-    assert snapshot["buckets"]["receiver_global"]["tokens"] < 1.0
+-    assert snapshot["buckets"]["ingress"][0]["tokens"] < 1.0
+-
+-
+-def test_disabled_detector_bypasses_admission_and_preserves_hmac_rejection():
+-    runtime = PlatformRuntime(
+-        _config(flooding_detection_enabled=False, capacity=1.0),
+-        run_id="layered-disabled",
+-    )
+-    runtime.schedule_attack(_flood(-1))
+-
+-    runtime.run_to_completion()
+-
+-    snapshot = runtime.rules[1].flood_defense_snapshot(runtime.context.clock.now_s)
+-    rejected_hmac = [
+-        event
+-        for event in _auth_events(runtime)
+-        if event["online_features"]["security_state"]["application_hmac_result"]
+-        == "UNKNOWN_DEVICE"
+-    ]
+-
+-    assert _rate_limit_events(runtime) == []
+-    assert snapshot["state"] == "NORMAL"
+-    assert snapshot["pre_auth_drop_count"] == 0
+-    assert snapshot["post_auth_drop_count"] == 0
+-    assert snapshot["hmac_rejected_count"] == 4
+-    assert len(rejected_hmac) == 4
+-    assert runtime.nodes[1].drop_count == 4
+-
+-
+-def test_manual_non_dos_rate_limit_keeps_legacy_persistent_peer_behavior():
+-    runtime = PlatformRuntime(_config(), run_id="layered-manual-rate-limit")
+-    request = DefenseRequest(
+-        request_id="manual-rate-limit",
+-        action=DefenseAction.RATE_LIMIT,
+-        requester_node_id=1,
+-        target_node_id=1,
+-        peer_id=2,
+-        requested_time_s=0.0,
+-        reason="MANUAL_OPERATOR",
+-    )
+-
+-    result = runtime.defense.execute(request, runtime.nodes[1], 0.0)
+-
+-    assert result.executed is True
+-    assert result.failure_reason is None
+-    assert runtime.nodes[1].rate_limited_peer_ids == {2}
+-
+-
+-@pytest.mark.parametrize("reason", ["DOS", "dos", "DoS"])
+-def test_direct_dos_rate_limit_is_nonpersistent_without_scope(reason: str):
+-    runtime = PlatformRuntime(_config(), run_id=f"layered-direct-{reason}")
+-    request = DefenseRequest(
+-        request_id=f"direct-{reason}",
+-        action=DefenseAction.RATE_LIMIT,
+-        requester_node_id=1,
+-        target_node_id=1,
+-        peer_id=2,
+-        requested_time_s=0.0,
+-        reason=reason,
+-    )
+-
+-    result = runtime.defense.execute(request, runtime.nodes[1], 0.0)
+-
+-    assert result.executed is True
+-    assert result.failure_reason is None
+-    assert runtime.nodes[1].rate_limited_peer_ids == set()
+-
+-
+-def test_runtime_passes_all_dos_configuration_to_initial_and_external_engines():
+-    config = _config(capacity=3.0)
+-    config.flooding_severe_rate_multiplier = 2.5
+-    config.flooding_sustained_overload_s = 0.75
+-    config.flooding_recovery_rate_multiplier = 0.25
+-    config.flooding_recovery_hold_s = 4.0
+-    config.flooding_token_refill_rate_pps = 1.25
+-    runtime = PlatformRuntime(config, run_id="layered-config-propagation")
+-    runtime._external_node(-7)
+-
+-    for node_id in (1, -7):
+-        controller = runtime.rules[node_id]._flood_defense
+-        assert controller.severe_multiplier == 2.5
+-        assert controller.sustained_overload_s == 0.75
+-        assert controller.recovery_multiplier == 0.25
+-        assert controller.recovery_hold_s == 4.0
+-        assert controller.token_refill_rate_pps == 1.25
+-        assert controller.token_bucket_capacity == 3.0
+diff --git a/v8_platform/tests/integration/test_dos_recovery_and_observation.py b/v8_platform/tests/integration/test_dos_recovery_and_observation.py
+deleted file mode 100644
+index 2190b2b..0000000
+--- a/v8_platform/tests/integration/test_dos_recovery_and_observation.py
++++ /dev/null
+@@ -1,355 +0,0 @@
+-from __future__ import annotations
+-
+-from swarm_sim import AttackPlan, PlatformRuntime, RunConfig
+-from swarm_sim.security import DefenseAction, DefenseRequest, DeterministicRuleEngine
+-
+-
+-def _config(**overrides) -> RunConfig:
+-    values = dict(
+-        seed=42,
+-        duration_s=4.0,
+-        step_s=0.2,
+-        auto_traffic=False,
+-        queue_capacity=128,
+-        tx_service_per_step=64,
+-        rx_service_per_step=64,
+-        traffic_statistics_window_s=1.0,
+-        flooding_packet_rate_threshold_pps=1.0,
+-        flooding_severe_rate_multiplier=1.0,
+-        flooding_recovery_rate_multiplier=0.5,
+-        flooding_recovery_hold_s=0.4,
+-        flooding_token_refill_rate_pps=0.01,
+-        flooding_token_bucket_capacity=1.0,
+-    )
+-    values.update(overrides)
+-    return RunConfig(**values)
+-
+-
+-def _attack() -> AttackPlan:
+-    return AttackPlan(
+-        attack_family="DOS",
+-        attack_subtype="FLOODING",
+-        scheduled_start_s=0.0,
+-        impact_start_s=0.0,
+-        end_s=0.4,
+-        attacker_node_id=-1,
+-        target_node_ids=[1],
+-        intensity={"value": 20.0, "unit": "pps"},
+-        parameters={"packet_type": "STATUS"},
+-    )
+-
+-
+-def _transitions(runtime: PlatformRuntime, node_id: int = 1):
+-    return [
+-        event
+-        for event in runtime.events
+-        if event["event_type"] == "NODE_STATE"
+-        and event["observer_node_id"] == node_id
+-        and "flood_defense_transition" in event["extensions"]
+-    ]
+-
+-
+-def _flood_internal_state(engine: DeterministicRuleEngine) -> dict[str, object]:
+-    controller = engine._flood_defense
+-
+-    def bucket_state(bucket):
+-        return None if bucket is None else (bucket._tokens, bucket._last_time_s)
+-
+-    return {
+-        "state": controller._state,
+-        "previous_state": controller._previous_state,
+-        "state_entered_at_s": controller._state_entered_at_s,
+-        "overload_started_at_s": controller._overload_started_at_s,
+-        "recovery_started_at_s": controller._recovery_started_at_s,
+-        "limiting_started_at_s": controller._limiting_started_at_s,
+-        "recovered_at_s": controller._recovered_at_s,
+-        "last_time_s": controller._last_time_s,
+-        "arrivals": tuple(controller._arrivals),
+-        "observed_state": engine._observed_flood_state,
+-        "receiver_global": bucket_state(controller._receiver_global_bucket),
+-        "ingress": tuple(
+-            (key, bucket_state(bucket))
+-            for key, bucket in sorted(controller._ingress_buckets.items())
+-        ),
+-        "authenticated_devices": tuple(
+-            (key, bucket_state(bucket))
+-            for key, bucket in sorted(controller._authenticated_device_buckets.items())
+-        ),
+-    }
+-
+-
+-def test_attack_end_recovers_without_packets_and_emits_each_transition_once():
+-    runtime = PlatformRuntime(_config(), run_id="recovery-no-packets")
+-    runtime.schedule_attack(_attack())
+-
+-    runtime.run_to_completion()
+-
+-    snapshot = runtime.rules[1].flood_defense_snapshot(runtime.context.clock.now_s)
+-    transitions = _transitions(runtime)
+-    changes = [event["extensions"]["flood_defense_transition"] for event in transitions]
+-    assert snapshot["state"] == "NORMAL"
+-    assert snapshot["limiting_started_at_s"] is not None
+-    assert snapshot["recovered_at_s"] is not None
+-    assert all(
+-        event["sim_time_s"] < transitions[1]["sim_time_s"]
+-        for event in runtime.events
+-        if event["event_type"] == "RX_SUCCESS" and event["observer_node_id"] == 1
+-    )
+-    assert [(item["from_state"], item["to_state"]) for item in changes] == [
+-        ("NORMAL", "LIMITING"),
+-        ("LIMITING", "RECOVERING"),
+-        ("RECOVERING", "NORMAL"),
+-    ]
+-    assert all(set(item) == {
+-        "from_state", "to_state", "packet_rate_pps", "rate_limit_active"
+-    } for item in changes)
+-    assert [item["rate_limit_active"] for item in changes] == [True, False, False]
+-    assert all("runtime_attack_id" not in item and "attack_id" not in item for item in changes)
+-    assert snapshot["buckets"] == {
+-        "receiver_global": None,
+-        "ingress": [],
+-        "authenticated_devices": [],
+-    }
+-    dos_models = [
+-        event for event in runtime.events
+-        if event["event_type"] == "MODEL_RESULT"
+-        and event["observer_node_id"] == 1
+-        and event["extensions"].get("model_result", {}).get("predicted_label") == "DOS"
+-    ]
+-    dos_actions = [
+-        event for event in runtime.events
+-        if event["event_type"] == "DEFENSE_RESULT"
+-        and event["observer_node_id"] == 1
+-        and event["extensions"].get("defense_result", {}).get("request", {}).get("reason") == "DOS"
+-    ]
+-    assert len(dos_models) == 1
+-    assert len(dos_actions) == 1
+-
+-
+-def test_tick_driven_alert_and_limiting_keep_rule_detection_and_action():
+-    runtime = PlatformRuntime(
+-        _config(
+-            duration_s=0.8,
+-            flooding_packet_rate_threshold_pps=8.0,
+-            flooding_severe_rate_multiplier=2.0,
+-            flooding_sustained_overload_s=0.5,
+-        ),
+-        run_id="tick-transitions",
+-    )
+-    for _ in range(9):
+-        runtime.rules[1]._flood_defense.record_arrival(0.0)
+-
+-    runtime.run_to_completion()
+-
+-    transitions = _transitions(runtime)
+-    changes = [event["extensions"]["flood_defense_transition"] for event in transitions]
+-    assert [(item["from_state"], item["to_state"]) for item in changes[:2]] == [
+-        ("NORMAL", "ALERT"),
+-        ("ALERT", "LIMITING"),
+-    ]
+-    actions = [
+-        event["extensions"]["defense_result"]["request"]["action"]
+-        for event in runtime.events
+-        if event["event_type"] == "DEFENSE_RESULT"
+-        and event["extensions"].get("defense_result", {}).get("request", {}).get("reason") == "DOS"
+-    ]
+-    assert actions == ["INCREASE_MONITORING", "RATE_LIMIT"]
+-    models = [
+-        event for event in runtime.events
+-        if event["event_type"] == "MODEL_RESULT"
+-        and event["observer_node_id"] == 1
+-        and event["extensions"].get("source") == "DETERMINISTIC_RULE"
+-        and event["extensions"]["model_result"]["predicted_label"] == "DOS"
+-    ]
+-    assert [event["extensions"]["model_result"]["evidence_event_ids"] for event in models] == [
+-        [transitions[0]["event_id"]],
+-        [transitions[1]["event_id"]],
+-    ]
+-
+-
+-def test_each_existing_receiver_advances_once_before_attack_injection(monkeypatch):
+-    runtime = PlatformRuntime(_config(duration_s=0.4), run_id="tick-order")
+-    runtime.schedule_attack(_attack())
+-    initial_node_ids = set(runtime.rules)
+-    calls = []
+-    for node_id, engine in runtime.rules.items():
+-        original = engine.advance_flood_defense
+-
+-        def counted(now_s, *, receiver_id=node_id, delegate=original, rule=engine):
+-            calls.append((receiver_id, now_s, rule._flood_defense._total_arrival_count))
+-            return delegate(now_s)
+-
+-        monkeypatch.setattr(engine, "advance_flood_defense", counted)
+-
+-    runtime.start()
+-    runtime.step()
+-
+-    assert {node_id for node_id, _, _ in calls} == initial_node_ids
+-    assert len(calls) == len(initial_node_ids)
+-    assert all(now_s == 0.2 for _, now_s, _ in calls)
+-    assert all(arrivals == 0 for _, _, arrivals in calls)
+-    assert runtime.rules[1].flood_defense_snapshot(0.2)["total_arrival_count"] > 0
+-
+-
+-def test_late_external_node_is_initialized_once_on_its_creation_tick(monkeypatch):
+-    runtime = PlatformRuntime(_config(duration_s=0.4), run_id="late-external-init")
+-    runtime.schedule_attack(_attack())
+-    initial_engines = dict(runtime.rules)
+-    calls = []
+-    original = DeterministicRuleEngine.advance_flood_defense
+-
+-    def counted(self, now_s):
+-        calls.append((self, now_s))
+-        return original(self, now_s)
+-
+-    monkeypatch.setattr(DeterministicRuleEngine, "advance_flood_defense", counted)
+-
+-    runtime.start()
+-    runtime.step()
+-
+-    external_engine = runtime.rules[-1]
+-    assert all(calls.count((engine, 0.2)) == 1 for engine in initial_engines.values())
+-    assert calls.count((external_engine, 0.2)) == 1
+-    assert external_engine._flood_defense._last_time_s == 0.2
+-    assert _transitions(runtime, -1) == []
+-
+-    call_count = len(calls)
+-    assert runtime._external_node(-1) is runtime.nodes[-1]
+-    assert len(calls) == call_count
+-
+-
+-def test_read_apis_do_not_consume_recovery_transition_evidence():
+-    runtime = PlatformRuntime(
+-        _config(
+-            duration_s=2.0,
+-            flooding_packet_rate_threshold_pps=8.0,
+-            flooding_severe_rate_multiplier=1.5,
+-        ),
+-        run_id="observational-recovery-boundary",
+-    )
+-    engine = runtime.rules[1]
+-    for _ in range(12):
+-        engine.record_arrival(0.0)
+-    assert engine.admit_flood_pre_auth(0.0, 2, "link-2", "held").allowed
+-    assert engine.admit_flood_post_auth(0.0, 2).allowed
+-    runtime.start()
+-    runtime.context.clock.advance_to(1.01)
+-    before = _flood_internal_state(engine)
+-
+-    snapshot = engine.flood_defense_snapshot(runtime.context.clock.now_s)
+-    observation = runtime.observation(1)["defense_resource"]
+-    rl_observation = runtime.rl_observation(1)["defense_resource"]
+-
+-    assert snapshot["state"] == "LIMITING"
+-    assert snapshot["arrival_count"] == 12
+-    assert snapshot["buckets"]["receiver_global"]["tokens"] == 0.0
+-    assert observation["dos_defense_state"] == "LIMITING"
+-    assert rl_observation["dos_defense_state"] == "LIMITING"
+-    assert _flood_internal_state(engine) == before
+-    assert _transitions(runtime) == []
+-
+-    runtime.step()
+-
+-    transitions = _transitions(runtime)
+-    assert len(transitions) == 1
+-    assert transitions[0]["extensions"]["flood_defense_transition"] == {
+-        "from_state": "LIMITING",
+-        "to_state": "RECOVERING",
+-        "packet_rate_pps": 0.0,
+-        "rate_limit_active": False,
+-    }
+-    assert engine._observed_flood_state == "RECOVERING"
+-
+-
+-def test_observations_expose_flat_local_controller_values_and_legacy_limit():
+-    runtime = PlatformRuntime(
+-        _config(flooding_packet_rate_threshold_pps=8.0, flooding_severe_rate_multiplier=1.5),
+-        run_id="recovery-observation",
+-    )
+-    controller = runtime.rules[1]._flood_defense
+-    for _ in range(12):
+-        controller.record_arrival(0.0)
+-    assert controller.admit_pre_auth(0.0, 2, "link-2", "held").allowed
+-    assert not controller.admit_pre_auth(0.0, 3, "link-3", "denied").allowed
+-    controller.record_hmac_rejection()
+-    for _ in range(2):
+-        controller.admit_post_auth(0.0, 2)
+-
+-    expected = {
+-        "dos_defense_state": "LIMITING",
+-        "packet_rate_pps": 12.0,
+-        "alert_threshold_pps": 8.0,
+-        "severe_threshold_pps": 12.0,
+-        "recovery_threshold_pps": 4.0,
+-        "rate_limit_active": True,
+-        "global_bucket_tokens": 0.0,
+-        "pre_auth_limited_count": 1,
+-        "post_auth_limited_count": 1,
+-        "hmac_rejected_count": 1,
+-        "limiting_started_at_s": 0.0,
+-        "recovered_at_s": None,
+-    }
+-    for observed in (runtime.observation(1), runtime.rl_observation(1)):
+-        assert {key: observed["defense_resource"][key] for key in expected} == expected
+-    assert runtime.rl_observation(1)["defense_resource"]["rate_limit_state"] is True
+-
+-    controller.advance(1.01)
+-    controller.advance(1.41)
+-    runtime.context.clock.advance_to(1.41)
+-    request = DefenseRequest(
+-        request_id="manual-persistent",
+-        action=DefenseAction.RATE_LIMIT,
+-        requester_node_id=1,
+-        target_node_id=1,
+-        peer_id=9,
+-        requested_time_s=0.0,
+-        reason="MANUAL_OPERATOR",
+-    )
+-    runtime.defense.execute(request, runtime.nodes[1], 0.0)
+-    after = runtime.rl_observation(1)["defense_resource"]
+-    assert after["dos_defense_state"] == "NORMAL"
+-    assert after["global_bucket_tokens"] is None
+-    assert after["rate_limit_active"] is False
+-    assert after["rate_limit_state"] is True
+-    assert after["active_actions"]["rate_limited_peer_ids"] == [9]
+-
+-
+-def test_valid_low_rate_frame_is_delivered_after_recovery():
+-    runtime = PlatformRuntime(_config(), run_id="recovery-delivery")
+-    runtime.schedule_attack(_attack())
+-    runtime.start()
+-    while runtime.rules[1].flood_defense_snapshot(runtime.context.clock.now_s)["state"] != "NORMAL" or runtime.context.clock.now_s < 0.6:
+-        runtime.step()
+-    assert runtime.rules[1].flood_defense_snapshot(runtime.context.clock.now_s)["recovered_at_s"] is not None
+-
+-    message_id = runtime.queue_message(
+-        2, 1, "STATUS", {"status_code": 1, "value": 9}, encrypt=False
+-    )
+-    runtime.run_to_completion()
+-
+-    assert message_id in [message.message_id for message in runtime.nodes[1].delivered_messages]
+-
+-
+-def test_runtime_reset_recreates_normal_empty_controller_state():
+-    runtime = PlatformRuntime(_config(), run_id="recovery-reset")
+-    runtime.schedule_attack(_attack())
+-    runtime.run_to_completion()
+-    assert runtime.rules[1].flood_defense_snapshot(runtime.context.clock.now_s)["total_arrival_count"] > 0
+-
+-    runtime.reset()
+-
+-    snapshot = runtime.rules[1].flood_defense_snapshot(0.0)
+-    assert snapshot["state"] == "NORMAL"
+-    assert snapshot["total_arrival_count"] == 0
+-    assert snapshot["pre_auth_drop_count"] == 0
+-    assert snapshot["post_auth_drop_count"] == 0
+-    assert snapshot["hmac_rejected_count"] == 0
+-    assert snapshot["limiting_started_at_s"] is None
+-    assert snapshot["recovered_at_s"] is None
+-    assert snapshot["buckets"] == {
+-        "receiver_global": None,
+-        "ingress": [],
+-        "authenticated_devices": [],
+-    }
+-    assert runtime.rules[1]._flood_defense._pre_auth_reservations == {}
+-    assert runtime.observation(1)["defense_resource"]["dos_defense_state"] == "NORMAL"
+diff --git a/v8_platform/tests/test_flood_defense.py b/v8_platform/tests/test_flood_defense.py
+deleted file mode 100644
+index eefb8bc..0000000
+--- a/v8_platform/tests/test_flood_defense.py
++++ /dev/null
+@@ -1,727 +0,0 @@
+-from __future__ import annotations
+-
+-import json
+-
+-import pytest
+-
+-from swarm_sim.flood_defense import (
+-    FloodDefenseController,
+-    FloodDefenseState,
+-    TokenBucket,
+-)
+-from swarm_sim.security import DefenseAction, DeterministicRuleEngine
+-
+-
+-def _controller(*, enabled: bool = True) -> FloodDefenseController:
+-    return FloodDefenseController(
+-        window_s=1.0,
+-        alert_threshold_pps=8.0,
+-        severe_multiplier=1.5,
+-        sustained_overload_s=0.5,
+-        recovery_multiplier=0.7,
+-        recovery_hold_s=2.0,
+-        token_refill_rate_pps=8.0,
+-        token_bucket_capacity=12.0,
+-        enabled=enabled,
+-    )
+-
+-
+-def _record(controller: FloodDefenseController, count: int, now_s: float) -> dict[str, object]:
+-    snapshot: dict[str, object] = {}
+-    for _ in range(count):
+-        snapshot = controller.record_arrival(now_s)
+-    return snapshot
+-
+-
+-def test_rate_threshold_transitions_from_normal_to_alert():
+-    controller = _controller()
+-
+-    assert _record(controller, 7, 0.0)["state"] == FloodDefenseState.NORMAL.value
+-    snapshot = controller.record_arrival(0.0)
+-
+-    assert snapshot["rate_pps"] == 8.0
+-    assert snapshot["state"] == FloodDefenseState.ALERT.value
+-    assert snapshot["previous_state"] == FloodDefenseState.NORMAL.value
+-    assert snapshot["state_entered_at_s"] == 0.0
+-
+-
+-def test_severe_rate_can_jump_directly_from_normal_to_limiting():
+-    controller = FloodDefenseController(
+-        window_s=0.05,
+-        alert_threshold_pps=8.0,
+-        severe_multiplier=1.5,
+-        sustained_overload_s=0.5,
+-        recovery_multiplier=0.7,
+-        recovery_hold_s=2.0,
+-        token_refill_rate_pps=8.0,
+-        token_bucket_capacity=12.0,
+-        enabled=True,
+-    )
+-
+-    snapshot = controller.record_arrival(0.0)
+-
+-    assert snapshot["rate_pps"] == 20.0
+-    assert snapshot["state"] == FloodDefenseState.LIMITING.value
+-    assert snapshot["previous_state"] == FloodDefenseState.NORMAL.value
+-
+-
+-def test_exact_severe_threshold_enters_limiting():
+-    controller = _controller()
+-
+-    snapshot = _record(controller, 12, 0.0)
+-
+-    assert snapshot["rate_pps"] == 12.0
+-    assert snapshot["state"] == FloodDefenseState.LIMITING.value
+-
+-
+-def test_sustained_overload_transitions_from_alert_to_limiting():
+-    controller = _controller()
+-    _record(controller, 8, 0.0)
+-    controller.record_arrival(0.1)
+-
+-    before_hold = controller.advance(0.599)
+-    after_hold = controller.advance(0.6)
+-
+-    assert before_hold["state"] == FloodDefenseState.ALERT.value
+-    assert after_hold["state"] == FloodDefenseState.LIMITING.value
+-    assert after_hold["previous_state"] == FloodDefenseState.ALERT.value
+-
+-
+-def test_expiry_to_alert_threshold_restarts_overload_before_new_arrival():
+-    controller = _controller()
+-    controller.record_arrival(0.0)
+-    _record(controller, 8, 0.4)
+-
+-    snapshot = controller.record_arrival(1.0001)
+-
+-    assert snapshot["rate_pps"] == 9.0
+-    assert snapshot["state"] == FloodDefenseState.ALERT.value
+-    assert snapshot["overload_started_at_s"] == 1.0001
+-
+-
+-def test_alert_returns_to_normal_when_rate_drops_below_alert_threshold():
+-    controller = _controller()
+-    _record(controller, 8, 0.0)
+-
+-    snapshot = controller.advance(1.01)
+-
+-    assert snapshot["state"] == FloodDefenseState.NORMAL.value
+-    assert snapshot["previous_state"] == FloodDefenseState.ALERT.value
+-
+-
+-def test_limiting_enters_recovery_below_recovery_rate():
+-    controller = _controller()
+-    _record(controller, 12, 0.0)
+-
+-    snapshot = controller.advance(1.01)
+-
+-    assert snapshot["rate_pps"] == 0.0
+-    assert snapshot["recovery_threshold_pps"] == pytest.approx(5.6)
+-    assert snapshot["state"] == FloodDefenseState.RECOVERING.value
+-    assert snapshot["previous_state"] == FloodDefenseState.LIMITING.value
+-
+-
+-def test_exact_recovery_threshold_remains_limiting():
+-    controller = FloodDefenseController(
+-        window_s=2.5,
+-        alert_threshold_pps=8.0,
+-        severe_multiplier=1.5,
+-        sustained_overload_s=0.5,
+-        recovery_multiplier=0.7,
+-        recovery_hold_s=2.0,
+-        token_refill_rate_pps=8.0,
+-        token_bucket_capacity=12.0,
+-        enabled=True,
+-    )
+-    _record(controller, 16, 0.0)
+-    _record(controller, 14, 0.1)
+-
+-    snapshot = controller.advance(2.5001)
+-
+-    assert snapshot["rate_pps"] == pytest.approx(5.6)
+-    assert snapshot["state"] == FloodDefenseState.LIMITING.value
+-    assert snapshot["recovery_started_at_s"] is None
+-
+-
+-def test_advance_completes_recovery_without_a_new_arrival():
+-    controller = _controller()
+-    _record(controller, 12, 0.0)
+-    controller.advance(1.01)
+-
+-    before_hold = controller.advance(3.009)
+-    after_hold = controller.advance(3.01)
+-
+-    assert before_hold["state"] == FloodDefenseState.RECOVERING.value
+-    assert after_hold["state"] == FloodDefenseState.NORMAL.value
+-    assert after_hold["previous_state"] == FloodDefenseState.RECOVERING.value
+-
+-
+-def test_recovery_records_episode_timestamps_and_clears_temporary_admission_state():
+-    controller = _controller()
+-    _record(controller, 12, 0.0)
+-    assert controller.admit_pre_auth(0.0, 7, "link-7", "outstanding").allowed
+-    assert controller.admit_post_auth(0.0, 7).allowed
+-
+-    recovering = controller.advance(1.01)
+-    recovered = controller.advance(3.01)
+-
+-    assert recovering["limiting_started_at_s"] == 0.0
+-    assert recovering["recovered_at_s"] is None
+-    assert recovered["limiting_started_at_s"] == 0.0
+-    assert recovered["recovered_at_s"] == 3.01
+-    assert recovered["buckets"] == {
+-        "receiver_global": None,
+-        "ingress": [],
+-        "authenticated_devices": [],
+-    }
+-    assert controller._pre_auth_reservations == {}
+-    _record(controller, 12, 3.02)
+-    assert controller.admit_pre_auth(3.02, 7, "link-7", "outstanding").allowed
+-    assert controller.snapshot(3.02)["buckets"]["receiver_global"]["tokens"] == 11.0
+-
+-
+-def test_reset_clears_flood_episode_timestamps():
+-    controller = _controller()
+-    _record(controller, 12, 0.0)
+-    controller.advance(1.01)
+-    controller.advance(3.01)
+-
+-    controller.reset()
+-
+-    snapshot = controller.snapshot(0.0)
+-    assert snapshot["limiting_started_at_s"] is None
+-    assert snapshot["recovered_at_s"] is None
+-
+-
+-def test_recovery_requires_continuously_low_rate():
+-    controller = _controller()
+-    _record(controller, 12, 0.0)
+-    controller.advance(1.01)
+-    controller.advance(2.0)
+-    _record(controller, 6, 2.0)
+-    controller.advance(2.01)
+-    controller.advance(3.0)
+-
+-    snapshot = controller.advance(4.01)
+-
+-    assert snapshot["state"] == FloodDefenseState.RECOVERING.value
+-
+-
+-def test_recovery_returns_to_limiting_at_alarm_threshold():
+-    controller = _controller()
+-    _record(controller, 12, 0.0)
+-    controller.advance(1.01)
+-
+-    snapshot = _record(controller, 8, 1.1)
+-
+-    assert snapshot["state"] == FloodDefenseState.LIMITING.value
+-    assert snapshot["previous_state"] == FloodDefenseState.RECOVERING.value
+-
+-
+-def test_sliding_window_includes_arrivals_at_cutoff_boundary():
+-    controller = _controller()
+-    _record(controller, 8, 0.0)
+-
+-    at_boundary = controller.advance(1.0)
+-    past_boundary = controller.advance(1.000001)
+-
+-    assert at_boundary["rate_pps"] == 8.0
+-    assert past_boundary["rate_pps"] == 0.0
+-
+-
+-def test_token_bucket_bursts_to_capacity_then_refuses_at_zero():
+-    bucket = TokenBucket(refill_rate_per_s=8.0, capacity=12.0, bucket_scope="test")
+-
+-    decisions = [bucket.admit(0.0) for _ in range(12)]
+-    denied = bucket.admit(0.0)
+-
+-    assert all(decision.allowed for decision in decisions)
+-    assert decisions[-1].tokens_remaining == 0.0
+-    assert denied.allowed is False
+-    assert denied.reason == "token_bucket_exhausted"
+-    assert denied.bucket_scope == "test"
+-    assert denied.tokens_remaining == 0.0
+-
+-
+-def test_token_bucket_refills_at_configured_rate_and_same_time_is_deterministic():
+-    bucket = TokenBucket(refill_rate_per_s=8.0, capacity=12.0)
+-    for _ in range(12):
+-        bucket.admit(4.0)
+-
+-    denied = bucket.admit(4.0)
+-    refilled = bucket.admit(4.125)
+-    unchanged = bucket.admit(4.125)
+-
+-    assert denied.allowed is False
+-    assert refilled.allowed is True
+-    assert refilled.tokens_remaining == 0.0
+-    assert unchanged.allowed is False
+-    assert unchanged.tokens_remaining == 0.0
+-
+-
+-def test_token_bucket_never_refills_above_capacity():
+-    bucket = TokenBucket(refill_rate_per_s=8.0, capacity=12.0)
+-    bucket.admit(0.0)
+-
+-    decision = bucket.admit(100.0)
+-
+-    assert decision.allowed is True
+-    assert decision.tokens_remaining == 11.0
+-
+-
+-def test_pre_auth_admission_is_atomic_when_global_bucket_is_empty():
+-    controller = _controller()
+-    _record(controller, 12, 0.0)
+-    for sender_id in range(12):
+-        assert controller.admit_pre_auth(
+-            0.0, sender_id, f"link-{sender_id}", f"reservation-{sender_id}"
+-        ).allowed
+-
+-    denied = controller.admit_pre_auth(0.0, 99, "link-99", "reservation-99")
+-    snapshot = controller.snapshot(0.0)
+-
+-    assert denied.allowed is False
+-    assert denied.bucket_scope == "receiver_global"
+-    assert all(
+-        bucket["link_sender_id"] != 99
+-        for bucket in snapshot["buckets"]["ingress"]
+-    )
+-    assert (99, "link-99") not in controller._pre_auth_reservations
+-    assert snapshot["pre_auth_drop_count"] == 1
+-
+-
+-def test_pre_auth_admission_is_atomic_when_ingress_bucket_is_empty():
+-    controller = _controller()
+-    _record(controller, 12, 0.0)
+-    assert controller.admit_pre_auth(0.0, 1, "link-1", "reservation-1").allowed
+-    ingress_bucket = controller._ingress_buckets[(1, "link-1")]
+-    for _ in range(11):
+-        assert ingress_bucket.admit(0.0).allowed
+-    global_tokens_before = controller.snapshot(0.0)["buckets"]["receiver_global"][
+-        "tokens"
+-    ]
+-
+-    denied = controller.admit_pre_auth(0.0, 1, "link-1", "reservation-2")
+-    global_tokens_after = controller.snapshot(0.0)["buckets"]["receiver_global"][
+-        "tokens"
+-    ]
+-
+-    assert denied.allowed is False
+-    assert denied.bucket_scope == "ingress"
+-    assert global_tokens_before == 11.0
+-    assert global_tokens_after == global_tokens_before
+-
+-
+-def test_release_pre_auth_refunds_only_the_exact_outstanding_reservation_once():
+-    controller = _controller()
+-    _record(controller, 12, 0.0)
+-
+-    assert controller.admit_pre_auth(0.0, 7, "link-7-1", "rx-event-1").allowed
+-    assert controller.admit_pre_auth(0.0, 7, "link-7-1", "rx-event-2").allowed
+-    reserved = controller.snapshot(0.0)["buckets"]
+-    assert reserved["receiver_global"]["tokens"] == 10.0
+-    assert reserved["ingress"][0]["tokens"] == 10.0
+-
+-    controller.release_pre_auth(0.0, 7, "link-7-1", "rx-event-1")
+-    released = controller.snapshot(0.0)["buckets"]
+-    assert released["receiver_global"]["tokens"] == 11.0
+-    assert released["ingress"][0]["tokens"] == 11.0
+-
+-    controller.release_pre_auth(0.0, 7, "link-7-1", "rx-event-1")
+-    controller.release_pre_auth(0.0, 7, "link-7-1", "unknown-rx-event")
+-    duplicate = controller.snapshot(0.0)["buckets"]
+-    assert duplicate["receiver_global"]["tokens"] == 11.0
+-    assert duplicate["ingress"][0]["tokens"] == 11.0
+-
+-    controller.release_pre_auth(0.0, 7, "link-7-1", "rx-event-2")
+-    complete = controller.snapshot(0.0)["buckets"]
+-    assert complete["receiver_global"]["tokens"] == 12.0
+-    assert complete["ingress"][0]["tokens"] == 12.0
+-
+-
+-def test_finalize_pre_auth_removes_only_the_exact_reservation_without_refund():
+-    controller = _controller()
+-    _record(controller, 12, 0.0)
+-    assert controller.admit_pre_auth(0.0, 7, "link-7", "rx-event-1").allowed
+-    assert controller.admit_pre_auth(0.0, 7, "link-7", "rx-event-2").allowed
+-
+-    controller.finalize_pre_auth(0.0, 7, "link-7", "rx-event-1")
+-    finalized = controller.snapshot(0.0)["buckets"]
+-
+-    assert finalized["receiver_global"]["tokens"] == 10.0
+-    assert finalized["ingress"][0]["tokens"] == 10.0
+-    assert controller._pre_auth_reservations[(7, "link-7")] == {"rx-event-2"}
+-
+-    controller.finalize_pre_auth(0.0, 7, "link-7", "rx-event-1")
+-    controller.finalize_pre_auth(0.0, 7, "link-7", "unknown-rx-event")
+-    assert controller.snapshot(0.0)["buckets"] == finalized
+-
+-    controller.finalize_pre_auth(0.0, 7, "link-7", "rx-event-2")
+-    assert (7, "link-7") not in controller._pre_auth_reservations
+-
+-
+-def test_advance_reclaims_only_full_idle_ingress_buckets():
+-    controller = _controller()
+-    _record(controller, 12, 0.0)
+-    assert controller.admit_pre_auth(0.0, 1, "idle-link", "idle-rx").allowed
+-    controller.finalize_pre_auth(0.0, 1, "idle-link", "idle-rx")
+-    assert controller.admit_pre_auth(0.0, 2, "active-link", "active-rx").allowed
+-
+-    observed = controller.snapshot(2.0)
+-    assert {bucket["link_sender_id"] for bucket in observed["buckets"]["ingress"]} == {
+-        1,
+-        2,
+-    }
+-    assert all(bucket["tokens"] == 11.0 for bucket in observed["buckets"]["ingress"])
+-
+-    advanced = controller.advance(2.0)
+-
+-    assert [bucket["link_sender_id"] for bucket in advanced["buckets"]["ingress"]] == [2]
+-    assert advanced["buckets"]["ingress"][0]["tokens"] == 12.0
+-    assert controller._pre_auth_reservations == {
+-        (2, "active-link"): {"active-rx"}
+-    }
+-
+-
+-def test_post_auth_admission_uses_per_device_bucket_and_counts_drops():
+-    controller = _controller()
+-    _record(controller, 12, 0.0)
+-
+-    for _ in range(12):
+-        assert controller.admit_post_auth(0.0, authenticated_device_id=7).allowed
+-    denied = controller.admit_post_auth(0.0, authenticated_device_id=7)
+-
+-    assert denied.allowed is False
+-    assert denied.bucket_scope == "authenticated_device"
+-    assert controller.snapshot(0.0)["post_auth_drop_count"] == 1
+-    assert controller.admit_post_auth(0.0, authenticated_device_id=8).allowed
+-
+-
+-def test_admission_outside_limiting_does_not_create_or_consume_buckets():
+-    controller = _controller()
+-
+-    pre_auth = controller.admit_pre_auth(0.0, 1, "link-1", "reservation-1")
+-    post_auth = controller.admit_post_auth(0.0, 1)
+-    snapshot = controller.snapshot(0.0)
+-
+-    assert pre_auth.allowed and pre_auth.tokens_remaining is None
+-    assert post_auth.allowed and post_auth.tokens_remaining is None
+-    assert snapshot["buckets"] == {
+-        "receiver_global": None,
+-        "ingress": [],
+-        "authenticated_devices": [],
+-    }
+-
+-
+-def test_disabled_controller_records_statistics_but_stays_normal_and_admits():
+-    controller = _controller(enabled=False)
+-
+-    _record(controller, 20, 0.0)
+-    decision = controller.admit_pre_auth(0.0, 1, "link-1", "reservation-1")
+-    snapshot = controller.snapshot(0.0)
+-
+-    assert snapshot["arrival_count"] == 20
+-    assert snapshot["rate_pps"] == 20.0
+-    assert snapshot["state"] == FloodDefenseState.NORMAL.value
+-    assert decision.allowed is True
+-    assert snapshot["buckets"]["receiver_global"] is None
+-
+-
+-def test_snapshots_are_json_serializable_and_deterministically_ordered():
+-    controller = _controller()
+-    _record(controller, 12, 0.0)
+-    controller.admit_pre_auth(0.0, 2, "z-link", "reservation-z")
+-    controller.admit_pre_auth(0.0, 1, "a-link", "reservation-a")
+-    controller.admit_post_auth(0.0, 9)
+-    controller.admit_post_auth(0.0, 3)
+-
+-    first = controller.snapshot(0.0)
+-    second = controller.snapshot(0.0)
+-
+-    assert json.loads(json.dumps(first)) == first
+-    assert second == first
+-    assert [item["link_sender_id"] for item in first["buckets"]["ingress"]] == [1, 2]
+-    assert [item["device_id"] for item in first["buckets"]["authenticated_devices"]] == [3, 9]
+-
+-
+-def test_snapshot_is_observational_and_advance_refills_every_existing_bucket():
+-    controller = _controller()
+-    _record(controller, 12, 0.0)
+-    for index in range(2):
+-        assert controller.admit_pre_auth(
+-            0.0, 7, "link-7", f"reservation-{index}"
+-        ).allowed
+-        assert controller.admit_post_auth(0.0, 7).allowed
+-
+-    before_arrivals = tuple(controller._arrivals)
+-    before_controller_time = controller._last_time_s
+-    buckets = [
+-        controller._receiver_global_bucket,
+-        *controller._ingress_buckets.values(),
+-        *controller._authenticated_device_buckets.values(),
+-    ]
+-    before_buckets = [(bucket._tokens, bucket._last_time_s) for bucket in buckets]
+-
+-    observed = controller.snapshot(0.125)
+-
+-    assert observed["state"] == FloodDefenseState.LIMITING.value
+-    assert observed["arrival_count"] == 12
+-    assert tuple(controller._arrivals) == before_arrivals
+-    assert controller._last_time_s == before_controller_time
+-    assert [(bucket._tokens, bucket._last_time_s) for bucket in buckets] == before_buckets
+-
+-    advanced = controller.advance(0.125)
+-
+-    assert advanced["state"] == FloodDefenseState.LIMITING.value
+-    assert [bucket._tokens for bucket in buckets] == [11.0, 11.0, 11.0]
+-    assert [bucket._last_time_s for bucket in buckets] == [0.125, 0.125, 0.125]
+-
+-
+-def _limiting_engine_with_admission_state() -> DeterministicRuleEngine:
+-    engine = DeterministicRuleEngine()
+-    for _ in range(12):
+-        engine.record_arrival(0.0)
+-    assert engine.admit_flood_pre_auth(
+-        0.0, 7, "link-7", "held-reservation"
+-    ).allowed
+-    assert engine.admit_flood_post_auth(0.0, 7).allowed
+-    return engine
+-
+-
+-def _perform_delayed_flood_operation(
+-    engine: DeterministicRuleEngine, operation: str
+-) -> None:
+-    if operation == "pre":
+-        assert engine.admit_flood_pre_auth(
+-            1.01, 7, "link-7", "delayed-reservation"
+-        ).allowed
+-    elif operation == "post":
+-        assert engine.admit_flood_post_auth(1.01, 7).allowed
+-    else:
+-        engine.release_flood_pre_auth(
+-            1.01, 7, "link-7", "held-reservation"
+-        )
+-
+-
+-@pytest.mark.parametrize("operation", ["pre", "post", "release"])
+-def test_delayed_admission_and_refund_leave_recovery_for_explicit_advance(
+-    operation: str,
+-):
+-    engine = _limiting_engine_with_admission_state()
+-    controller = engine._flood_defense
+-    arrivals = tuple(controller._arrivals)
+-
+-    _perform_delayed_flood_operation(engine, operation)
+-
+-    assert controller._state is FloodDefenseState.LIMITING
+-    assert controller._recovery_started_at_s is None
+-    assert tuple(controller._arrivals) == arrivals
+-    assert controller._last_time_s == 1.01
+-    assert engine._observed_flood_state == FloodDefenseState.LIMITING.value
+-
+-    detection, transition = engine.advance_flood_defense(1.01)
+-    repeated_detection, repeated = engine.advance_flood_defense(1.01)
+-
+-    assert detection is None
+-    assert transition["transitioned"] is True
+-    assert transition["transition_from"] == FloodDefenseState.LIMITING.value
+-    assert transition["transition_to"] == FloodDefenseState.RECOVERING.value
+-    assert repeated_detection is None
+-    assert repeated["transitioned"] is False
+-
+-
+-@pytest.mark.parametrize("operation", ["pre", "post", "release"])
+-def test_delayed_admission_and_refund_leave_one_transition_for_record_arrival(
+-    operation: str,
+-):
+-    engine = _limiting_engine_with_admission_state()
+-    controller = engine._flood_defense
+-
+-    _perform_delayed_flood_operation(engine, operation)
+-
+-    changes = []
+-    for _ in range(2):
+-        previous = engine.flood_defense_snapshot(1.01)["state"]
+-        detection, statistics = engine.record_arrival(1.01)
+-        current = statistics["dos_defense_state"]
+-        if current != previous:
+-            changes.append((previous, current))
+-        assert detection is None
+-
+-    assert changes == [
+-        (FloodDefenseState.LIMITING.value, FloodDefenseState.RECOVERING.value)
+-    ]
+-    assert controller._state is FloodDefenseState.RECOVERING
+-    assert engine._observed_flood_state == FloodDefenseState.RECOVERING.value
+-
+-
+-@pytest.mark.parametrize(
+-    "operation",
+-    ["record", "advance", "snapshot", "pre", "post", "release", "finalize"],
+-)
+-def test_controller_rejects_decreasing_timestamps(operation: str):
+-    controller = _controller()
+-    controller.advance(2.0)
+-
+-    with pytest.raises(ValueError, match="simulation time cannot decrease"):
+-        if operation == "record":
+-            controller.record_arrival(1.0)
+-        elif operation == "advance":
+-            controller.advance(1.0)
+-        elif operation == "snapshot":
+-            controller.snapshot(1.0)
+-        elif operation == "pre":
+-            controller.admit_pre_auth(1.0, 1, "link-1", "reservation-1")
+-        elif operation == "post":
+-            controller.admit_post_auth(1.0, 1)
+-        elif operation == "release":
+-            controller.release_pre_auth(1.0, 1, "link-1", "reservation-1")
+-        else:
+-            controller.finalize_pre_auth(1.0, 1, "link-1", "reservation-1")
+-
+-
+-def test_token_bucket_rejects_decreasing_timestamps():
+-    bucket = TokenBucket(refill_rate_per_s=8.0, capacity=12.0)
+-    bucket.admit(2.0)
+-
+-    with pytest.raises(ValueError, match="simulation time cannot decrease"):
+-        bucket.admit(1.0)
+-
+-
+-def test_reset_clears_transient_state_and_accepts_a_restarted_clock():
+-    controller = _controller()
+-    _record(controller, 12, 5.0)
+-    controller.admit_pre_auth(5.0, 1, "link-1", "old-reservation")
+-    for _ in range(13):
+-        controller.admit_post_auth(5.0, 7)
+-
+-    controller.reset()
+-    snapshot = controller.snapshot(0.0)
+-
+-    assert snapshot["state"] == FloodDefenseState.NORMAL.value
+-    assert snapshot["arrival_count"] == 0
+-    assert snapshot["pre_auth_drop_count"] == 0
+-    assert snapshot["post_auth_drop_count"] == 0
+-    assert snapshot["buckets"]["authenticated_devices"] == []
+-
+-    _record(controller, 12, 0.0)
+-    assert controller.admit_pre_auth(
+-        0.0, 1, "link-1", "new-reservation"
+-    ).allowed
+-    controller.release_pre_auth(0.0, 1, "link-1", "old-reservation")
+-    assert controller.snapshot(0.0)["buckets"]["receiver_global"]["tokens"] == 11.0
+-
+-
+-def test_hmac_rejection_counter_increments_and_reset_clears_it():
+-    controller = _controller()
+-
+-    assert controller.snapshot(0.0)["hmac_rejected_count"] == 0
+-    controller.record_hmac_rejection()
+-    controller.record_hmac_rejection()
+-    assert controller.snapshot(0.0)["hmac_rejected_count"] == 2
+-
+-    controller.reset()
+-
+-    assert controller.snapshot(0.0)["hmac_rejected_count"] == 0
+-
+-
+-def test_rule_engine_record_arrival_preserves_tuple_and_statistics_contract():
+-    engine = DeterministicRuleEngine(
+-        traffic_window_s=2.0,
+-        flooding_threshold_pps=4.0,
+-        flooding_severe_rate_multiplier=2.0,
+-        flooding_recovery_rate_multiplier=0.5,
+-    )
+-
+-    result = engine.record_arrival(0.0)
+-
+-    assert isinstance(result, tuple)
+-    assert len(result) == 2
+-    detection, statistics = result
+-    assert detection is None
+-    assert statistics == {
+-        "packet_rate_pps": 0.5,
+-        "total_packet_count": 1,
+-        "statistics_window_s": 2.0,
+-        "flooding_threshold_pps": 4.0,
+-        "dos_defense_state": FloodDefenseState.NORMAL.value,
+-        "alert_threshold_pps": 4.0,
+-        "severe_threshold_pps": 8.0,
+-        "recovery_threshold_pps": 2.0,
+-        "rate_limit_active": False,
+-    }
+-
+-
+-def test_rule_engine_emits_each_alert_and_limiting_transition_once():
+-    engine = DeterministicRuleEngine()
+-
+-    detections = [engine.record_arrival(0.0)[0] for _ in range(13)]
+-
+-    alert = detections[7]
+-    limiting = detections[11]
+-    assert alert is not None
+-    assert alert.label == "DOS"
+-    assert alert.recommended_action is DefenseAction.INCREASE_MONITORING
+-    assert alert.evidence["observable_subtype"] == "FLOODING"
+-    assert alert.evidence["dos_defense_state"] == FloodDefenseState.ALERT.value
+-    assert limiting is not None
+-    assert limiting.label == "DOS"
+-    assert limiting.recommended_action is DefenseAction.RATE_LIMIT
+-    assert limiting.evidence["dos_defense_state"] == FloodDefenseState.LIMITING.value
+-    assert [index for index, detection in enumerate(detections) if detection] == [7, 11]
+-    assert "runtime_attack_id" not in alert.evidence
+-    assert "runtime_attack_id" not in limiting.evidence
+-
+-
+-def test_rule_engine_direct_severe_transition_emits_only_rate_limit():
+-    engine = DeterministicRuleEngine(traffic_window_s=0.05)
+-
+-    detection, statistics = engine.record_arrival(0.0)
+-
+-    assert detection is not None
+-    assert detection.recommended_action is DefenseAction.RATE_LIMIT
+-    assert statistics["dos_defense_state"] == FloodDefenseState.LIMITING.value
+-
+-
+-def test_rule_engine_emits_sustained_overload_limiting_transition_once():
+-    engine = DeterministicRuleEngine()
+-    for _ in range(8):
+-        engine.record_arrival(0.0)
+-    engine.record_arrival(0.1)
+-
+-    limiting, _ = engine.record_arrival(0.6)
+-    repeated, _ = engine.record_arrival(0.6)
+-
+-    assert limiting is not None
+-    assert limiting.recommended_action is DefenseAction.RATE_LIMIT
+-    assert repeated is None
+-
+-
+-def test_rule_engine_delegates_admission_snapshot_advance_and_reset():
+-    engine = DeterministicRuleEngine()
+-    for _ in range(12):
+-        engine.record_arrival(5.0)
+-
+-    assert engine.flood_defense_snapshot(5.0)["state"] == "LIMITING"
+-    assert engine.admit_flood_pre_auth(
+-        5.0, 1, "link-1", "reservation-1"
+-    ).allowed
+-    tokens_before_finalize = engine.flood_defense_snapshot(5.0)["buckets"]
+-    engine.finalize_flood_pre_auth(5.0, 1, "link-1", "reservation-1")
+-    assert engine.flood_defense_snapshot(5.0)["buckets"] == tokens_before_finalize
+-    assert engine._flood_defense._pre_auth_reservations == {}
+-    assert engine.admit_flood_post_auth(5.0, 1).allowed
+-    detection, advanced = engine.advance_flood_defense(6.01)
+-    assert detection is None
+-    assert advanced["state"] == "RECOVERING"
+-    assert advanced["transitioned"] is True
+-    assert advanced["transition_from"] == "LIMITING"
+-    assert advanced["transition_to"] == "RECOVERING"
+-    assert engine.record_flood_hmac_rejection() is None
+-    assert engine.flood_defense_snapshot(6.01)["hmac_rejected_count"] == 1
+-
+-    engine.reset()
+-
+-    snapshot = engine.flood_defense_snapshot(0.0)
+-    assert snapshot["state"] == "NORMAL"
+-    assert snapshot["arrival_count"] == 0
+diff --git a/v8_platform/tests/test_v1_data_interfaces.py b/v8_platform/tests/test_v1_data_interfaces.py
+index b244338..6e64dc3 100644
+--- a/v8_platform/tests/test_v1_data_interfaces.py
++++ b/v8_platform/tests/test_v1_data_interfaces.py
+@@ -55,82 +55,12 @@ def test_exported_dataset_passes_validator(tmp_path):
+     runtime = PlatformRuntime(RunConfig(duration_s=0.6), run_id="export")
+     runtime.run_to_completion()
+     runtime.export_dataset(tmp_path)
+-    run = json.loads(
+-        (tmp_path / "runs.jsonl").read_text(encoding="utf-8").splitlines()[0]
+-    )
+-    assert {
+-        field_name: run["run_config"][field_name]
+-        for field_name in (
+-            "flooding_severe_rate_multiplier",
+-            "flooding_sustained_overload_s",
+-            "flooding_recovery_rate_multiplier",
+-            "flooding_recovery_hold_s",
+-            "flooding_token_refill_rate_pps",
+-            "flooding_token_bucket_capacity",
+-        )
+-    } == {
+-        "flooding_severe_rate_multiplier": 1.5,
+-        "flooding_sustained_overload_s": 0.5,
+-        "flooding_recovery_rate_multiplier": 0.7,
+-        "flooding_recovery_hold_s": 2.0,
+-        "flooding_token_refill_rate_pps": 8.0,
+-        "flooding_token_bucket_capacity": 12.0,
+-    }
+     report = DatasetValidator().validate(tmp_path)
+     assert report.valid, report.errors
+     assert report.counts["events"] == len(runtime.events)
+     assert (tmp_path / "events.jsonl").read_text(encoding="utf-8").endswith("\n")
+ 
+ 
+-def test_schema_3_2_dataset_without_default_dos_fields_keeps_historical_fingerprint(
+-    tmp_path,
+-):
+-    runtime = PlatformRuntime(
+-        RunConfig(duration_s=0.2), run_id="historical-schema-3-2"
+-    )
+-    runtime.run_to_completion()
+-    runtime.export_dataset(tmp_path)
+-    runs_path = tmp_path / "runs.jsonl"
+-    run = json.loads(runs_path.read_text(encoding="utf-8").splitlines()[0])
+-    for field_name in (
+-        "flooding_severe_rate_multiplier",
+-        "flooding_sustained_overload_s",
+-        "flooding_recovery_rate_multiplier",
+-        "flooding_recovery_hold_s",
+-        "flooding_token_refill_rate_pps",
+-        "flooding_token_bucket_capacity",
+-    ):
+-        run["run_config"].pop(field_name)
+-    run["config_fingerprint"] = (
+-        "499e62972d8b076303cbd2df1d28809dbe9b09d6f6a8c51c37c72fa1e26112b9"
+-    )
+-    runs_path.write_text(json.dumps(run) + "\n", encoding="utf-8")
+-
+-    report = DatasetValidator().validate(tmp_path)
+-
+-    assert report.valid, report.errors
+-
+-
+-@pytest.mark.parametrize(
+-    ("field_name", "non_default"),
+-    [
+-        ("flooding_severe_rate_multiplier", 2.0),
+-        ("flooding_sustained_overload_s", 0.75),
+-        ("flooding_recovery_rate_multiplier", 0.6),
+-        ("flooding_recovery_hold_s", 3.0),
+-        ("flooding_token_refill_rate_pps", 9.0),
+-        ("flooding_token_bucket_capacity", 13.0),
+-    ],
+-)
+-def test_non_default_dos_field_changes_semantic_fingerprint(
+-    field_name: str, non_default: float
+-):
+-    baseline = RunConfig().semantic_fingerprint()
+-    overridden = RunConfig(**{field_name: non_default}).semantic_fingerprint()
+-
+-    assert overridden != baseline
+-
+-
+ def test_validator_catches_truth_leak_in_online_features(tmp_path):
+     runtime = PlatformRuntime(RunConfig(duration_s=0.2), run_id="leak")
+     runtime.run_to_completion()
+diff --git a/v8_platform/tools/package_person_a_final.py b/v8_platform/tools/package_person_a_final.py
+index 73bf0d8..a8c4e51 100644
+--- a/v8_platform/tools/package_person_a_final.py
++++ b/v8_platform/tools/package_person_a_final.py
+@@ -29,9 +29,6 @@ PORTABLE_FILE_NAMES = {
+     "v8_platform/UAV 前端部署说明.md": "v8_platform/UAV_frontend_deployment.md",
+     "v8_platform/交付清单.md": "v8_platform/delivery_manifest.md",
+     "v8_platform/分工安排.md": "v8_platform/work_assignment.md",
+-    (
+-        "v8_platform/docs/前端同学交接_DoS防御展示与改造建议.md"
+-    ): "v8_platform/docs/frontend_dos_defense_handoff.md",
+     (
+         "person_a_crypto/upstream/docs/person_a/A1-B所需无线观测.md"
+     ): "person_a_crypto/upstream/docs/person_a/A1_B_required_wireless_observations.md",

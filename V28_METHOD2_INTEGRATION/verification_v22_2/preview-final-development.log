@@ -1,0 +1,5 @@
+
+> uav-project@0.0.0 preview
+> vite preview --host 127.0.0.1 --port 4188 --strictPort
+
+  ➜  Local:   http://127.0.0.1:4188/

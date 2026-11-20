@@ -1,0 +1,90 @@
+{
+  "result": "PASS",
+  "backend": 614,
+  "person_a": 37,
+  "presentation": 114,
+  "new_presentation": 48,
+  "closure_scripts": 11,
+  "browser": {
+    "controls": {
+      "checks": 10,
+      "environment": {
+        "chrome": "156.0.8078.80",
+        "node": "v24.19.0",
+        "index_sha256": "ec2454e1132611dbcad57e6f47691bf200916b65f773cf2b862df029239f6581"
+      }
+    },
+    "flow": {
+      "checks": 1,
+      "environment": {
+        "chrome": "156.0.8078.80",
+        "node": "v24.19.0",
+        "index_sha256": "ec2454e1132611dbcad57e6f47691bf200916b65f773cf2b862df029239f6581"
+      }
+    },
+    "interaction": {
+      "checks": 6,
+      "environment": {
+        "chrome": "156.0.8078.80",
+        "node": "v24.19.0",
+        "index_sha256": "ec2454e1132611dbcad57e6f47691bf200916b65f773cf2b862df029239f6581"
+      }
+    },
+    "layout": {
+      "checks": 1000,
+      "environment": {
+        "chrome": "156.0.8078.80",
+        "node": "v24.19.0",
+        "index_sha256": "ec2454e1132611dbcad57e6f47691bf200916b65f773cf2b862df029239f6581"
+      }
+    },
+    "matrix": {
+      "checks": 600,
+      "environment": {
+        "chrome": "156.0.8078.80",
+        "node": "v24.19.0",
+        "index_sha256": "ec2454e1132611dbcad57e6f47691bf200916b65f773cf2b862df029239f6581"
+      }
+    },
+    "motion": {
+      "checks": 20,
+      "environment": {
+        "chrome": "156.0.8078.80",
+        "node": "v24.19.0",
+        "index_sha256": "ec2454e1132611dbcad57e6f47691bf200916b65f773cf2b862df029239f6581"
+      }
+    },
+    "navigation": {
+      "checks": 30,
+      "environment": {
+        "chrome": "156.0.8078.80",
+        "node": "v24.19.0",
+        "index_sha256": "ec2454e1132611dbcad57e6f47691bf200916b65f773cf2b862df029239f6581"
+      }
+    },
+    "playback": {
+      "checks": 6,
+      "environment": {
+        "chrome": "156.0.8078.80",
+        "node": "v24.19.0",
+        "index_sha256": "ec2454e1132611dbcad57e6f47691bf200916b65f773cf2b862df029239f6581"
+      }
+    },
+    "samples": {
+      "checks": 200,
+      "environment": {
+        "chrome": "156.0.8078.80",
+        "node": "v24.19.0",
+        "index_sha256": "ec2454e1132611dbcad57e6f47691bf200916b65f773cf2b862df029239f6581"
+      }
+    },
+    "tamper": {
+      "checks": 2,
+      "environment": {
+        "chrome": "156.0.8078.80",
+        "node": "v24.19.0",
+        "index_sha256": "ec2454e1132611dbcad57e6f47691bf200916b65f773cf2b862df029239f6581"
+      }
+    }
+  }
+}

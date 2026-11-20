@@ -1,0 +1,375 @@
+{
+  "result": "PASS",
+  "mode": "controls",
+  "environment": {
+    "chrome": "156.0.8078.80",
+    "node": "v24.19.0",
+    "index_sha256": "509975bad8796961876b53f91757b913b8952529c48a15e84085af1a7e6c1112"
+  },
+  "checks": [
+    {
+      "route": "/spoofing",
+      "phaseNavigation": true,
+      "pause": true,
+      "routeIsolation": true,
+      "result": "PASS"
+    },
+    {
+      "route": "/fdi",
+      "phaseNavigation": true,
+      "pause": true,
+      "routeIsolation": true,
+      "result": "PASS"
+    },
+    {
+      "route": "/dos",
+      "phaseNavigation": true,
+      "pause": true,
+      "routeIsolation": true,
+      "result": "PASS"
+    },
+    {
+      "route": "/eavesdropping",
+      "phaseNavigation": true,
+      "pause": true,
+      "routeIsolation": true,
+      "result": "PASS"
+    },
+    {
+      "route": "/replay",
+      "phaseNavigation": true,
+      "pause": true,
+      "routeIsolation": true,
+      "result": "PASS"
+    },
+    {
+      "seconds": 3,
+      "elapsed": 3038,
+      "result": "PASS"
+    },
+    {
+      "seconds": 5,
+      "elapsed": 5042,
+      "result": "PASS"
+    },
+    {
+      "seconds": 6,
+      "elapsed": 6048,
+      "result": "PASS"
+    },
+    {
+      "seconds": 8,
+      "elapsed": 8053,
+      "result": "PASS"
+    },
+    {
+      "seconds": 10,
+      "elapsed": 10040,
+      "result": "PASS"
+    }
+  ],
+  "requests": [
+    {
+      "url": "http://127.0.0.1:4190/",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4190/assets/index-ROPDIEzt.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4190/assets/index-DLYiqXi6.css",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4190/assets/OverviewView-CTHzrGSX.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4190/assets/ReportScopeSummary-j9r3PkuC.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4190/assets/ReportScopeSummary-6hULAY9P.css",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4190/assets/MetricCard-CWoqihGp.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4190/assets/MetricCard-BeO92Oxd.css",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4190/assets/TimeSeriesChart-CU0EBVh-.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4190/assets/TimeSeriesChart-CUcTS6fv.css",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4190/assets/OverviewView-KI-FaFG_.css",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4190/waypoint-offline/v1/manifest.json",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4190/waypoint-offline/v1/records.json",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4190/waypoint-offline/v1/spoofing.json",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4190/waypoint-offline/v1/fdi.json",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4190/waypoint-offline/v1/dos.json",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4190/waypoint-offline/v1/eavesdropping.json",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4190/waypoint-offline/v1/replay.json",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4190/assets/SpoofingView-C-njhlb0.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4190/assets/ScenarioContextNotice.vue_vue_type_script_setup_true_lang-Bc2yrj4w.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4190/assets/ScenarioContextNotice-CG9kv20S.css",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4190/assets/AttackEvaluationPanel-Btia8NMq.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4190/assets/AttackEvaluationPanel-zyIVIGnv.css",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4190/assets/ApplicationHmacCard-DayQFFqy.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4190/assets/ApplicationHmacCard-DGZUMMVS.css",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4190/assets/reportSeries-BlfVwXKs.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4190/assets/SpoofingView-BMeJD1gv.css",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4190/assets/FdiView-DCYdHLzJ.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4190/assets/FdiView-gKeMpO5X.css",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4190/assets/DosView-wmtu93BT.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4190/assets/DosView-BY-tMiNH.css",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4190/assets/EavesdroppingView-DuJ130JH.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4190/assets/EavesdroppingView-f--Y9Svx.css",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4190/assets/ReplayView-C-gc5e-X.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4190/assets/ReplayView-BDKQ3BUm.css",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4190/dos",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4190/assets/index-ROPDIEzt.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4190/assets/index-DLYiqXi6.css",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4190/assets/DosView-wmtu93BT.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4190/assets/ScenarioContextNotice.vue_vue_type_script_setup_true_lang-Bc2yrj4w.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4190/assets/ReportScopeSummary-j9r3PkuC.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4190/assets/ReportScopeSummary-6hULAY9P.css",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4190/assets/ScenarioContextNotice-CG9kv20S.css",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4190/assets/TimeSeriesChart-CU0EBVh-.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4190/assets/TimeSeriesChart-CUcTS6fv.css",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4190/assets/AttackEvaluationPanel-Btia8NMq.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4190/assets/AttackEvaluationPanel-zyIVIGnv.css",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4190/assets/DosView-BY-tMiNH.css",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4190/waypoint-offline/v1/manifest.json",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4190/waypoint-offline/v1/records.json",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4190/waypoint-offline/v1/spoofing.json",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4190/waypoint-offline/v1/fdi.json",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4190/waypoint-offline/v1/dos.json",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4190/waypoint-offline/v1/eavesdropping.json",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4190/waypoint-offline/v1/replay.json",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4190/dos",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4190/assets/index-ROPDIEzt.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4190/assets/index-DLYiqXi6.css",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4190/assets/DosView-wmtu93BT.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4190/assets/ScenarioContextNotice.vue_vue_type_script_setup_true_lang-Bc2yrj4w.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4190/assets/ReportScopeSummary-j9r3PkuC.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4190/assets/ReportScopeSummary-6hULAY9P.css",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4190/assets/ScenarioContextNotice-CG9kv20S.css",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4190/assets/TimeSeriesChart-CU0EBVh-.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4190/assets/TimeSeriesChart-CUcTS6fv.css",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4190/assets/AttackEvaluationPanel-Btia8NMq.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4190/assets/AttackEvaluationPanel-zyIVIGnv.css",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4190/assets/DosView-BY-tMiNH.css",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4190/waypoint-offline/v1/manifest.json",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4190/waypoint-offline/v1/records.json",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4190/waypoint-offline/v1/spoofing.json",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4190/waypoint-offline/v1/fdi.json",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4190/waypoint-offline/v1/dos.json",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4190/waypoint-offline/v1/eavesdropping.json",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4190/waypoint-offline/v1/replay.json",
+      "method": "GET"
+    }
+  ],
+  "errors": [],
+  "backend": "NOT_STARTED"
+}

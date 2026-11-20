@@ -1,0 +1,53 @@
+........................................................................ [ 11%]
+........................................................................ [ 23%]
+........................................................................ [ 35%]
+........................................................................ [ 46%]
+........................................................................ [ 58%]
+........................................................................ [ 70%]
+........................................................................ [ 82%]
+............FF.......................................................... [ 93%]
+.....................................                                    [100%]
+================================== FAILURES ===================================
+_________ test_other_80_records_and_four_runs_byte_identical_to_v221 __________
+
+    def test_other_80_records_and_four_runs_byte_identical_to_v221():
+        rel=Path('v8_platform/UAV-project/UAV-project/public/waypoint-offline/v1')
+        old=ROOT/'history/V22.1'/rel;new=ROOT/rel
+        for name in ('spoofing','fdi','dos','replay'):
+>           assert (old/f'{name}.json').read_bytes()==(new/f'{name}.json').read_bytes()
+E           assert b'{"captures"...-WAYPOINT-1"}' == b'{"captures"...DEMO-HOLD-1"}'
+E             
+E             At index 74 diff: b't' != b'h'
+E             Use -v to get more diff
+
+tests\test_v2211_role_events.py:53: AssertionError
+____________ test_core_algorithms_and_previous_evidence_unchanged _____________
+
+    def test_core_algorithms_and_previous_evidence_unchanged():
+        inventory=json.loads((ROOT/'verification_v22_1_1/baseline-files.json').read_text(encoding='utf8'))
+        for name,digest in inventory.items():
+            if name.startswith(('verification/','verification_v22_1/','person_a_crypto/')) or name in (
+                'v8_platform/swarm_sim/waypoint_demo.py','v8_platform/swarm_sim/application_auth.py',
+                'v8_platform/swarm_sim/security.py','v8_platform/swarm_sim/domain.py'):
+>               assert hashlib.sha256((ROOT/name).read_bytes()).hexdigest()==digest,name
+E               AssertionError: v8_platform/swarm_sim/waypoint_demo.py
+E               assert '1d6221aa39e1...3ddf63a62fde5' == 'b6f0d3e7b3a3...332b0ce0d20c4'
+E                 
+E                 - b6f0d3e7b3a343856b5355ffff3019b0bcb499e43d4c524dc86332b0ce0d20c4
+E                 + 1d6221aa39e17c7a4a40ad1c004f9dd017ba3dc6810d72b1d9f3ddf63a62fde5
+
+tests\test_v2211_role_events.py:68: AssertionError
+============================== warnings summary ===============================
+C:\Users\75674\AppData\Local\Programs\Python\Python313\Lib\site-packages\fastapi\testclient.py:1
+  C:\Users\75674\AppData\Local\Programs\Python\Python313\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+C:\Users\75674\AppData\Local\Programs\Python\Python313\Lib\site-packages\starlette\testclient.py:53
+  C:\Users\75674\AppData\Local\Programs\Python\Python313\Lib\site-packages\starlette\testclient.py:53: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = Callable[[], AbstractContextManager[anyio.abc.BlockingPortal]]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED tests/test_v2211_role_events.py::test_other_80_records_and_four_runs_byte_identical_to_v221
+FAILED tests/test_v2211_role_events.py::test_core_algorithms_and_previous_evidence_unchanged
+2 failed, 611 passed, 2 warnings in 154.89s (0:02:34)

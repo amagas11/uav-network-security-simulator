@@ -1,0 +1,17 @@
+{
+  "os": "Windows",
+  "python": "3.13.1",
+  "node": "24.19.0",
+  "npm": "11.17.0",
+  "browser": "Installed Google Chrome via playwright-core; headless real browser",
+  "frontend_validation": "Production Vite build and preview on 127.0.0.1:4188",
+  "offline_backend": "NOT_STARTED; no /api/ requests",
+  "online_backend": "uvicorn app.app:app on 127.0.0.1:8114",
+  "source_control": "Independent extracted copy; no commits, resets, pushes or main changes",
+  "backend_total": 574,
+  "backend_baseline_tests": 554,
+  "backend_new_tests": 20,
+  "person_a_separate_tests": 37,
+  "final_affected_subset": 78,
+  "frontend_closure_scripts": 11
+}

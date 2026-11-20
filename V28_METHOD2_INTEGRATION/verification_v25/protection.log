@@ -1,0 +1,22 @@
+{
+  "result": "PASS",
+  "baseline_zip": {
+    "sha256": "3103389361f1d6acb41093ba04b4848ad9f623c364a0f2d85b7712ac302cff76",
+    "bytes": 216966514,
+    "members": 1966,
+    "crc": "PASS"
+  },
+  "historical_files_verified": {
+    "���˻����繥������ƽ̨_V21_FINAL": 18500,
+    "V21_FINAL_WAYPOINT_OFFLINE100": 11761,
+    "V22_EAVES_OPERATOR_HOLD_FIX": 12109,
+    "V22_1_UAV_ICON_ROLE_DISPLAY_FIX": 12209,
+    "V23_RELEASE\\���˻����繥������ƽ̨_V23": 1583,
+    "V22_2_VISUAL_FINAL_CANDIDATE": 1579,
+    "���˻����繥������ƽ̨_V22\\���˻����繥������ƽ̨_V23\\���˻����繥������ƽ̨_V23": 1583,
+    "V24_FINAL_DEMO": 1965
+  },
+  "unchanged_backend_and_tests": 139,
+  "regenerated_runs": 0,
+  "real_coordinates_changed": false
+}

@@ -1,0 +1,96 @@
+{
+  "result": "PASS",
+  "update": "V28 in-place RFF evidence and overview update",
+  "backend": 765,
+  "person_a": 37,
+  "frontend": 153,
+  "frontend_added": 18,
+  "closure_scripts": 11,
+  "browser_round1_checks": 717,
+  "browser_final_checks": 717,
+  "browser_visual_checks": 14,
+  "continuous_groups": [
+    {
+      "kind": "continuous",
+      "route": "/eavesdropping",
+      "method": 1,
+      "records": 20,
+      "samples": 403
+    },
+    {
+      "kind": "continuous",
+      "route": "/replay",
+      "method": 1,
+      "records": 20,
+      "samples": 402
+    },
+    {
+      "kind": "continuous",
+      "route": "/spoofing",
+      "method": 1,
+      "records": 20,
+      "samples": 403
+    },
+    {
+      "kind": "continuous",
+      "route": "/fdi",
+      "method": 1,
+      "records": 20,
+      "samples": 403
+    },
+    {
+      "kind": "continuous",
+      "route": "/replay",
+      "method": 2,
+      "records": 20,
+      "samples": 402
+    },
+    {
+      "kind": "continuous",
+      "route": "/fdi",
+      "method": 2,
+      "records": 20,
+      "samples": 402
+    },
+    {
+      "kind": "continuous",
+      "route": "/dos",
+      "method": 2,
+      "records": 20,
+      "samples": 403
+    },
+    {
+      "kind": "continuous",
+      "route": "/dos",
+      "method": 1,
+      "records": 20,
+      "samples": 404
+    },
+    {
+      "kind": "continuous",
+      "route": "/spoofing",
+      "method": 2,
+      "records": 20,
+      "samples": 404
+    },
+    {
+      "kind": "continuous",
+      "route": "/",
+      "method": 2,
+      "records": 80,
+      "samples": 810
+    },
+    {
+      "kind": "continuous",
+      "route": "/",
+      "method": 1,
+      "records": 100,
+      "samples": 1013
+    }
+  ],
+  "static_files_unchanged": 13,
+  "protected_source_and_data_files": 183,
+  "V27_unchanged_files": 32529,
+  "screenshots_review": "VISUAL_REVIEW.md",
+  "full_new_product_zip_created": false
+}

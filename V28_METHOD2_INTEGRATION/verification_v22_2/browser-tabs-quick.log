@@ -1,0 +1,19 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+page.waitForSelector: Timeout 30000ms exceeded.
+Call log:
+  - waiting for locator('.wp-packet') to be visible
+    62 × locator resolved to 100 elements. Proceeding with the first one: <button data-index="0" class="wp-packet" data-v-bfe123e9="">…</button>
+
+    at offline (D:\PhD\项目\基础科研项目\无人机网络攻防仿真平台\V22_2_VISUAL_FINAL_CANDIDATE\v8_platform\UAV-project\UAV-project\scripts\verify-v222-browser.mjs:41:81)
+    at async file:///D:/PhD/%E9%A1%B9%E7%9B%AE/%E5%9F%BA%E7%A1%80%E7%A7%91%E7%A0%94%E9%A1%B9%E7%9B%AE/%E6%97%A0%E4%BA%BA%E6%9C%BA%E7%BD%91%E7%BB%9C%E6%94%BB%E9%98%B2%E4%BB%BF%E7%9C%9F%E5%B9%B3%E5%8F%B0/V22_2_VISUAL_FINAL_CANDIDATE/v8_platform/UAV-project/UAV-project/scripts/verify-v222-browser.mjs:135:86 {
+  log: [
+    "  - waiting for locator('.wp-packet') to be visible",
+    '    62 × locator resolved to 100 elements. Proceeding with the first one: <button data-index="0" class="wp-packet" data-v-bfe123e9="">…</button>'
+  ],
+  name: 'TimeoutError'
+}
+
+Node.js v24.19.0

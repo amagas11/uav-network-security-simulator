@@ -1,0 +1,358 @@
+{
+  "result": "PASS",
+  "checks": [
+    {
+      "width": 1366,
+      "record": 1,
+      "result": "PASS"
+    },
+    {
+      "width": 1366,
+      "record": 5,
+      "result": "PASS"
+    },
+    {
+      "width": 1366,
+      "record": 11,
+      "result": "PASS"
+    },
+    {
+      "width": 1366,
+      "record": 20,
+      "result": "PASS"
+    },
+    {
+      "width": 1366,
+      "record": 21,
+      "result": "PASS"
+    },
+    {
+      "width": 1366,
+      "record": 25,
+      "result": "PASS"
+    },
+    {
+      "width": 1366,
+      "record": 31,
+      "result": "PASS"
+    },
+    {
+      "width": 1366,
+      "record": 40,
+      "result": "PASS"
+    },
+    {
+      "width": 1366,
+      "record": 41,
+      "result": "PASS"
+    },
+    {
+      "width": 1366,
+      "record": 45,
+      "result": "PASS"
+    },
+    {
+      "width": 1366,
+      "record": 51,
+      "result": "PASS"
+    },
+    {
+      "width": 1366,
+      "record": 60,
+      "result": "PASS"
+    },
+    {
+      "width": 1366,
+      "record": 61,
+      "result": "PASS"
+    },
+    {
+      "width": 1366,
+      "record": 65,
+      "result": "PASS"
+    },
+    {
+      "width": 1366,
+      "record": 70,
+      "result": "PASS"
+    },
+    {
+      "width": 1366,
+      "record": 71,
+      "result": "PASS"
+    },
+    {
+      "width": 1366,
+      "record": 72,
+      "result": "PASS"
+    },
+    {
+      "width": 1366,
+      "record": 76,
+      "result": "PASS"
+    },
+    {
+      "width": 1366,
+      "record": 80,
+      "result": "PASS"
+    },
+    {
+      "width": 1366,
+      "record": 81,
+      "result": "PASS"
+    },
+    {
+      "width": 1366,
+      "record": 85,
+      "result": "PASS"
+    },
+    {
+      "width": 1366,
+      "record": 91,
+      "result": "PASS"
+    },
+    {
+      "width": 1366,
+      "record": 100,
+      "result": "PASS"
+    },
+    {
+      "width": 1600,
+      "record": 1,
+      "result": "PASS"
+    },
+    {
+      "width": 1600,
+      "record": 5,
+      "result": "PASS"
+    },
+    {
+      "width": 1600,
+      "record": 11,
+      "result": "PASS"
+    },
+    {
+      "width": 1600,
+      "record": 20,
+      "result": "PASS"
+    },
+    {
+      "width": 1600,
+      "record": 21,
+      "result": "PASS"
+    },
+    {
+      "width": 1600,
+      "record": 25,
+      "result": "PASS"
+    },
+    {
+      "width": 1600,
+      "record": 31,
+      "result": "PASS"
+    },
+    {
+      "width": 1600,
+      "record": 40,
+      "result": "PASS"
+    },
+    {
+      "width": 1600,
+      "record": 41,
+      "result": "PASS"
+    },
+    {
+      "width": 1600,
+      "record": 45,
+      "result": "PASS"
+    },
+    {
+      "width": 1600,
+      "record": 51,
+      "result": "PASS"
+    },
+    {
+      "width": 1600,
+      "record": 60,
+      "result": "PASS"
+    },
+    {
+      "width": 1600,
+      "record": 61,
+      "result": "PASS"
+    },
+    {
+      "width": 1600,
+      "record": 65,
+      "result": "PASS"
+    },
+    {
+      "width": 1600,
+      "record": 70,
+      "result": "PASS"
+    },
+    {
+      "width": 1600,
+      "record": 71,
+      "result": "PASS"
+    },
+    {
+      "width": 1600,
+      "record": 72,
+      "result": "PASS"
+    },
+    {
+      "width": 1600,
+      "record": 76,
+      "result": "PASS"
+    },
+    {
+      "width": 1600,
+      "record": 80,
+      "result": "PASS"
+    },
+    {
+      "width": 1600,
+      "record": 81,
+      "result": "PASS"
+    },
+    {
+      "width": 1600,
+      "record": 85,
+      "result": "PASS"
+    },
+    {
+      "width": 1600,
+      "record": 91,
+      "result": "PASS"
+    },
+    {
+      "width": 1600,
+      "record": 100,
+      "result": "PASS"
+    },
+    {
+      "width": 1920,
+      "record": 1,
+      "result": "PASS"
+    },
+    {
+      "width": 1920,
+      "record": 5,
+      "result": "PASS"
+    },
+    {
+      "width": 1920,
+      "record": 11,
+      "result": "PASS"
+    },
+    {
+      "width": 1920,
+      "record": 20,
+      "result": "PASS"
+    },
+    {
+      "width": 1920,
+      "record": 21,
+      "result": "PASS"
+    },
+    {
+      "width": 1920,
+      "record": 25,
+      "result": "PASS"
+    },
+    {
+      "width": 1920,
+      "record": 31,
+      "result": "PASS"
+    },
+    {
+      "width": 1920,
+      "record": 40,
+      "result": "PASS"
+    },
+    {
+      "width": 1920,
+      "record": 41,
+      "result": "PASS"
+    },
+    {
+      "width": 1920,
+      "record": 45,
+      "result": "PASS"
+    },
+    {
+      "width": 1920,
+      "record": 51,
+      "result": "PASS"
+    },
+    {
+      "width": 1920,
+      "record": 60,
+      "result": "PASS"
+    },
+    {
+      "width": 1920,
+      "record": 61,
+      "result": "PASS"
+    },
+    {
+      "width": 1920,
+      "record": 65,
+      "result": "PASS"
+    },
+    {
+      "width": 1920,
+      "record": 70,
+      "result": "PASS"
+    },
+    {
+      "width": 1920,
+      "record": 71,
+      "result": "PASS"
+    },
+    {
+      "width": 1920,
+      "record": 72,
+      "result": "PASS"
+    },
+    {
+      "width": 1920,
+      "record": 76,
+      "result": "PASS"
+    },
+    {
+      "width": 1920,
+      "record": 80,
+      "result": "PASS"
+    },
+    {
+      "width": 1920,
+      "record": 81,
+      "result": "PASS"
+    },
+    {
+      "width": 1920,
+      "record": 85,
+      "result": "PASS"
+    },
+    {
+      "width": 1920,
+      "record": 91,
+      "result": "PASS"
+    },
+    {
+      "width": 1920,
+      "record": 100,
+      "result": "PASS"
+    }
+  ],
+  "backend": "NOT_STARTED",
+  "apiRequests": [],
+  "errors": [],
+  "heldHeading": "-35.13419305691565",
+  "heldPosition": "108.7653932269541,57.649721159708406,60",
+  "all100Selectable": true,
+  "refresh": true,
+  "routeCleanup": true
+}

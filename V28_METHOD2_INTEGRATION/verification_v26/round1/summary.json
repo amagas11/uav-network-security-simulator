@@ -1,0 +1,22 @@
+{
+  "result": "FAIL",
+  "commands": {
+    "person-a": 0,
+    "presentation": 1,
+    "closure": 0,
+    "offline100": 0,
+    "replay-audit": 0,
+    "backend": 0,
+    "build": 0,
+    "browser-matrix": 1,
+    "browser-navigation": 0,
+    "browser-controls": 1,
+    "browser-motion": 1,
+    "browser-interaction": 1,
+    "browser-tamper": 0,
+    "browser-samples": 0,
+    "browser-layout": 1,
+    "browser-playback": 0,
+    "browser-flow": 0
+  }
+}

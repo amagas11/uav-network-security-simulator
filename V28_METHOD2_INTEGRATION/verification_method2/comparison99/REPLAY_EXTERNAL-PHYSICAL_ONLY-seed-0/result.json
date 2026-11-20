@@ -1,0 +1,310 @@
+{
+  "case_id": "REPLAY_EXTERNAL",
+  "name_zh": "外部捕获后重放",
+  "purpose_zh": "业务源2的捕获帧由外部设备重发；比较序列检查和本跳物理身份。",
+  "mode": "PHYSICAL_ONLY",
+  "seed": 0,
+  "run_id": "run-208dbae358be4e8595b97df11c98f58c",
+  "scenario_fingerprint": "e9783a0f89a6aaced4e9d198368027201c2d59323c066cb2f642c4ef6595c9e1",
+  "detection_configuration": {
+    "mode": "PHYSICAL_ONLY",
+    "requested_mode": "PHYSICAL_ONLY",
+    "application_hmac": {
+      "enabled": false,
+      "scope": "BASE_SECURITY"
+    },
+    "replay_protection": {
+      "enabled": false,
+      "scope": "BASE_SECURITY"
+    },
+    "management_authentication": {
+      "enabled": true,
+      "scope": "PLATFORM_MANAGEMENT"
+    },
+    "rff": {
+      "enabled": true,
+      "enforcing": true,
+      "policy_mode": "ENFORCE"
+    },
+    "flooding": {
+      "enabled": false,
+      "scope": "RECEIVER_TOTAL_DECODED_ARRIVALS",
+      "window_s": 1.0,
+      "threshold_pps": 500
+    },
+    "direct_eaves_detection": {
+      "enabled": false,
+      "applicable": false
+    }
+  },
+  "application_layer": {
+    "enabled": false,
+    "business_auth_samples": 0,
+    "hmac_failure_samples": 0,
+    "crypto_failure_samples": 0,
+    "replay_rejection_samples": 0
+  },
+  "physical_layer": {
+    "scope": "OFFLINE_CAUSAL_PHYSICAL_IDENTITY_EVALUATION",
+    "enabled": true,
+    "policy_mode": "ENFORCE",
+    "classification": "GENERIC_PHYSICAL_IDENTITY_ONLY",
+    "by_family": {
+      "SPOOFING": {
+        "episodes": 0,
+        "observable_episodes": 0,
+        "detected_episodes": 0,
+        "detection_rate": null,
+        "qualified_attack_samples": 0,
+        "confirmed_samples": 0,
+        "defense_opportunities": 0,
+        "blocked_samples": 0,
+        "block_rate": null,
+        "mean_detection_delay_s": null
+      },
+      "FDI": {
+        "episodes": 0,
+        "observable_episodes": 0,
+        "detected_episodes": 0,
+        "detection_rate": null,
+        "qualified_attack_samples": 0,
+        "confirmed_samples": 0,
+        "defense_opportunities": 0,
+        "blocked_samples": 0,
+        "block_rate": null,
+        "mean_detection_delay_s": null
+      },
+      "DOS": {
+        "episodes": 0,
+        "observable_episodes": 0,
+        "detected_episodes": 0,
+        "detection_rate": null,
+        "qualified_attack_samples": 0,
+        "confirmed_samples": 0,
+        "defense_opportunities": 0,
+        "blocked_samples": 0,
+        "block_rate": null,
+        "mean_detection_delay_s": null
+      },
+      "REPLAY": {
+        "episodes": 1,
+        "observable_episodes": 1,
+        "detected_episodes": 1,
+        "detection_rate": 1.0,
+        "qualified_attack_samples": 1,
+        "confirmed_samples": 1,
+        "defense_opportunities": 1,
+        "blocked_samples": 1,
+        "block_rate": 1.0,
+        "mean_detection_delay_s": 0.0
+      },
+      "EAVESDROPPING": {
+        "episodes": 0,
+        "observable_episodes": 0,
+        "detected_episodes": 0,
+        "detection_rate": null,
+        "qualified_attack_samples": 0,
+        "confirmed_samples": 0,
+        "defense_opportunities": 0,
+        "blocked_samples": 0,
+        "block_rate": null,
+        "mean_detection_delay_s": null
+      }
+    },
+    "episodes": [
+      {
+        "attack_id": "attack-spec-001-d3cc797ad7b1",
+        "attack_family": "REPLAY",
+        "observable": true,
+        "unavailable_reason": null,
+        "received_attack_samples": 1,
+        "qualified_attack_samples": 1,
+        "detected": true,
+        "confirmed_samples": 1,
+        "defense_opportunities": 1,
+        "blocked_samples": 1,
+        "detection_time_s": 0.6,
+        "detection_delay_s": 0.0
+      }
+    ],
+    "normal_qualified_samples": 7,
+    "false_positive_samples": 0,
+    "false_positive_rate": 0.0,
+    "protective_unverified_drops": 0
+  },
+  "physical_confirmed_samples": 1,
+  "physical_drops": 1,
+  "delivery": {
+    "executed_business_messages": 0,
+    "opaque_delivered_frames": 3
+  },
+  "reports": {
+    "received_count": 1,
+    "first_received_time_s": 1.6,
+    "by_category": {
+      "RFF_IDENTITY_MISMATCH": 1
+    },
+    "records": [
+      {
+        "schema_version": "3.2.0",
+        "run_id": "run-208dbae358be4e8595b97df11c98f58c",
+        "report_type": "SECURITY_SUMMARY",
+        "summary_id": "summary-d23a1929814e-00000001",
+        "report_id": "summary-d23a1929814e-00000001",
+        "source_node_id": 1,
+        "leader_node_id": 1,
+        "category": "RFF_IDENTITY_MISMATCH",
+        "severity": "MEDIUM",
+        "window_start_s": 0.6,
+        "window_end_s": 1.1,
+        "count": 1,
+        "source_report_ids": [
+          "report-d23a1929814e-00000001"
+        ],
+        "source_event_ids": [
+          "evt-d23a1929814e-00000040",
+          "evt-d23a1929814e-00000041"
+        ],
+        "first_event_time_s": 0.6,
+        "first_detection_time_s": 0.6,
+        "latest_detection_time_s": 0.6,
+        "latest_timestamp_s": 0.6,
+        "action_time_s": 0.6,
+        "report_received_time_s": 1.6,
+        "delivery_mode": "LEADER_AGGREGATED",
+        "evidence": {
+          "auth_result": "UNAVAILABLE",
+          "auth_failure_reason": null,
+          "application_hmac_result": "UNAVAILABLE",
+          "application_hmac_failure_reason": null,
+          "application_hmac_key_id": null,
+          "replay_check_result": "UNAVAILABLE",
+          "key_state": "UNAVAILABLE",
+          "rff_identity_result": "UNKNOWN",
+          "rff_identity_confidence": 0.0,
+          "rff_quality": 0.94186,
+          "rff_last_update_s": 0.6,
+          "rff_predicted_device_id": null,
+          "rff_claimed_link_sender_id": 2,
+          "rff_distance": 32.53284080824203,
+          "rff_threshold": 3.0,
+          "rff_reason": "NO_TEMPLATE_WITHIN_THRESHOLD",
+          "rff_policy_state": "NORMAL",
+          "rff_strict_since_s": null,
+          "rff_clear_since_s": null,
+          "identity_result": "UNKNOWN",
+          "policy_state": "NORMAL",
+          "would_drop": true,
+          "drop": true,
+          "confirmed_identity_anomaly": true,
+          "reason": "RFF_IDENTITY_MISMATCH",
+          "transition": null,
+          "decision_time_s": 0.6,
+          "quality": 0.94186,
+          "packet_rate_pps": 2.0,
+          "queue_ratio": 0.0,
+          "detector_node_id": 1,
+          "detection_time_s": 0.6,
+          "source_report_id": "report-d23a1929814e-00000001",
+          "observed_packet_rate_pps": 2.0,
+          "flooding_threshold_pps": null,
+          "statistics_window_s": null
+        },
+        "action_result": {
+          "request": {
+            "request_id": "defense-request-d23a1929814e-00000001",
+            "action": "DROP_PACKET",
+            "requester_node_id": 1,
+            "reason": "RFF_IDENTITY_MISMATCH",
+            "session_id": null
+          },
+          "permission": "LOCAL_NODE_POLICY",
+          "target": {
+            "node_id": 1,
+            "link_id": null,
+            "peer_id": null
+          },
+          "requested_time_s": 0.6,
+          "executed_time_s": 0.6,
+          "allowed": true,
+          "executed": true,
+          "failure_reason": null,
+          "outcome": {
+            "attack_impact": null,
+            "malicious_traffic_blocked": null,
+            "legitimate_traffic_harmed": null,
+            "time_to_action_s": 0.0,
+            "throughput_mbps": null,
+            "latency_ms": null,
+            "mission_impact": null,
+            "communication_overhead_bytes": null,
+            "compute_overhead_ms": null,
+            "availability": {
+              "attack_impact": false,
+              "malicious_traffic_blocked": false,
+              "legitimate_traffic_harmed": false,
+              "throughput_mbps": false,
+              "latency_ms": false,
+              "mission_impact": false,
+              "communication_overhead_bytes": false,
+              "compute_overhead_ms": false,
+              "missing_reason": "RUNTIME_OUTCOME_NOT_ATTACHED"
+            }
+          }
+        },
+        "report_delay_s": 1.0
+      }
+    ]
+  },
+  "link_checkpoints": [],
+  "capability_gap": null,
+  "checks": {
+    "passed": true,
+    "items": [
+      {
+        "name": "radio_path_executed",
+        "passed": true,
+        "evidence": 8
+      },
+      {
+        "name": "business_visibility_respected",
+        "passed": true,
+        "evidence": null
+      },
+      {
+        "name": "disabled_rff_has_no_decisions",
+        "passed": true,
+        "evidence": null
+      },
+      {
+        "name": "external_attack_reached_configured_target",
+        "passed": true,
+        "evidence": 1
+      },
+      {
+        "name": "qualified_external_samples_exist",
+        "passed": true,
+        "evidence": 1
+      },
+      {
+        "name": "physical_ingress_rejects_external_samples",
+        "passed": true,
+        "evidence": null
+      }
+    ]
+  },
+  "schema_validation": {
+    "valid": true,
+    "errors": [],
+    "warnings": [
+      "RF manifest is empty; no IQ/model claims may be made"
+    ],
+    "counts": {
+      "runs": 1,
+      "events": 362,
+      "labels": 1,
+      "rf_manifest": 0
+    }
+  },
+  "result_path": "REPLAY_EXTERNAL-PHYSICAL_ONLY-seed-0/result.json"
+}

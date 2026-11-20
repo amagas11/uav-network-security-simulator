@@ -1,0 +1,116 @@
+# V22 航点攻防实际验收
+
+本次交付使用隔离的WAYPOINT_DEMO后端应用路径；既不是前端伪造结果，也不是V21旧算法改标签。每条主记录关联真实仿真发送、接收、安全和任务执行事件。具体模型边界见WAYPOINT_DEMO_SPEC.md。
+
+## 已执行结果
+
+| 检查 | 结果 | 证据 |
+|---|---|---|
+| 原V21_FINAL保护 | PASS：18,500个文件及原ZIP均不变 | verification/original-preservation.json |
+| Python语法 | PASS | verification/compileall.log |
+| 后端全量pytest | 554 passed，2条依赖弃用警告 | verification/backend-pytest.log |
+| 新增航点/API测试 | 58项，已包含在554项中；原有496项保留通过 | tests/test_waypoint_demo.py、test_waypoint_api.py |
+| Person-A独立测试 | 37 passed | verification/person-a-tests.log |
+| 100条生成与复算 | PASS：5Run，各20条；完整数据与重跑结果逐字段相同 | verification/generate.log、verify.log |
+| 前端type-check | PASS | verification/type-check.log |
+| 前端build | PASS；保留旧ECharts大chunk提示 | verification/frontend-build.log |
+| 现有前端测试 | 原11组test:closure全部PASS，无删除或改写旧测试 | verification/frontend-closure.log |
+| 无后端完整播放 | PASS：真实1.5秒/条计时播放001–100；默认3秒、暂停与恢复另验 | verification/browser/offline-results.json |
+| 前端联调 | PASS：五个在线页面各20条；4/7/15角色切换 | verification/browser/online-results.json |
+| 三尺寸视觉与同步 | 1366×900、1600×900、1920×1080；105组位置/目标/滚动检查 | verification/browser/visual-results.json及截图 |
+| 候选ZIP独立解压复验 | 逐文件SHA一致、数据复算PASS、58项新增测试PASS、npm ci及build PASS | verification/package-smoke.json、package-*.log |
+
+无FastAPI测试时后端没有启动，所有API请求计数为0，浏览器pageerror为0。前端播放仅读取静态JSON。在线测试之后另行启动本版FastAPI；五个新模式页面实际创建Run并逐条执行全部四阶段，五个历史模式页面也实际打开。
+
+## 五种攻击与DoS边界
+
+| 攻击 | 未防护业务结果 | 防护结果 | 恢复证据 |
+|---|---|---|---|
+| Spoofing | 2自构造X、声明1；X替代B，后续B受抑制 | X的HMAC FAIL并拒绝，无新X任务 | 新合法B被接受、轨迹转回B并完成 |
+| FDI | 实际捕获B→修改为X，原HMAC保留，CRC PASS；X接管 | HMAC FAIL并拒绝 | 新B接受、执行、完成 |
+| DoS | 实际12pps≥8pps，六条主B的业务接收/接受/执行均为0，保持A | 原洪泛观测仍12pps，过滤攻击流后B真实交付 | B执行并完成，不用DROP攻击包充当恢复 |
+| Eaves | 明文B被读取，2以本地任务跟随B；不发攻击报文 | 3解密C；2捕获密文且知识集合仍只有B | 停止2跟随，3完成C |
+| Replay | 合法A先接收、捕获，随后B接收，再原字节A重放使3转回A | HMAC PASS、DUPLICATE，拒绝旧A | 新合法B实际恢复并完成 |
+
+DoS阈值测试：0、7pps（低于8）全部合法业务正常；8pps（等于）和9、20pps（高于）未防护完全阻断。开启防护后各强度均能接受与执行B。另测配置12、实际只到达6的场景：按6判定，不阻断。没有渐进额外丢包函数。
+
+## 66项需求追溯
+
+下表中的PASS均由已执行的后端测试、数据验证或浏览器检查支撑，不把build等同视觉验收。
+
+| 编号 | 要求 | 结果与直接证据 |
+|---|---|---|
+| 1 | 合法B执行 | PASS，test_normal_last_accepted_wins_and_one_active |
+| 2 | 攻击未收到不执行X | PASS，test_lost_attack_cannot_change_target（开/关防护） |
+| 3 | 接受X唯一有效 | PASS，四阶段测试及record-005/025截图 |
+| 4 | 接管抑制B | PASS，四阶段测试、TASK_SUPPRESSED、record-006/026 |
+| 5 | 拒绝X不激活X | PASS，HMAC/CRC/AES失败测试及数据事件校验 |
+| 6 | 新B恢复 | PASS，四阶段测试、record-012/032/092 |
+| 7 | 场景状态不残留 | PASS，test_role_selection_and_clean_scenario |
+| 8 | 角色源/目标/声明同步 | PASS，10组后端角色测试及online-role-selection-04-07-15 |
+| 9 | 同时到达确定性 | PASS，test_simultaneous_arrival_stable_ordinal |
+| 10 | 2自构造X声明1 | PASS，test_spoof_self_constructed_no_legitimate_key |
+| 11 | 无防护执行X | PASS，Spoofing四阶段测试 |
+| 12 | HMAC开启拒绝X | PASS，Spoofing四阶段测试和SECURITY_CHECKED |
+| 13 | 实际新B恢复 | PASS，Spoofing在线第12条与离线012 |
+| 14 | FDI真实捕获B | PASS，test_fdi_capture_difference_preserves_auth_and_crc |
+| 15 | B实际改X | PASS，同上及modified_fields |
+| 16 | 原HMAC不重算 | PASS，同上逐字段比对 |
+| 17 | 普通校验正确 | PASS，CRC已知向量0xBB3D、损坏CRC拒绝测试 |
+| 18 | FDI无防护执行X | PASS，FDI四阶段测试 |
+| 19 | FDI防护HMAC失败 | PASS，FDI四阶段及实际验签复算 |
+| 20 | DoS低阈正常 | PASS，0/7pps参数化测试 |
+| 21 | 等阈全阻断 | PASS，8pps参数化测试 |
+| 22 | 高阈全阻断 | PASS，9/20pps参数化测试 |
+| 23 | B接受/执行0 | PASS，同上检查三个业务计数增量 |
+| 24 | 防护B恢复 | PASS，所有强度保护测试、record-051 |
+| 25 | 无渐进丢包 | PASS，二值判定、无概率业务损失路径 |
+| 26 | 发送/到达分开 | PASS，配置12发送12实际到达6测试 |
+| 27 | DROP不等于恢复 | PASS，test_dos_uses_arrivals_not_config_and_drop_not_recovery |
+| 28 | 02读明文B | PASS，test_eaves_plain_follow_and_ciphertext_does_not_disclose_C |
+| 29 | 02本地跟随 | PASS，同上及capture_id关联本地任务事件 |
+| 30 | 03解密C | PASS，真实AES-GCM解密及071/072截图 |
+| 31 | 02不能读C | PASS，capture.readable=false及known_waypoint=null |
+| 32 | 02不跟随C | PASS，知识仅B、02任务仍B及072截图 |
+| 33 | 02不获合法密钥 | PASS，攻击者无HMAC键；密钥精确泄漏扫描 |
+| 34 | 先有真实A | PASS，Replay首条发送/接受事件 |
+| 35 | 后有真实B | PASS，Replay第二条接受事件 |
+| 36 | 02捕获A | PASS，capture关联原A发送emission |
+| 37 | 原样重放 | PASS，frame引用和wire SHA完全相同 |
+| 38 | 无防护回A | PASS，test_replay_original_bytes_hmac_pass_freshness_fail |
+| 39 | 防护HMAC通过 | PASS，同上与复算 |
+| 40 | 新鲜度失败 | PASS，同上DUPLICATE |
+| 41 | 拒绝旧A | PASS，保护阶段无旧A激活事件 |
+| 42 | 恰好100条 | PASS，verify_waypoint_offline100 |
+| 43 | 每类20条 | PASS，同上 |
+| 44 | 四阶段完整 | PASS，同上及在线五Run |
+| 45 | 数据与后端一致 | PASS，五Run重新执行逐字段比较 |
+| 46 | ID引用哈希完整 | PASS，验证器与篡改拒绝测试 |
+| 47 | 前端无假报文 | PASS，静态文件读取；100个唯一emission |
+| 48 | 播放不触发仿真 | PASS，无后端浏览器API请求0 |
+| 49 | 重复播放相同 | PASS，重新播放/回退读取同一快照及源Run复现 |
+| 50 | 03唯一目标 | PASS，所有浏览器检查data-active=true数量为1 |
+| 51 | 攻击成功转向 | PASS，后端方向点积测试、005/025/085轨迹截图 |
+| 52 | 失败无错误新轨迹 | PASS，拒绝无TASK_ACTIVATED、轨迹由当前任务积分 |
+| 53 | DoS保持A | PASS，045截图与A后端状态 |
+| 54 | 窃听跟B不跟C | PASS，065/071/072截图与本地任务 |
+| 55 | Replay返回A | PASS，085轨迹、原B方向与新A方向 |
+| 56 | 恢复与事件同步 | PASS，012/032/051/092实际合法接受、目标快照 |
+| 57 | 前后条状态完整 | PASS，105组位置与末状态精确比较 |
+| 58 | 暂停无跳帧 | PASS，暂停时进度与节点位置均保持 |
+| 59 | 刷新和切页 | PASS，刷新未播放、切页playing=false且索引不变 |
+| 60 | 无FastAPI播100 | PASS，offline-results记录实际100次定时播放 |
+| 61 | 原V21不变 | PASS，18,500个文件+ZIP哈希复核 |
+| 62 | 五攻击页打开 | PASS，新在线五页和历史五页浏览器检查 |
+| 63 | 在线Runtime正常 | PASS，新在线五页各20条及原后端496项回归 |
+| 64 | 离线不污染在线 | PASS，API隔离测试、首页零API请求 |
+| 65 | 无关功能回归 | PASS，旧496项、Person-A37、原前端11组 |
+| 66 | 不删除/伪造旧测试 | PASS，原文件差异中无旧测试修改或删除 |
+
+## 已修复问题与边界
+
+首次type-check发现旧TS目标不支持Array.at，改用数组索引；最终检查通过。首次浏览器切页断言发生在懒加载卸载前，已增加onBeforeRouteLeave立即暂停及目标页面等待；完整播放测试重跑通过。首次截图的地图注释靠近X标签、窃听两机标签靠近，已调整注释与攻击者标签位置；最终105组截图重新检查。保留 `verification/browser/offline-failure.json` 和 `failure.png` 作为首次失败记录，不将它们当成最终未解决项。
+
+当前未解决硬性验收失败：无。非失败提示：pytest依赖弃用警告2条、原ECharts chunk体积提示。未验证/不属于本次交付：真实无人机、厂家DLL/二进制协议、真实RF阻断、真实密钥部署、全新Windows机器首次安装；这些不作为PASS宣称。历史模式页面只在浏览器验证打开与连接，旧功能的执行回归依据原后端及前端自动化测试。
+
+动画进行中按当前采样时间展示目标与位置；详情为该主记录完整处理结果。新攻击拒绝不会创建新任务，上一未防护恶意任务须等实际合法恢复报文到达才改变，不能提前恢复。这一过渡在事件与地图中保留。

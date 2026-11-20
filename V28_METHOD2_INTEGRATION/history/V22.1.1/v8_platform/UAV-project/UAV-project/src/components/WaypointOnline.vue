@@ -1,0 +1,32 @@
+<script setup lang="ts">
+import {computed,onBeforeUnmount,ref} from 'vue'
+import WaypointMap from '@/components/topology/WaypointMap.vue'
+import WaypointDetails from '@/components/common/WaypointDetails.vue'
+import {familyNames,phaseNames,uav,type DemoRecord,type DemoConfig,type Sample,type RunEvidence} from '@/types/waypoint'
+const props=defineProps<{family:string}>()
+const sender=ref(1),attacker=ref(2),receiver=ref(3),threshold=ref(8),rate=ref(12)
+const record=ref<DemoRecord|null>(null),samples=ref<Sample[]>([]),history=ref<Sample[]>([]),error=ref(''),busy=ref(false),playing=ref(false),progress=ref(1),token=ref('')
+const config=ref<DemoConfig>({sender:1,attacker:2,receiver:3,family:props.family,waypoints:{A:[-230,-140,60],B:[240,150,60],X:[-230,170,60],C:[210,-150,60]}})
+const evidence=ref<RunEvidence|null>(null)
+const conflict=computed(()=>new Set([sender.value,attacker.value,receiver.value]).size!==3)
+let timer:ReturnType<typeof setInterval>|null=null,last=0,disposed=false
+async function api(path:string,method='GET',body?:unknown){const r=await fetch('/api/waypoint'+path,{method,headers:{'Content-Type':'application/json'},body:body===undefined?undefined:JSON.stringify(body)});if(!r.ok)throw new Error(`${r.status}: ${await r.text()}`);return r.json()}
+function pause(){playing.value=false;if(timer)clearInterval(timer);timer=null}
+async function stopFollow(){pause();busy.value=true;try{await api(`/runs/${token.value}/operator-stop-follow`,'POST',{operator_id:'operator:ui'});busy.value=false;await step()}catch(e){error.value=String(e)}finally{busy.value=false}}
+async function step(){if(busy.value||!token.value||record.value?.family_index===20)return;busy.value=true;try{const data=await api(`/runs/${token.value}/step`,'POST');if(disposed)return;history.value.push(...samples.value);record.value=data.record;samples.value=data.trajectory;config.value=data.config;evidence.value=await api(`/runs/${token.value}`);progress.value=playing.value?0:1}catch(e){error.value=`在线航点服务未完成：${String(e)}。请启动 FastAPI 8114。`;pause()}finally{busy.value=false}}
+function resume(){if(!token.value||record.value?.family_index===20&&progress.value>=1)return;playing.value=true;last=performance.now();timer=setInterval(()=>{const now=performance.now();if(!busy.value)progress.value=Math.min(1,progress.value+(now-last)/3000);last=now;if(progress.value>=1&&!busy.value){if(record.value?.family_index===20)pause();else void step()}},40)}
+async function start(){pause();busy.value=true;error.value='';try{const previous=token.value;const result=await api('/runs','POST',{family:props.family,sender:sender.value,attacker:attacker.value,receiver:receiver.value,flood_pps:rate.value,dos_threshold_pps:threshold.value});if(disposed)return;token.value=result.token;config.value=result.config;record.value=null;samples.value=[];history.value=[];evidence.value=null;if(previous)await api(`/runs/${previous}`,'DELETE');busy.value=false;resume();await step()}catch(e){error.value=`无法启动在线航点仿真：${String(e)}。需要 FastAPI 8114。`}finally{busy.value=false}}
+onBeforeUnmount(()=>{disposed=true;pause()})
+const descriptions:Record<string,string>={SPOOFING:'攻击者自行构造X并冒充合法源；HMAC失败后拒绝X，真实合法B报文恢复任务。',FDI:'捕获真实B帧，修改B→X，保留原序列号、时间戳和HMAC；CRC与HMAC分别验证。',DOS:'实际洪泛到达速率达到阈值时，未防护的B业务全部阻断；前置过滤后真实B重新交付。',EAVESDROPPING:'明文B可被监听并用于攻击者本地跟随；开启AES-GCM后，由操作人员独立停止跟随并原地HOLD；接收者执行加密C，监听者无法获取C。第10条后可点击停止跟随，继续推进也会执行明确记录的演示操作。',REPLAY:'捕获真实历史A，B接受后字节不变地重发A；防护时HMAC通过、新鲜度失败。'}
+</script>
+<template>
+ <div class="online-waypoint"><h1>{{familyNames[family]}} <small>WAYPOINT_DEMO · 在线模式</small></h1><p>{{descriptions[family]}}</p>
+  <section class="panel online-controls"><label v-for="role in ['sender','attacker','receiver']" :key="role">{{role==='sender'?'合法发送':role==='attacker'?'攻击节点':'接收执行'}}<select :value="role==='sender'?sender:role==='attacker'?attacker:receiver" :disabled="playing||busy" @change="role==='sender'?sender=Number(($event.target as HTMLSelectElement).value):role==='attacker'?attacker=Number(($event.target as HTMLSelectElement).value):receiver=Number(($event.target as HTMLSelectElement).value)"><option v-for="n in 15" :key="n" :value="n">{{uav(n)}}</option></select></label><template v-if="family==='DOS'"><label>阈值pps<input v-model.number="threshold" type="number" min="1"/></label><label>洪泛pps<input v-model.number="rate" type="number" min="0" max="1000"/></label></template><button :disabled="busy||conflict" @click="start">启动新航点场景</button><button :disabled="!token||busy" @click="playing?pause():resume()">{{playing?'暂停':'继续'}}</button><button :disabled="playing||busy||!token||record?.family_index===20" @click="step">推进下一条</button><button v-if="family==='EAVESDROPPING'" :disabled="busy||record?.family_index!==10||!!record?.operator_stop_event_id" @click="stopFollow" title="先开启AES-GCM，再由操作人员停止跟随，随后发送加密C">停止{{uav(attacker)}}跟随</button><RouterLink :to="{query:{mode:'legacy'}}">V21历史模式</RouterLink><b v-if="conflict">三个角色不能重复</b></section>
+  <p v-if="error" role="alert">{{error}}</p><div class="phase">{{phaseNames[record?.phase??'']||'等待启动'}} · {{record?.family_index||0}}/20 <span>状态切换和飞行轨迹均来自后端</span></div>
+  <div class="online-grid"><WaypointMap :record="record" :config="config" :samples="samples" :progress="progress" :history="history"/><WaypointDetails :record="record" :evidence="evidence"/></div>
+  <p class="disclaimer">15机直接通信；攻击接管为显式业务仲裁抽象，不等同无线物理截断。DoS为应用完全阻断模型，不是实测无线丢包。坐标仅用于仿真。首页离线回放不需要FastAPI。</p>
+ </div>
+</template>
+<style scoped>
+h1{font-size:24px}h1 small{font-size:13px;font-weight:400;color:#73859b}.online-waypoint>p{font-size:13px;color:#687b92;line-height:1.7}.online-controls{display:flex;align-items:center;gap:10px;padding:15px;flex-wrap:wrap}.online-controls label{font-size:12px;color:#637991}.online-controls select,.online-controls input{margin-left:5px;border:1px solid #d1ddea;border-radius:5px;padding:5px;width:85px}.online-controls button{border:1px solid #bfcfe3;background:#edf5ff;color:#245d9d;padding:8px;border-radius:6px;font-size:12px}.online-controls a{font-size:12px;color:#778ba4}.online-grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:16px}.phase{font-size:14px;font-weight:700;padding:16px 0;color:#2969ac}.phase span{font-size:11px;font-weight:400;color:#8b99aa;margin-left:16px}.disclaimer{font-size:11px!important}[role=alert]{color:#c43e4f!important}@media(max-width:1100px){.online-grid{grid-template-columns:1fr}}
+</style>

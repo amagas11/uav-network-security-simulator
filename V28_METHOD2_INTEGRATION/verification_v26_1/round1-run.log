@@ -1,0 +1,28 @@
+presentation 0
+closure 0
+replay-audit 0
+type-check 0
+offline100 0
+person-a 0
+backend 0
+build 0
+labels 1
+browser-tamper 0
+browser-interaction 0
+browser-playback 0
+browser-matrix 0
+Traceback (most recent call last):
+  File "D:\PhD\��Ŀ\����������Ŀ\���˻����繥������ƽ̨\V26_1_DISPLAY_TEXT_FIX\verification_v26_1\verify.py", line 31, in <module>
+    for f in [pool.submit(run,*j) for j in jobs]:f.result()
+                                                 ~~~~~~~~^^
+  File "C:\Users\75674\AppData\Local\Programs\Python\Python313\Lib\concurrent\futures\_base.py", line 456, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\75674\AppData\Local\Programs\Python\Python313\Lib\concurrent\futures\_base.py", line 401, in __get_result
+    raise self._exception
+  File "C:\Users\75674\AppData\Local\Programs\Python\Python313\Lib\concurrent\futures\thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+  File "D:\PhD\��Ŀ\����������Ŀ\���˻����繥������ƽ̨\V26_1_DISPLAY_TEXT_FIX\verification_v26_1\verify.py", line 13, in run
+    if rc:raise RuntimeError(name+' failed')
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: labels failed

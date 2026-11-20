@@ -1,0 +1,1053 @@
+{
+  "result": "PASS",
+  "mode": "navigation",
+  "environment": {
+    "chrome": "156.0.8078.80",
+    "node": "v24.19.0",
+    "index_sha256": "c248926b13ccb98c6b8b9c7d44f4dea60aeefed9ac42374f0f26e5d3546e7de6"
+  },
+  "checks": [
+    {
+      "route": "/",
+      "phase": "正常通信",
+      "starts": [
+        {
+          "index": 40,
+          "progress": 0,
+          "time": 0,
+          "decision": "IN_FLIGHT"
+        }
+      ],
+      "playingProgress": 0.053866666669646894,
+      "result": "PASS"
+    },
+    {
+      "route": "/",
+      "phase": "攻击发生",
+      "starts": [
+        {
+          "index": 44,
+          "progress": 0,
+          "time": 8.08,
+          "decision": "IN_FLIGHT"
+        },
+        {
+          "index": 44,
+          "progress": 0,
+          "time": 8.08,
+          "decision": "IN_FLIGHT"
+        }
+      ],
+      "playingProgress": 0.05626666667064031,
+      "result": "PASS"
+    },
+    {
+      "route": "/",
+      "phase": "防护生效",
+      "starts": [
+        {
+          "index": 50,
+          "progress": 0,
+          "time": 20.32,
+          "decision": "IN_FLIGHT"
+        },
+        {
+          "index": 50,
+          "progress": 0,
+          "time": 20.32,
+          "decision": "IN_FLIGHT"
+        }
+      ],
+      "playingProgress": 0.05466666666666667,
+      "result": "PASS"
+    },
+    {
+      "route": "/",
+      "phase": "停止攻击与恢复",
+      "starts": [
+        {
+          "index": 56,
+          "progress": 0,
+          "time": 32.56,
+          "decision": "IN_FLIGHT"
+        },
+        {
+          "index": 56,
+          "progress": 0,
+          "time": 32.56,
+          "decision": "IN_FLIGHT"
+        }
+      ],
+      "playingProgress": 0.053366666664679846,
+      "result": "PASS"
+    },
+    {
+      "route": "/",
+      "count": 100,
+      "defaults": true,
+      "bounds": true,
+      "queueVisible": true,
+      "tabIsolation": true,
+      "completedButton": true,
+      "explicitRestart": true,
+      "rapidStages": true,
+      "result": "PASS"
+    },
+    {
+      "route": "/spoofing",
+      "phase": "正常通信",
+      "starts": [
+        {
+          "index": 0,
+          "progress": 0,
+          "time": 0,
+          "decision": "IN_FLIGHT"
+        },
+        {
+          "index": 0,
+          "progress": 0,
+          "time": 0,
+          "decision": "IN_FLIGHT"
+        }
+      ],
+      "playingProgress": 0.026799999999503298,
+      "result": "PASS"
+    },
+    {
+      "route": "/spoofing",
+      "phase": "攻击发生",
+      "starts": [
+        {
+          "index": 4,
+          "progress": 0,
+          "time": 8.08,
+          "decision": "IN_FLIGHT"
+        },
+        {
+          "index": 4,
+          "progress": 0,
+          "time": 8.08,
+          "decision": "IN_FLIGHT"
+        }
+      ],
+      "playingProgress": 0.026883333332836625,
+      "result": "PASS"
+    },
+    {
+      "route": "/spoofing",
+      "phase": "防护生效",
+      "starts": [
+        {
+          "index": 10,
+          "progress": 0,
+          "time": 20.14,
+          "decision": "IN_FLIGHT"
+        },
+        {
+          "index": 10,
+          "progress": 0,
+          "time": 20.14,
+          "decision": "IN_FLIGHT"
+        }
+      ],
+      "playingProgress": 0.027283333333830036,
+      "result": "PASS"
+    },
+    {
+      "route": "/spoofing",
+      "phase": "停止攻击与恢复",
+      "starts": [
+        {
+          "index": 16,
+          "progress": 0,
+          "time": 32.2,
+          "decision": "IN_FLIGHT"
+        },
+        {
+          "index": 16,
+          "progress": 0,
+          "time": 32.2,
+          "decision": "IN_FLIGHT"
+        }
+      ],
+      "playingProgress": 0.02718333333233992,
+      "result": "PASS"
+    },
+    {
+      "route": "/spoofing",
+      "count": 20,
+      "defaults": true,
+      "bounds": true,
+      "queueVisible": true,
+      "tabIsolation": true,
+      "completedButton": true,
+      "explicitRestart": true,
+      "rapidStages": true,
+      "result": "PASS"
+    },
+    {
+      "route": "/fdi",
+      "phase": "正常通信",
+      "starts": [
+        {
+          "index": 0,
+          "progress": 0,
+          "time": 0,
+          "decision": "IN_FLIGHT"
+        },
+        {
+          "index": 0,
+          "progress": 0,
+          "time": 0,
+          "decision": "IN_FLIGHT"
+        }
+      ],
+      "playingProgress": 0.028900000000993412,
+      "result": "PASS"
+    },
+    {
+      "route": "/fdi",
+      "phase": "攻击发生",
+      "starts": [
+        {
+          "index": 4,
+          "progress": 0,
+          "time": 8.08,
+          "decision": "IN_FLIGHT"
+        },
+        {
+          "index": 4,
+          "progress": 0,
+          "time": 8.08,
+          "decision": "IN_FLIGHT"
+        }
+      ],
+      "playingProgress": 0.02686666666716337,
+      "result": "PASS"
+    },
+    {
+      "route": "/fdi",
+      "phase": "防护生效",
+      "starts": [
+        {
+          "index": 10,
+          "progress": 0,
+          "time": 20.2,
+          "decision": "IN_FLIGHT"
+        },
+        {
+          "index": 10,
+          "progress": 0,
+          "time": 20.2,
+          "decision": "IN_FLIGHT"
+        }
+      ],
+      "playingProgress": 0.02675,
+      "result": "PASS"
+    },
+    {
+      "route": "/fdi",
+      "phase": "停止攻击与恢复",
+      "starts": [
+        {
+          "index": 16,
+          "progress": 0,
+          "time": 32.32,
+          "decision": "IN_FLIGHT"
+        },
+        {
+          "index": 16,
+          "progress": 0,
+          "time": 32.32,
+          "decision": "IN_FLIGHT"
+        }
+      ],
+      "playingProgress": 0.026733333331843218,
+      "result": "PASS"
+    },
+    {
+      "route": "/fdi",
+      "count": 20,
+      "defaults": true,
+      "bounds": true,
+      "queueVisible": true,
+      "tabIsolation": true,
+      "completedButton": true,
+      "explicitRestart": true,
+      "rapidStages": true,
+      "result": "PASS"
+    },
+    {
+      "route": "/dos",
+      "phase": "正常通信",
+      "starts": [
+        {
+          "index": 0,
+          "progress": 0,
+          "time": 0,
+          "decision": "IN_FLIGHT"
+        },
+        {
+          "index": 0,
+          "progress": 0,
+          "time": 0,
+          "decision": "IN_FLIGHT"
+        }
+      ],
+      "playingProgress": 0.028749999999999998,
+      "result": "PASS"
+    },
+    {
+      "route": "/dos",
+      "phase": "攻击发生",
+      "starts": [
+        {
+          "index": 4,
+          "progress": 0,
+          "time": 8.08,
+          "decision": "IN_FLIGHT"
+        },
+        {
+          "index": 4,
+          "progress": 0,
+          "time": 8.08,
+          "decision": "IN_FLIGHT"
+        }
+      ],
+      "playingProgress": 0.027550000001986822,
+      "result": "PASS"
+    },
+    {
+      "route": "/dos",
+      "phase": "防护生效",
+      "starts": [
+        {
+          "index": 10,
+          "progress": 0,
+          "time": 20.32,
+          "decision": "IN_FLIGHT"
+        },
+        {
+          "index": 10,
+          "progress": 0,
+          "time": 20.32,
+          "decision": "IN_FLIGHT"
+        }
+      ],
+      "playingProgress": 0.02765000000099341,
+      "result": "PASS"
+    },
+    {
+      "route": "/dos",
+      "phase": "停止攻击与恢复",
+      "starts": [
+        {
+          "index": 16,
+          "progress": 0,
+          "time": 32.56,
+          "decision": "IN_FLIGHT"
+        },
+        {
+          "index": 16,
+          "progress": 0,
+          "time": 32.56,
+          "decision": "IN_FLIGHT"
+        }
+      ],
+      "playingProgress": 0.028266666665673255,
+      "result": "PASS"
+    },
+    {
+      "route": "/dos",
+      "count": 20,
+      "defaults": true,
+      "bounds": true,
+      "queueVisible": true,
+      "tabIsolation": true,
+      "completedButton": true,
+      "explicitRestart": true,
+      "rapidStages": true,
+      "result": "PASS"
+    },
+    {
+      "route": "/eavesdropping",
+      "phase": "正常通信",
+      "starts": [
+        {
+          "index": 0,
+          "progress": 0,
+          "time": 0,
+          "decision": "IN_FLIGHT"
+        },
+        {
+          "index": 0,
+          "progress": 0,
+          "time": 0,
+          "decision": "IN_FLIGHT"
+        }
+      ],
+      "playingProgress": 0.02756666666517655,
+      "result": "PASS"
+    },
+    {
+      "route": "/eavesdropping",
+      "phase": "攻击发生",
+      "starts": [
+        {
+          "index": 4,
+          "progress": 0,
+          "time": 8.08,
+          "decision": "IN_FLIGHT"
+        },
+        {
+          "index": 4,
+          "progress": 0,
+          "time": 8.08,
+          "decision": "IN_FLIGHT"
+        }
+      ],
+      "playingProgress": 0.027516666665673255,
+      "result": "PASS"
+    },
+    {
+      "route": "/eavesdropping",
+      "phase": "防护生效",
+      "starts": [
+        {
+          "index": 10,
+          "progress": 0,
+          "time": 20.2,
+          "decision": "IN_FLIGHT"
+        },
+        {
+          "index": 10,
+          "progress": 0,
+          "time": 20.2,
+          "decision": "IN_FLIGHT"
+        }
+      ],
+      "playingProgress": 0.02905000000198682,
+      "result": "PASS"
+    },
+    {
+      "route": "/eavesdropping",
+      "phase": "停止攻击与恢复",
+      "starts": [
+        {
+          "index": 16,
+          "progress": 0,
+          "time": 32.32,
+          "decision": "IN_FLIGHT"
+        },
+        {
+          "index": 16,
+          "progress": 0,
+          "time": 32.32,
+          "decision": "IN_FLIGHT"
+        }
+      ],
+      "playingProgress": 0.02721666666616996,
+      "result": "PASS"
+    },
+    {
+      "route": "/eavesdropping",
+      "count": 20,
+      "defaults": true,
+      "bounds": true,
+      "queueVisible": true,
+      "tabIsolation": true,
+      "completedButton": true,
+      "explicitRestart": true,
+      "rapidStages": true,
+      "result": "PASS"
+    },
+    {
+      "route": "/replay",
+      "phase": "正常通信",
+      "starts": [
+        {
+          "index": 0,
+          "progress": 0,
+          "time": 0,
+          "decision": "IN_FLIGHT"
+        },
+        {
+          "index": 0,
+          "progress": 0,
+          "time": 0,
+          "decision": "IN_FLIGHT"
+        }
+      ],
+      "playingProgress": 0.026816666667660076,
+      "result": "PASS"
+    },
+    {
+      "route": "/replay",
+      "phase": "攻击发生",
+      "starts": [
+        {
+          "index": 4,
+          "progress": 0,
+          "time": 8.08,
+          "decision": "IN_FLIGHT"
+        },
+        {
+          "index": 4,
+          "progress": 0,
+          "time": 8.08,
+          "decision": "IN_FLIGHT"
+        }
+      ],
+      "playingProgress": 0.02675,
+      "result": "PASS"
+    },
+    {
+      "route": "/replay",
+      "phase": "防护生效",
+      "starts": [
+        {
+          "index": 10,
+          "progress": 0,
+          "time": 20.14,
+          "decision": "IN_FLIGHT"
+        },
+        {
+          "index": 10,
+          "progress": 0,
+          "time": 20.14,
+          "decision": "IN_FLIGHT"
+        }
+      ],
+      "playingProgress": 0.02753333333383004,
+      "result": "PASS"
+    },
+    {
+      "route": "/replay",
+      "phase": "停止攻击与恢复",
+      "starts": [
+        {
+          "index": 16,
+          "progress": 0,
+          "time": 32.2,
+          "decision": "IN_FLIGHT"
+        },
+        {
+          "index": 16,
+          "progress": 0,
+          "time": 32.2,
+          "decision": "IN_FLIGHT"
+        }
+      ],
+      "playingProgress": 0.02743333333233992,
+      "result": "PASS"
+    },
+    {
+      "route": "/replay",
+      "count": 20,
+      "defaults": true,
+      "bounds": true,
+      "queueVisible": true,
+      "tabIsolation": true,
+      "completedButton": true,
+      "explicitRestart": true,
+      "rapidStages": true,
+      "result": "PASS"
+    }
+  ],
+  "requests": [
+    {
+      "url": "http://127.0.0.1:4192/",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4192/assets/index-DBJ27Wre.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4192/assets/index-DLYiqXi6.css",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4192/assets/OverviewView-g1w3SRvT.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4192/assets/ReportScopeSummary-B4S7OmSz.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4192/assets/ReportScopeSummary-0wdnKayW.css",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4192/assets/MetricCard-DyxwrHNv.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4192/assets/MetricCard-BeO92Oxd.css",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4192/assets/TimeSeriesChart-BMtuMMaH.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4192/assets/TimeSeriesChart-CUcTS6fv.css",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4192/assets/OverviewView-KI-FaFG_.css",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4192/waypoint-offline/v1/manifest.json",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4192/waypoint-offline/v1/records.json",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4192/waypoint-offline/v1/spoofing.json",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4192/waypoint-offline/v1/fdi.json",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4192/waypoint-offline/v1/dos.json",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4192/waypoint-offline/v1/eavesdropping.json",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4192/waypoint-offline/v1/replay.json",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4192/spoofing",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4192/assets/index-DBJ27Wre.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4192/assets/index-DLYiqXi6.css",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4192/assets/SpoofingView-BkdhVN3F.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4192/assets/ScenarioContextNotice.vue_vue_type_script_setup_true_lang-DMRJEmZ-.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4192/assets/ReportScopeSummary-B4S7OmSz.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4192/assets/ReportScopeSummary-0wdnKayW.css",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4192/assets/ScenarioContextNotice-CG9kv20S.css",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4192/assets/TimeSeriesChart-BMtuMMaH.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4192/assets/TimeSeriesChart-CUcTS6fv.css",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4192/assets/AttackEvaluationPanel-m-kviDs7.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4192/assets/AttackEvaluationPanel-zyIVIGnv.css",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4192/assets/ApplicationHmacCard-Bbw71uZn.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4192/assets/ApplicationHmacCard-DGZUMMVS.css",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4192/assets/reportSeries-BlfVwXKs.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4192/assets/SpoofingView-BMeJD1gv.css",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4192/waypoint-offline/v1/manifest.json",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4192/waypoint-offline/v1/records.json",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4192/waypoint-offline/v1/spoofing.json",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4192/waypoint-offline/v1/fdi.json",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4192/waypoint-offline/v1/dos.json",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4192/waypoint-offline/v1/eavesdropping.json",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4192/waypoint-offline/v1/replay.json",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4192/fdi",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4192/assets/index-DBJ27Wre.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4192/assets/index-DLYiqXi6.css",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4192/assets/FdiView-BikBzzFW.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4192/assets/ScenarioContextNotice.vue_vue_type_script_setup_true_lang-DMRJEmZ-.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4192/assets/ReportScopeSummary-B4S7OmSz.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4192/assets/ReportScopeSummary-0wdnKayW.css",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4192/assets/ScenarioContextNotice-CG9kv20S.css",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4192/assets/TimeSeriesChart-BMtuMMaH.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4192/assets/TimeSeriesChart-CUcTS6fv.css",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4192/assets/AttackEvaluationPanel-m-kviDs7.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4192/assets/AttackEvaluationPanel-zyIVIGnv.css",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4192/assets/ApplicationHmacCard-Bbw71uZn.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4192/assets/ApplicationHmacCard-DGZUMMVS.css",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4192/assets/reportSeries-BlfVwXKs.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4192/assets/FdiView-gKeMpO5X.css",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4192/waypoint-offline/v1/manifest.json",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4192/waypoint-offline/v1/records.json",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4192/waypoint-offline/v1/spoofing.json",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4192/waypoint-offline/v1/fdi.json",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4192/waypoint-offline/v1/dos.json",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4192/waypoint-offline/v1/eavesdropping.json",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4192/waypoint-offline/v1/replay.json",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4192/dos",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4192/assets/index-DBJ27Wre.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4192/assets/index-DLYiqXi6.css",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4192/assets/DosView-ae0mA8KH.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4192/assets/ScenarioContextNotice.vue_vue_type_script_setup_true_lang-DMRJEmZ-.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4192/assets/ReportScopeSummary-B4S7OmSz.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4192/assets/ReportScopeSummary-0wdnKayW.css",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4192/assets/ScenarioContextNotice-CG9kv20S.css",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4192/assets/TimeSeriesChart-BMtuMMaH.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4192/assets/TimeSeriesChart-CUcTS6fv.css",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4192/assets/AttackEvaluationPanel-m-kviDs7.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4192/assets/AttackEvaluationPanel-zyIVIGnv.css",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4192/assets/DosView-BY-tMiNH.css",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4192/waypoint-offline/v1/manifest.json",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4192/waypoint-offline/v1/records.json",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4192/waypoint-offline/v1/spoofing.json",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4192/waypoint-offline/v1/fdi.json",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4192/waypoint-offline/v1/dos.json",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4192/waypoint-offline/v1/eavesdropping.json",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4192/waypoint-offline/v1/replay.json",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4192/eavesdropping",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4192/assets/index-DBJ27Wre.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4192/assets/index-DLYiqXi6.css",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4192/assets/EavesdroppingView-BerAwXQY.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4192/assets/ScenarioContextNotice.vue_vue_type_script_setup_true_lang-DMRJEmZ-.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4192/assets/ReportScopeSummary-B4S7OmSz.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4192/assets/ReportScopeSummary-0wdnKayW.css",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4192/assets/ScenarioContextNotice-CG9kv20S.css",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4192/assets/MetricCard-DyxwrHNv.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4192/assets/MetricCard-BeO92Oxd.css",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4192/assets/EavesdroppingView-f--Y9Svx.css",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4192/waypoint-offline/v1/manifest.json",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4192/waypoint-offline/v1/records.json",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4192/waypoint-offline/v1/spoofing.json",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4192/waypoint-offline/v1/fdi.json",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4192/waypoint-offline/v1/dos.json",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4192/waypoint-offline/v1/eavesdropping.json",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4192/waypoint-offline/v1/replay.json",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4192/replay",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4192/assets/index-DBJ27Wre.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4192/assets/index-DLYiqXi6.css",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4192/assets/ReplayView-CtN5CJAf.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4192/assets/ScenarioContextNotice.vue_vue_type_script_setup_true_lang-DMRJEmZ-.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4192/assets/ReportScopeSummary-B4S7OmSz.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4192/assets/ReportScopeSummary-0wdnKayW.css",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4192/assets/ScenarioContextNotice-CG9kv20S.css",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4192/assets/TimeSeriesChart-BMtuMMaH.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4192/assets/TimeSeriesChart-CUcTS6fv.css",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4192/assets/AttackEvaluationPanel-m-kviDs7.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4192/assets/AttackEvaluationPanel-zyIVIGnv.css",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4192/assets/reportSeries-BlfVwXKs.js",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4192/assets/ReplayView-BDKQ3BUm.css",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4192/waypoint-offline/v1/manifest.json",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4192/waypoint-offline/v1/records.json",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4192/waypoint-offline/v1/spoofing.json",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4192/waypoint-offline/v1/fdi.json",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4192/waypoint-offline/v1/dos.json",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4192/waypoint-offline/v1/eavesdropping.json",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4192/waypoint-offline/v1/replay.json",
+      "method": "GET"
+    }
+  ],
+  "errors": [],
+  "backend": "NOT_STARTED"
+}

@@ -1,0 +1,17 @@
+COMMAND ['C:\\Program Files\\nodejs\\npm.cmd', 'run', 'test:closure']
+CWD D:\PhD\项目\基础科研项目\无人机网络攻防仿真平台\V26_1_DISPLAY_TEXT_FIX\v8_platform\UAV-project\UAV-project
+
+> uav-project@0.0.0 test:closure
+> node scripts/verify-final-closure.mjs && node scripts/verify-data-truth.mjs && node scripts/verify-presentation.mjs && node scripts/verify-v17-schedules.mjs && node scripts/verify-refined.mjs && node scripts/verify-v19.mjs && node scripts/verify-v20.mjs && node scripts/verify-v20-final.mjs && node scripts/verify-v20-revised.mjs && node scripts/verify-v21.mjs && node scripts/verify-v21-final.mjs
+
+Frontend closure checks passed: directed topology + target DoS evidence + chart lifecycle + 5 family views + truth/evaluation boundaries
+Frontend data-truth checks passed: 600-event retention, run totals, report trends, table semantics, HMAC disclosure, and session history
+Presentation regression: real Pinia polling, stage, 409/500/recovery, retry interval, dedup, lifecycle and SVG clipping PASS
+V17 actual builders: 30 schedules and invalid-input assertions PASS
+FDI per-message truth/online join: matched event IDs only, no unrelated latest-report fallback PASS
+V19 real builders + per-message joins + disjoint business/frame sets PASS
+V20 per-copy origin, transmission, online report and waiting isolation PASS
+V20 FINAL GCS report/summary/action scope, retries, requested-not-executed PASS
+V20 FINAL REVISED: explicit detector scope and evidence-only Eaves progress PASS
+V21: scoped additive target evaluation, N/A, eight removals and retained causal details PASS
+V21_FINAL count, missing/false, metadata, removed Info/footer PASS

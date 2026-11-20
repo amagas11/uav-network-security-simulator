@@ -1,0 +1,12 @@
+COMMAND ['C:\\Program Files\\nodejs\\node.EXE', 'scripts/verify-v261-labels.mjs']
+CWD D:\PhD\项目\基础科研项目\无人机网络攻防仿真平台\V26_1_DISPLAY_TEXT_FIX\v8_platform\UAV-project\UAV-project
+file:///D:/PhD/%E9%A1%B9%E7%9B%AE/%E5%9F%BA%E7%A1%80%E7%A7%91%E7%A0%94%E9%A1%B9%E7%9B%AE/%E6%97%A0%E4%BA%BA%E6%9C%BA%E7%BD%91%E7%BB%9C%E6%94%BB%E9%98%B2%E4%BB%BF%E7%9C%9F%E5%B9%B3%E5%8F%B0/V26_1_DISPLAY_TEXT_FIX/v8_platform/UAV-project/UAV-project/scripts/verify-v261-labels.mjs:88
+if(failure)throw Error(failure)
+                 ^
+
+Error: AssertionError [ERR_ASSERTION]: 318.84556684256904,250 != 318.8455810546875,250
+    at near (file:///D:/PhD/%E9%A1%B9%E7%9B%AE/%E5%9F%BA%E7%A1%80%E7%A7%91%E7%A0%94%E9%A1%B9%E7%9B%AE/%E6%97%A0%E4%BA%BA%E6%9C%BA%E7%BD%91%E7%BB%9C%E6%94%BB%E9%98%B2%E4%BB%BF%E7%9C%9F%E5%B9%B3%E5%8F%B0/V26_1_DISPLAY_TEXT_FIX/v8_platform/UAV-project/UAV-project/scripts/verify-v261-labels.mjs:14:19)
+    at file:///D:/PhD/%E9%A1%B9%E7%9B%AE/%E5%9F%BA%E7%A1%80%E7%A7%91%E7%A0%94%E9%A1%B9%E7%9B%AE/%E6%97%A0%E4%BA%BA%E6%9C%BA%E7%BD%91%E7%BB%9C%E6%94%BB%E9%98%B2%E4%BB%BF%E7%9C%9F%E5%B9%B3%E5%8F%B0/V26_1_DISPLAY_TEXT_FIX/v8_platform/UAV-project/UAV-project/scripts/verify-v261-labels.mjs:47:7
+    at file:///D:/PhD/%E9%A1%B9%E7%9B%AE/%E5%9F%BA%E7%A1%80%E7%A7%91%E7%A0%94%E9%A1%B9%E7%9B%AE/%E6%97%A0%E4%BA%BA%E6%9C%BA%E7%BD%91%E7%BB%9C%E6%94%BB%E9%98%B2%E4%BB%BF%E7%9C%9F%E5%B9%B3%E5%8F%B0/V26_1_DISPLAY_TEXT_FIX/v8_platform/UAV-project/UAV-project/scripts/verify-v261-labels.mjs:88:18
+
+Node.js v24.19.0

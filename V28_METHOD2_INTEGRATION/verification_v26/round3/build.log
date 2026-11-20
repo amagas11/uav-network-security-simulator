@@ -1,0 +1,53 @@
+['C:\\Program Files\\nodejs\\npm.cmd', 'run', 'build']
+D:\PhD\项目\基础科研项目\无人机网络攻防仿真平台\V26_FINAL_PRESENTATION_LAYOUT\v8_platform\UAV-project\UAV-project
+
+> uav-project@0.0.0 build
+> run-p type-check "build-only {@}" --
+
+
+> uav-project@0.0.0 type-check
+> vue-tsc --build
+
+
+> uav-project@0.0.0 build-only
+> vite build
+
+vite v7.3.0 building client environment for production...
+transforming...
+✓ 708 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                                                        0.51 kB │ gzip:   0.36 kB
+dist/assets/AttackEvaluationPanel-zyIVIGnv.css                                         0.44 kB │ gzip:   0.27 kB
+dist/assets/SpoofingView-BMeJD1gv.css                                                  1.00 kB │ gzip:   0.40 kB
+dist/assets/MetricCard-BeO92Oxd.css                                                    1.21 kB │ gzip:   0.49 kB
+dist/assets/FdiView-gKeMpO5X.css                                                       1.35 kB │ gzip:   0.52 kB
+dist/assets/TimeSeriesChart-CUcTS6fv.css                                               1.52 kB │ gzip:   0.67 kB
+dist/assets/ReplayView-BDKQ3BUm.css                                                    1.58 kB │ gzip:   0.59 kB
+dist/assets/OverviewView-KI-FaFG_.css                                                  1.64 kB │ gzip:   0.66 kB
+dist/assets/EavesdroppingView-f--Y9Svx.css                                             1.93 kB │ gzip:   0.62 kB
+dist/assets/DosView-BY-tMiNH.css                                                       2.04 kB │ gzip:   0.66 kB
+dist/assets/ScenarioContextNotice-CG9kv20S.css                                         2.05 kB │ gzip:   0.66 kB
+dist/assets/ApplicationHmacCard-DGZUMMVS.css                                           2.85 kB │ gzip:   0.75 kB
+dist/assets/index-DLYiqXi6.css                                                        12.69 kB │ gzip:   3.61 kB
+dist/assets/ReportScopeSummary-0wdnKayW.css                                           23.92 kB │ gzip:   5.62 kB
+dist/assets/MetricCard-DyxwrHNv.js                                                     0.52 kB │ gzip:   0.35 kB
+dist/assets/reportSeries-BlfVwXKs.js                                                   1.09 kB │ gzip:   0.63 kB
+dist/assets/ApplicationHmacCard-Bbw71uZn.js                                            4.66 kB │ gzip:   2.03 kB
+dist/assets/OverviewView-g1w3SRvT.js                                                   5.96 kB │ gzip:   2.65 kB
+dist/assets/AttackEvaluationPanel-m-kviDs7.js                                          7.11 kB │ gzip:   2.59 kB
+dist/assets/EavesdroppingView-BerAwXQY.js                                              7.81 kB │ gzip:   3.37 kB
+dist/assets/SpoofingView-BkdhVN3F.js                                                   8.80 kB │ gzip:   3.60 kB
+dist/assets/ScenarioContextNotice.vue_vue_type_script_setup_true_lang-DMRJEmZ-.js      9.51 kB │ gzip:   3.67 kB
+dist/assets/FdiView-BikBzzFW.js                                                       10.10 kB │ gzip:   4.02 kB
+dist/assets/ReplayView-CtN5CJAf.js                                                    10.28 kB │ gzip:   4.11 kB
+dist/assets/DosView-ae0mA8KH.js                                                       11.45 kB │ gzip:   4.52 kB
+dist/assets/ReportScopeSummary-B4S7OmSz.js                                            80.83 kB │ gzip:  29.85 kB
+dist/assets/index-DBJ27Wre.js                                                        125.99 kB │ gzip:  49.47 kB
+dist/assets/TimeSeriesChart-BMtuMMaH.js                                            1,040.31 kB │ gzip: 345.26 kB
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 7.30s

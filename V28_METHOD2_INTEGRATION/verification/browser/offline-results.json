@@ -1,0 +1,913 @@
+{
+  "result": "PASS",
+  "backend": "NOT_STARTED",
+  "checks": [
+    "default3s, actual movement, pause freezes frame and index, resume",
+    "100 real timer records, 3 resolutions, unique active target, all boundaries, back/next, refresh, route cleanup, five online pages open, zero API requests"
+  ],
+  "samples": [
+    {
+      "index": 0,
+      "seconds": 1.5,
+      "progress": 0,
+      "playing": true,
+      "completed": false,
+      "family": "SPOOFING",
+      "active": "B"
+    },
+    {
+      "index": 1,
+      "seconds": 1.5,
+      "progress": 0,
+      "playing": true,
+      "completed": false,
+      "family": "SPOOFING",
+      "active": "B"
+    },
+    {
+      "index": 2,
+      "seconds": 1.5,
+      "progress": 0.052200000007947285,
+      "playing": true,
+      "completed": false,
+      "family": "SPOOFING",
+      "active": "B"
+    },
+    {
+      "index": 3,
+      "seconds": 1.5,
+      "progress": 0.029599999984105427,
+      "playing": true,
+      "completed": false,
+      "family": "SPOOFING",
+      "active": "B"
+    },
+    {
+      "index": 4,
+      "seconds": 1.5,
+      "progress": 0.061200000007947286,
+      "playing": true,
+      "completed": false,
+      "family": "SPOOFING",
+      "active": "X"
+    },
+    {
+      "index": 5,
+      "seconds": 1.5,
+      "progress": 0.030266666690508523,
+      "playing": true,
+      "completed": false,
+      "family": "SPOOFING",
+      "active": "X"
+    },
+    {
+      "index": 6,
+      "seconds": 1.5,
+      "progress": 0,
+      "playing": true,
+      "completed": false,
+      "family": "SPOOFING",
+      "active": "X"
+    },
+    {
+      "index": 7,
+      "seconds": 1.5,
+      "progress": 0.023200000007947287,
+      "playing": true,
+      "completed": false,
+      "family": "SPOOFING",
+      "active": "X"
+    },
+    {
+      "index": 8,
+      "seconds": 1.5,
+      "progress": 0.053866666674613956,
+      "playing": true,
+      "completed": false,
+      "family": "SPOOFING",
+      "active": "X"
+    },
+    {
+      "index": 9,
+      "seconds": 1.5,
+      "progress": 0.03459999998410543,
+      "playing": true,
+      "completed": false,
+      "family": "SPOOFING",
+      "active": "X"
+    },
+    {
+      "index": 10,
+      "seconds": 1.5,
+      "progress": 0.05379999999205272,
+      "playing": true,
+      "completed": false,
+      "family": "SPOOFING",
+      "active": "X"
+    },
+    {
+      "index": 11,
+      "seconds": 1.5,
+      "progress": 0.02460000002384186,
+      "playing": true,
+      "completed": false,
+      "family": "SPOOFING",
+      "active": "B"
+    },
+    {
+      "index": 12,
+      "seconds": 1.5,
+      "progress": 0.05333333333333333,
+      "playing": true,
+      "completed": false,
+      "family": "SPOOFING",
+      "active": "B"
+    },
+    {
+      "index": 13,
+      "seconds": 1.5,
+      "progress": 0.023266666650772094,
+      "playing": true,
+      "completed": false,
+      "family": "SPOOFING",
+      "active": "B"
+    },
+    {
+      "index": 14,
+      "seconds": 1.5,
+      "progress": 0.023,
+      "playing": true,
+      "completed": false,
+      "family": "SPOOFING",
+      "active": "B"
+    },
+    {
+      "index": 15,
+      "seconds": 1.5,
+      "progress": 0,
+      "playing": true,
+      "completed": false,
+      "family": "SPOOFING",
+      "active": "B"
+    },
+    {
+      "index": 16,
+      "seconds": 1.5,
+      "progress": 0.056266666690508525,
+      "playing": true,
+      "completed": false,
+      "family": "SPOOFING",
+      "active": "B"
+    },
+    {
+      "index": 17,
+      "seconds": 1.5,
+      "progress": 0,
+      "playing": true,
+      "completed": false,
+      "family": "SPOOFING",
+      "active": "B"
+    },
+    {
+      "index": 18,
+      "seconds": 1.5,
+      "progress": 0,
+      "playing": true,
+      "completed": false,
+      "family": "SPOOFING",
+      "active": "B"
+    },
+    {
+      "index": 19,
+      "seconds": 1.5,
+      "progress": 0.05406666664282481,
+      "playing": true,
+      "completed": false,
+      "family": "SPOOFING",
+      "active": "B"
+    },
+    {
+      "index": 20,
+      "seconds": 1.5,
+      "progress": 0.022600000023841858,
+      "playing": true,
+      "completed": false,
+      "family": "FDI",
+      "active": "B"
+    },
+    {
+      "index": 21,
+      "seconds": 1.5,
+      "progress": 0.030866666674613952,
+      "playing": true,
+      "completed": false,
+      "family": "FDI",
+      "active": "B"
+    },
+    {
+      "index": 22,
+      "seconds": 1.5,
+      "progress": 0,
+      "playing": true,
+      "completed": false,
+      "family": "FDI",
+      "active": "B"
+    },
+    {
+      "index": 23,
+      "seconds": 1.5,
+      "progress": 0.05493333335717519,
+      "playing": true,
+      "completed": false,
+      "family": "FDI",
+      "active": "B"
+    },
+    {
+      "index": 24,
+      "seconds": 1.5,
+      "progress": 0.02206666668256124,
+      "playing": true,
+      "completed": false,
+      "family": "FDI",
+      "active": "X"
+    },
+    {
+      "index": 25,
+      "seconds": 1.5,
+      "progress": 0.05413333332538605,
+      "playing": true,
+      "completed": false,
+      "family": "FDI",
+      "active": "X"
+    },
+    {
+      "index": 26,
+      "seconds": 1.5,
+      "progress": 0,
+      "playing": true,
+      "completed": false,
+      "family": "FDI",
+      "active": "X"
+    },
+    {
+      "index": 27,
+      "seconds": 1.5,
+      "progress": 0.04646666669845581,
+      "playing": true,
+      "completed": false,
+      "family": "FDI",
+      "active": "X"
+    },
+    {
+      "index": 28,
+      "seconds": 1.5,
+      "progress": 0.024200000007947284,
+      "playing": true,
+      "completed": false,
+      "family": "FDI",
+      "active": "X"
+    },
+    {
+      "index": 29,
+      "seconds": 1.5,
+      "progress": 0,
+      "playing": true,
+      "completed": false,
+      "family": "FDI",
+      "active": "X"
+    },
+    {
+      "index": 30,
+      "seconds": 1.5,
+      "progress": 0,
+      "playing": true,
+      "completed": false,
+      "family": "FDI",
+      "active": "B"
+    },
+    {
+      "index": 31,
+      "seconds": 1.5,
+      "progress": 0.023666666666666666,
+      "playing": true,
+      "completed": false,
+      "family": "FDI",
+      "active": "B"
+    },
+    {
+      "index": 32,
+      "seconds": 1.5,
+      "progress": 0.05533333333333333,
+      "playing": true,
+      "completed": false,
+      "family": "FDI",
+      "active": "B"
+    },
+    {
+      "index": 33,
+      "seconds": 1.5,
+      "progress": 0.025799999992052715,
+      "playing": true,
+      "completed": false,
+      "family": "FDI",
+      "active": "B"
+    },
+    {
+      "index": 34,
+      "seconds": 1.5,
+      "progress": 0,
+      "playing": true,
+      "completed": false,
+      "family": "FDI",
+      "active": "B"
+    },
+    {
+      "index": 35,
+      "seconds": 1.5,
+      "progress": 0.047266666690508524,
+      "playing": true,
+      "completed": false,
+      "family": "FDI",
+      "active": "B"
+    },
+    {
+      "index": 36,
+      "seconds": 1.5,
+      "progress": 0.026733333349227905,
+      "playing": true,
+      "completed": false,
+      "family": "FDI",
+      "active": "B"
+    },
+    {
+      "index": 37,
+      "seconds": 1.5,
+      "progress": 0.031399999976158145,
+      "playing": true,
+      "completed": false,
+      "family": "FDI",
+      "active": "B"
+    },
+    {
+      "index": 38,
+      "seconds": 1.5,
+      "progress": 0.024666666666666667,
+      "playing": true,
+      "completed": false,
+      "family": "FDI",
+      "active": "B"
+    },
+    {
+      "index": 39,
+      "seconds": 1.5,
+      "progress": 0,
+      "playing": true,
+      "completed": false,
+      "family": "FDI",
+      "active": "B"
+    },
+    {
+      "index": 40,
+      "seconds": 1.5,
+      "progress": 0.023333333333333334,
+      "playing": true,
+      "completed": false,
+      "family": "DOS",
+      "active": "A"
+    },
+    {
+      "index": 41,
+      "seconds": 1.5,
+      "progress": 0.05640000001589457,
+      "playing": true,
+      "completed": false,
+      "family": "DOS",
+      "active": "A"
+    },
+    {
+      "index": 42,
+      "seconds": 1.5,
+      "progress": 0.024599999984105426,
+      "playing": true,
+      "completed": false,
+      "family": "DOS",
+      "active": "A"
+    },
+    {
+      "index": 43,
+      "seconds": 1.5,
+      "progress": 0,
+      "playing": true,
+      "completed": false,
+      "family": "DOS",
+      "active": "A"
+    },
+    {
+      "index": 44,
+      "seconds": 1.5,
+      "progress": 0.022333333333333334,
+      "playing": true,
+      "completed": false,
+      "family": "DOS",
+      "active": "A"
+    },
+    {
+      "index": 45,
+      "seconds": 1.5,
+      "progress": 0.05533333333333333,
+      "playing": true,
+      "completed": false,
+      "family": "DOS",
+      "active": "A"
+    },
+    {
+      "index": 46,
+      "seconds": 1.5,
+      "progress": 0.03233333333333333,
+      "playing": true,
+      "completed": false,
+      "family": "DOS",
+      "active": "A"
+    },
+    {
+      "index": 47,
+      "seconds": 1.5,
+      "progress": 0.03266666666666666,
+      "playing": true,
+      "completed": false,
+      "family": "DOS",
+      "active": "A"
+    },
+    {
+      "index": 48,
+      "seconds": 1.5,
+      "progress": 0,
+      "playing": true,
+      "completed": false,
+      "family": "DOS",
+      "active": "A"
+    },
+    {
+      "index": 49,
+      "seconds": 1.5,
+      "progress": 0.048933333317438765,
+      "playing": true,
+      "completed": false,
+      "family": "DOS",
+      "active": "A"
+    },
+    {
+      "index": 50,
+      "seconds": 1.5,
+      "progress": 0,
+      "playing": true,
+      "completed": false,
+      "family": "DOS",
+      "active": "B"
+    },
+    {
+      "index": 51,
+      "seconds": 1.5,
+      "progress": 0.03146666665871938,
+      "playing": true,
+      "completed": false,
+      "family": "DOS",
+      "active": "B"
+    },
+    {
+      "index": 52,
+      "seconds": 1.5,
+      "progress": 0.04753333330154419,
+      "playing": true,
+      "completed": false,
+      "family": "DOS",
+      "active": "B"
+    },
+    {
+      "index": 53,
+      "seconds": 1.5,
+      "progress": 0.022933333357175192,
+      "playing": true,
+      "completed": false,
+      "family": "DOS",
+      "active": "B"
+    },
+    {
+      "index": 54,
+      "seconds": 1.5,
+      "progress": 0,
+      "playing": true,
+      "completed": false,
+      "family": "DOS",
+      "active": "B"
+    },
+    {
+      "index": 55,
+      "seconds": 1.5,
+      "progress": 0.05553333334128062,
+      "playing": true,
+      "completed": false,
+      "family": "DOS",
+      "active": "B"
+    },
+    {
+      "index": 56,
+      "seconds": 1.5,
+      "progress": 0.03166666666666667,
+      "playing": true,
+      "completed": false,
+      "family": "DOS",
+      "active": "B"
+    },
+    {
+      "index": 57,
+      "seconds": 1.5,
+      "progress": 0.05413333332538604,
+      "playing": true,
+      "completed": false,
+      "family": "DOS",
+      "active": "B"
+    },
+    {
+      "index": 58,
+      "seconds": 1.5,
+      "progress": 0.024866666674613954,
+      "playing": true,
+      "completed": false,
+      "family": "DOS",
+      "active": "B"
+    },
+    {
+      "index": 59,
+      "seconds": 1.5,
+      "progress": 0.05346666665871938,
+      "playing": true,
+      "completed": false,
+      "family": "DOS",
+      "active": "B"
+    },
+    {
+      "index": 60,
+      "seconds": 1.5,
+      "progress": 0.05659999998410543,
+      "playing": true,
+      "completed": false,
+      "family": "EAVESDROPPING",
+      "active": "B"
+    },
+    {
+      "index": 61,
+      "seconds": 1.5,
+      "progress": 0,
+      "playing": true,
+      "completed": false,
+      "family": "EAVESDROPPING",
+      "active": "B"
+    },
+    {
+      "index": 62,
+      "seconds": 1.5,
+      "progress": 0.02340000001589457,
+      "playing": true,
+      "completed": false,
+      "family": "EAVESDROPPING",
+      "active": "B"
+    },
+    {
+      "index": 63,
+      "seconds": 1.5,
+      "progress": 0,
+      "playing": true,
+      "completed": false,
+      "family": "EAVESDROPPING",
+      "active": "B"
+    },
+    {
+      "index": 64,
+      "seconds": 1.5,
+      "progress": 0,
+      "playing": true,
+      "completed": false,
+      "family": "EAVESDROPPING",
+      "active": "B"
+    },
+    {
+      "index": 65,
+      "seconds": 1.5,
+      "progress": 0.045599999984105424,
+      "playing": true,
+      "completed": false,
+      "family": "EAVESDROPPING",
+      "active": "B"
+    },
+    {
+      "index": 66,
+      "seconds": 1.5,
+      "progress": 0.023200000007947287,
+      "playing": true,
+      "completed": false,
+      "family": "EAVESDROPPING",
+      "active": "B"
+    },
+    {
+      "index": 67,
+      "seconds": 1.5,
+      "progress": 0.0572666666507721,
+      "playing": true,
+      "completed": false,
+      "family": "EAVESDROPPING",
+      "active": "B"
+    },
+    {
+      "index": 68,
+      "seconds": 1.5,
+      "progress": 0.034666666666666665,
+      "playing": true,
+      "completed": false,
+      "family": "EAVESDROPPING",
+      "active": "B"
+    },
+    {
+      "index": 69,
+      "seconds": 1.5,
+      "progress": 0,
+      "playing": true,
+      "completed": false,
+      "family": "EAVESDROPPING",
+      "active": "B"
+    },
+    {
+      "index": 70,
+      "seconds": 1.5,
+      "progress": 0.057133333325386046,
+      "playing": true,
+      "completed": false,
+      "family": "EAVESDROPPING",
+      "active": "C"
+    },
+    {
+      "index": 71,
+      "seconds": 1.5,
+      "progress": 0.055733333349227906,
+      "playing": true,
+      "completed": false,
+      "family": "EAVESDROPPING",
+      "active": "C"
+    },
+    {
+      "index": 72,
+      "seconds": 1.5,
+      "progress": 0,
+      "playing": true,
+      "completed": false,
+      "family": "EAVESDROPPING",
+      "active": "C"
+    },
+    {
+      "index": 73,
+      "seconds": 1.5,
+      "progress": 0.05553333334128062,
+      "playing": true,
+      "completed": false,
+      "family": "EAVESDROPPING",
+      "active": "C"
+    },
+    {
+      "index": 74,
+      "seconds": 1.5,
+      "progress": 0.02246666665871938,
+      "playing": true,
+      "completed": false,
+      "family": "EAVESDROPPING",
+      "active": "C"
+    },
+    {
+      "index": 75,
+      "seconds": 1.5,
+      "progress": 0.020733333309491474,
+      "playing": true,
+      "completed": false,
+      "family": "EAVESDROPPING",
+      "active": "C"
+    },
+    {
+      "index": 76,
+      "seconds": 1.5,
+      "progress": 0,
+      "playing": true,
+      "completed": false,
+      "family": "EAVESDROPPING",
+      "active": "C"
+    },
+    {
+      "index": 77,
+      "seconds": 1.5,
+      "progress": 0.032,
+      "playing": true,
+      "completed": false,
+      "family": "EAVESDROPPING",
+      "active": "C"
+    },
+    {
+      "index": 78,
+      "seconds": 1.5,
+      "progress": 0,
+      "playing": true,
+      "completed": false,
+      "family": "EAVESDROPPING",
+      "active": "C"
+    },
+    {
+      "index": 79,
+      "seconds": 1.5,
+      "progress": 0.023799999992052713,
+      "playing": true,
+      "completed": false,
+      "family": "EAVESDROPPING",
+      "active": "C"
+    },
+    {
+      "index": 80,
+      "seconds": 1.5,
+      "progress": 0,
+      "playing": true,
+      "completed": false,
+      "family": "REPLAY",
+      "active": "A"
+    },
+    {
+      "index": 81,
+      "seconds": 1.5,
+      "progress": 0,
+      "playing": true,
+      "completed": false,
+      "family": "REPLAY",
+      "active": "B"
+    },
+    {
+      "index": 82,
+      "seconds": 1.5,
+      "progress": 0.02146666665871938,
+      "playing": true,
+      "completed": false,
+      "family": "REPLAY",
+      "active": "B"
+    },
+    {
+      "index": 83,
+      "seconds": 1.5,
+      "progress": 0.055399999976158146,
+      "playing": true,
+      "completed": false,
+      "family": "REPLAY",
+      "active": "B"
+    },
+    {
+      "index": 84,
+      "seconds": 1.5,
+      "progress": 0.025599999984105427,
+      "playing": true,
+      "completed": false,
+      "family": "REPLAY",
+      "active": "A"
+    },
+    {
+      "index": 85,
+      "seconds": 1.5,
+      "progress": 0.05466666666666666,
+      "playing": true,
+      "completed": false,
+      "family": "REPLAY",
+      "active": "A"
+    },
+    {
+      "index": 86,
+      "seconds": 1.5,
+      "progress": 0.05333333333333333,
+      "playing": true,
+      "completed": false,
+      "family": "REPLAY",
+      "active": "A"
+    },
+    {
+      "index": 87,
+      "seconds": 1.5,
+      "progress": 0,
+      "playing": true,
+      "completed": false,
+      "family": "REPLAY",
+      "active": "A"
+    },
+    {
+      "index": 88,
+      "seconds": 1.5,
+      "progress": 0,
+      "playing": true,
+      "completed": false,
+      "family": "REPLAY",
+      "active": "A"
+    },
+    {
+      "index": 89,
+      "seconds": 1.5,
+      "progress": 0,
+      "playing": true,
+      "completed": false,
+      "family": "REPLAY",
+      "active": "A"
+    },
+    {
+      "index": 90,
+      "seconds": 1.5,
+      "progress": 0.055266666650772095,
+      "playing": true,
+      "completed": false,
+      "family": "REPLAY",
+      "active": "A"
+    },
+    {
+      "index": 91,
+      "seconds": 1.5,
+      "progress": 0,
+      "playing": true,
+      "completed": false,
+      "family": "REPLAY",
+      "active": "B"
+    },
+    {
+      "index": 92,
+      "seconds": 1.5,
+      "progress": 0.027,
+      "playing": true,
+      "completed": false,
+      "family": "REPLAY",
+      "active": "B"
+    },
+    {
+      "index": 93,
+      "seconds": 1.5,
+      "progress": 0.05213333336512248,
+      "playing": true,
+      "completed": false,
+      "family": "REPLAY",
+      "active": "B"
+    },
+    {
+      "index": 94,
+      "seconds": 1.5,
+      "progress": 0.03173333330949148,
+      "playing": true,
+      "completed": false,
+      "family": "REPLAY",
+      "active": "B"
+    },
+    {
+      "index": 95,
+      "seconds": 1.5,
+      "progress": 0,
+      "playing": true,
+      "completed": false,
+      "family": "REPLAY",
+      "active": "B"
+    },
+    {
+      "index": 96,
+      "seconds": 1.5,
+      "progress": 0.05413333332538604,
+      "playing": true,
+      "completed": false,
+      "family": "REPLAY",
+      "active": "B"
+    },
+    {
+      "index": 97,
+      "seconds": 1.5,
+      "progress": 0,
+      "playing": true,
+      "completed": false,
+      "family": "REPLAY",
+      "active": "B"
+    },
+    {
+      "index": 98,
+      "seconds": 1.5,
+      "progress": 0,
+      "playing": true,
+      "completed": false,
+      "family": "REPLAY",
+      "active": "B"
+    },
+    {
+      "index": 99,
+      "seconds": 1.5,
+      "progress": 0,
+      "playing": true,
+      "completed": false,
+      "family": "REPLAY",
+      "active": "B"
+    }
+  ],
+  "errors": [],
+  "requests": [],
+  "wall_ms": 165372
+}

@@ -1,0 +1,124 @@
+
+> uav-project@0.0.0 test:presentation
+> node scripts/run-presentation-tests.mjs
+
+TAP version 13
+# Subtest: east north west south use SVG positive-X nose and inverted Y
+ok 1 - east north west south use SVG positive-X nose and inverted Y
+  ---
+  duration_ms: 1.1181
+  ...
+# Subtest: HOLD keeps last valid heading; future and other-node samples cannot leak in
+ok 2 - HOLD keeps last valid heading; future and other-node samples cannot leak in
+  ---
+  duration_ms: 0.214
+  ...
+# Subtest: never-moved neutral node has a display-only default heading
+ok 3 - never-moved neutral node has a display-only default heading
+  ---
+  duration_ms: 0.0965
+  ...
+# Subtest: all role combinations distinguish passive listener from active attacker
+ok 4 - all role combinations distinguish passive listener from active attacker
+  ---
+  duration_ms: 0.1834
+  ...
+# Subtest: event descriptions use dynamic nodes and waypoint fields
+ok 5 - event descriptions use dynamic nodes and waypoint fields
+  ---
+  duration_ms: 0.2315
+  ...
+# Subtest: operator attribution and accessible role/status descriptions are explicit
+ok 6 - operator attribution and accessible role/status descriptions are explicit
+  ---
+  duration_ms: 0.2106
+  ...
+# Subtest: browser loader verifies all six original byte streams before accepting 100 records
+ok 7 - browser loader verifies all six original byte streams before accepting 100 records
+  ---
+  duration_ms: 95.2783
+  ...
+# Subtest: unchanged numbering does not hide byte tampering: records.json
+ok 8 - unchanged numbering does not hide byte tampering: records.json
+  ---
+  duration_ms: 38.1246
+  ...
+# Subtest: unchanged numbering does not hide byte tampering: eavesdropping.json
+ok 9 - unchanged numbering does not hide byte tampering: eavesdropping.json
+  ---
+  duration_ms: 51.246
+  ...
+# Subtest: no Web Crypto means explicit failure, never unverified playback
+ok 10 - no Web Crypto means explicit failure, never unverified playback
+  ---
+  duration_ms: 0.8217
+  ...
+# Subtest: source Run, family ranges and event associations are enforced
+ok 11 - source Run, family ranges and event associations are enforced
+  ---
+  duration_ms: 64.8981
+  ...
+# Subtest: matching duplicated record cannot hide wrong emission/frame association
+ok 12 - matching duplicated record cannot hide wrong emission/frame association
+  ---
+  duration_ms: 63.6736
+  ...
+# Subtest: missing phase and duplicate IDs are rejected
+ok 13 - missing phase and duplicate IDs are rejected
+  ---
+  duration_ms: 0.3493
+  ...
+# Subtest: all 100 start/end snapshots retain source state and never mutate data
+ok 14 - all 100 start/end snapshots retain source state and never mutate data
+  ---
+  duration_ms: 63.5296
+  ...
+# Subtest: new packet result is not revealed before its receive decision
+ok 15 - new packet result is not revealed before its receive decision
+  ---
+  duration_ms: 3.2918
+  ...
+# Subtest: HOLD and target changes are discrete while normal positions interpolate
+ok 16 - HOLD and target changes are discrete while normal positions interpolate
+  ---
+  duration_ms: 0.3484
+  ...
+# Subtest: spoofing and replay rejected new packets do not erase active old tasks
+ok 17 - spoofing and replay rejected new packets do not erase active old tasks
+  ---
+  duration_ms: 0.6289
+  ...
+# Subtest: DoS summary identifies legitimate blocked B and preserved A
+ok 18 - DoS summary identifies legitimate blocked B and preserved A
+  ---
+  duration_ms: 0.2421
+  ...
+# Subtest: Eaves separates operator HOLD from encryption and never gives C to listener
+ok 19 - Eaves separates operator HOLD from encryption and never gives C to listener
+  ---
+  duration_ms: 0.2397
+  ...
+# Subtest: stable full extent includes all waypoint positions and every recorded node
+ok 20 - stable full extent includes all waypoint positions and every recorded node
+  ---
+  duration_ms: 8.7365
+  ...
+# Subtest: label placement changes only labels, is deterministic and keeps them in viewport
+ok 21 - label placement changes only labels, is deterministic and keeps them in viewport
+  ---
+  duration_ms: 0.7491
+  ...
+# Subtest: Eaves recovery does not invent new ciphertext capture after listening stops
+ok 22 - Eaves recovery does not invent new ciphertext capture after listening stops
+  ---
+  duration_ms: 0.3035
+  ...
+1..22
+# tests 22
+# suites 0
+# pass 22
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 619.8247

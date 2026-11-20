@@ -1,0 +1,39 @@
+{
+  "result": "PASS",
+  "records": 80,
+  "source_commit": "94e8f15051ac897da7add4d3ebdd88d2d0c51655",
+  "runs": [
+    {
+      "family": "SPOOFING",
+      "records": 20,
+      "rff_emissions": 20,
+      "shared_drops": 3,
+      "final_status": "COMPLETED",
+      "protected_blocked": 0
+    },
+    {
+      "family": "FDI",
+      "records": 20,
+      "rff_emissions": 26,
+      "shared_drops": 3,
+      "final_status": "COMPLETED",
+      "protected_blocked": 0
+    },
+    {
+      "family": "DOS",
+      "records": 20,
+      "rff_emissions": 164,
+      "shared_drops": 0,
+      "final_status": "COMPLETED",
+      "protected_blocked": 6
+    },
+    {
+      "family": "REPLAY",
+      "records": 20,
+      "rff_emissions": 20,
+      "shared_drops": 3,
+      "final_status": "COMPLETED",
+      "protected_blocked": 0
+    }
+  ]
+}

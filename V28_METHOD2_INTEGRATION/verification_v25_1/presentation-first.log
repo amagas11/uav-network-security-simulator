@@ -1,0 +1,127 @@
+
+> uav-project@0.0.0 test:presentation
+> node scripts/run-presentation-tests.mjs
+
+✔ east north west south use SVG positive-X nose and inverted Y (0.743ms)
+✔ HOLD keeps last valid heading; future and other-node samples cannot leak in (0.8637ms)
+✔ never-moved neutral node has a display-only default heading (0.1486ms)
+✔ all role combinations distinguish passive listener from active attacker (0.2027ms)
+✔ event descriptions use dynamic nodes and waypoint fields (0.2402ms)
+✔ operator attribution and accessible role/status descriptions are explicit (0.2331ms)
+✔ browser loader verifies all six original byte streams before accepting 100 records (84.8904ms)
+✔ unchanged numbering does not hide byte tampering: records.json (28.2799ms)
+✔ unchanged numbering does not hide byte tampering: eavesdropping.json (67.6343ms)
+✔ no Web Crypto means explicit failure, never unverified playback (0.358ms)
+✔ source Run, family ranges and event associations are enforced (44.5598ms)
+✔ matching duplicated record cannot hide wrong emission/frame association (47.4335ms)
+✔ missing phase and duplicate IDs are rejected (0.3246ms)
+✔ all 100 start/end snapshots retain source state and never mutate data (40.5888ms)
+✔ new packet result is not revealed before its receive decision (2.6527ms)
+✔ HOLD and target changes are discrete while normal positions interpolate (0.2911ms)
+✔ spoofing and replay rejected new packets do not erase active old tasks (0.5948ms)
+✔ DoS summary identifies legitimate blocked B and paused A at M (V24 revised policy) (0.2183ms)
+✔ Eaves separates operator HOLD from encryption and never gives C to listener (0.2041ms)
+✔ stable full extent includes all waypoint positions and every recorded node (4.9687ms)
+✔ label placement changes only labels, is deterministic and keeps them in viewport (0.6281ms)
+✔ Eaves recovery does not invent new ciphertext capture after listening stops (0.2447ms)
+✔ new demonstration headers never display development identifiers (1.3667ms)
+✔ local glyph size depends only on viewport scale, never proximity (0.5212ms)
+✔ online six second default and choices are independent of offline three second default (0.505ms)
+✖ phase buttons locate existing records rather than inventing phase state (1.155ms)
+✔ DoS HOLD display freezes exact M and retains its heading at every attack record (2.0643ms)
+✔ no early DoS release or future B before its true acceptance (0.1818ms)
+✔ interpolation moves up to exact hold boundary and never past M (0.2135ms)
+✔ SPOOFING shares exact 20 source records and resets independently (38.1041ms)
+✔ FDI shares exact 20 source records and resets independently (36.9883ms)
+✔ DOS shares exact 20 source records and resets independently (30.1367ms)
+✔ EAVESDROPPING shares exact 20 source records and resets independently (34.5262ms)
+✔ REPLAY shares exact 20 source records and resets independently (31.0109ms)
+✔ separate clocks, changing speed never adds timers, pause is exact (1.7365ms)
+✔ overview completes every record and restart clears clock (1.0648ms)
+✔ SPOOFING completes every record and restart clears clock (0.3758ms)
+✔ FDI completes every record and restart clears clock (0.3334ms)
+✔ DOS completes every record and restart clears clock (0.3401ms)
+✔ EAVESDROPPING completes every record and restart clears clock (0.3953ms)
+✔ REPLAY completes every record and restart clears clock (0.2569ms)
+✔ failed verification clears data and forbids playback (0.3161ms)
+✔ five default routes use shared replay without an online mount or editable roles (2.1953ms)
+✔ four waypoints have the same ring/core geometry and separate M pause marker (0.3604ms)
+✔ cluster uses 15 symbolic nodes, no invented trails or spatial data (0.33ms)
+✔ formal page markup has no mode/version labels (0.6234ms)
+ℹ tests 46
+ℹ suites 0
+ℹ pass 45
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 563.3437
+
+✖ failing tests:
+
+test at node_modules\.cache\waypoint-tests-5PTMEC\scripts\test-v24-presentation.mjs:25:1
+✖ phase buttons locate existing records rather than inventing phase state (1.155ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /store.seek\(i\)/. Input:
+  
+  '<script setup lang="ts">\r\n' +
+    "import {computed,ref,reactive,nextTick,onBeforeUnmount,onMounted,watch} from 'vue'\r\n" +
+    "import {onBeforeRouteLeave} from 'vue-router'\r\n" +
+    "import '@/assets/waypoint.css'\r\n" +
+    "import {createWaypointPlayback} from '@/utils/waypointPlayback'\r\n" +
+    "import {useOfflinePlaybackStore} from '@/stores/offlinePlayback'\r\n" +
+    "import WaypointMap from '@/components/topology/WaypointMap.vue'\r\n" +
+    "import WaypointDetails from '@/components/common/WaypointDetails.vue'\r\n" +
+    "import WaypointOutcome from '@/components/common/WaypointOutcome.vue'\r\n" +
+    "import {statusText} from '@/utils/waypointScene'\r\n" +
+    "import {familyNames,phaseNames,uav} from '@/types/waypoint'\r\n" +
+    'const props=defineProps<{family?:string}>()\r\n' +
+    'const store=props.family?reactive(createWaypointPlayback(ref(6),props.family)):useOfflinePlaybackStore()\r\n' +
+    'const total=computed(()=>props.family?20:100)\r\n' +
+    "const title=computed(()=>props.family?familyNames[props.family]:'系统总览')\r\n" +
+    'const speeds=computed(()=>props.family?[3,5,6,8,10]:[1.5,2,3,4,5])\r\n' +
+    'defineExpose({store})\r\n' +
+    "const panel=ref(props.family?'details':'queue')\r\n" +
+    'const queue=ref<HTMLElement|null>(null)\r\n' +
+    "const selectedFamily=ref(props.family??'SPOOFING')\r\n" +
+    'function jumpPhase(phase:string){const i=store.records.findIndex(r=>r.family===selectedFamily.value&&r.phase===phase);if(i>=0)void store.playFrom(i)}\r\n' +
+    'function jumpFamily(family:string){const i=store.records.findIndex(r=>r.family===family);if(i>=0)store.seekStart(i)}\r\n' +
+    'watch(()=>store.current?.family,f=>{if(f)selectedFamily.value=f})\r\n' +
+    "const config=computed(()=>store.evidence?.config??{sender:1,attacker:2,receiver:3,family:'SPOOFING',waypoints:{A:[-230,-140,60],B:[240,150,60],X:[-230,170,60],C:[210,-150,60]}})\r\n" +
+    'const history=computed(()=>store.records.slice(0,store.index).filter(r=>r.source_run_id===store.current?.source_run_id).flatMap(r=>store.evidence?.trajectories[r.trajectory_ref]??[]))\r\n' +
+    'onMounted(()=>void store.load());onBeforeUnmount(()=>store.pause());onBeforeRouteLeave(()=>store.pause())\r\n' +
+    "watch(()=>[store.index,panel.value],async()=>{await nextTick();const list=queue.value,row=list?.querySelector<HTMLElement>('.wp-packet.current');if(row&&list&&panel.value==='queue')list.scrollTop=row.offsetTop-list.clientHeight/2+row.clientHeight/2})\r\n" +
+    'function scrub(e:Event){store.seekProgress(Number((e.target as HTMLInputElement).value))}\r\n' +
+    '</script>\r\n' +
+    '<template><div class="waypoint-demo waypoint-overview">\r\n' +
+    ` <header class="wp-header"><div><h1>{{title}}</h1></div><div class="wp-header-meta"><span v-if="!family" class="wp-tag">{{familyNames[store.current?.family??'']||'五类航点攻防'}}</span><strong data-testid="playback-status">{{store.completed?'回放完成':store.playing?'播放中':store.index<0?'准备就绪':'已暂停'}} · {{Math.max(0,store.index+1)}}/{{total}}</strong></div></header>\r\n` +
+    ` <section class="wp-card wp-controls" aria-label="回放控制"><button class="wp-primary" :disabled="!store.verified||store.completed" @click="store.playing?store.pause():store.play()" data-testid="play">{{store.playLabel}}</button><button :disabled="store.index<=0" @click="store.seekStart(store.index-1)">上一条</button><button :disabled="store.index>=total-1||!store.verified" @click="store.seekStart(store.index+1)">下一条</button><button :disabled="!store.verified" @click="store.restart()">重新播放</button><label>每条<select v-model.number="store.seconds" aria-label="回放速度"><option v-for="s in speeds" :key="s" :value="s">{{s}} 秒</option></select></label><span class="wp-tag">{{phaseNames[store.current?.phase??'']||'等待开始'}}</span></section>\r\n` +
+    ' <p v-if="store.error" class="wp-error" role="alert">{{store.error}}。播放已禁用。<button @click="store.load()">重试校验</button></p>\r\n' +
+    ' <section class="wp-stage-nav" aria-label="四阶段快速定位"><label v-if="!family">攻击类别<select v-model="selectedFamily" @change="jumpFamily(selectedFamily)" aria-label="阶段攻击类别"><option v-for="(name,family) in familyNames" :key="family" :value="family">{{name}}</option></select></label><button v-for="(name,phase) in {NORMAL:\'正常通信\',ATTACK:\'攻击发生\',PROTECTED:\'防护生效\',RECOVERY:\'停止攻击与恢复\'}" :key="phase" :disabled="!store.verified" :aria-current="store.current?.family===selectedFamily&&store.current?.phase===phase?\'step\':undefined" :title="`从${name}阶段开始播放`" @click="jumpPhase(phase)">{{name}}</button><span v-if="!store.error" class="wp-note" data-testid="integrity-status">{{store.loading?\'正在校验原始字节与证据关联…\':store.verified?\'数据已验证\':\'等待数据校验\'}} </span></section>\r\n' +
+    ' <progress :value="Math.max(0,store.index+store.progress)" :max="total" aria-label="总回放进度"/>\r\n' +
+    ' <WaypointOutcome :record="store.current" :evidence="store.evidence" :samples="store.trajectory" :progress="store.progress" :config="config"/>\r\n' +
+    ' <div class="wp-grid"><div><WaypointMap :record="store.current" :config="config" :samples="store.trajectory" :progress="store.progress" :history="history" :evidence="store.evidence"/><div v-if="store.current" class="wp-time-controls"><label for="record-progress">本条时间定位</label><span v-if="store.current.after.sim_time-store.current.before.sim_time>store.seconds*2" class="wp-tag">仿真快进</span><input id="record-progress" aria-label="本条仿真进度" type="range" min="0" max="1" step="0.001" :value="store.progress" @input="scrub"/><span>{{Math.round(store.progress*100)}}%</span></div></div>\r\n' +
+    `  <aside class="wp-right"><div class="wp-tabs" role="tablist" aria-label="报文与证据面板"><button role="tab" :aria-selected="panel==='details'" @click="panel='details'">当前报文与证据</button><button role="tab" :aria-selected="panel==='queue'" @click="panel='queue'">{{total}}条报文队列</button></div><WaypointDetails v-show="panel==='details'" :record="store.current" :evidence="store.evidence" :samples="store.trajectory" :progress="store.progress"/>\r\n` +
+    `   <article v-show="panel==='queue'" class="wp-card packet-panel"><div class="wp-card-heading"><h2>报文队列 · {{total}}条</h2><span class="wp-note">未播放隐藏结果</span></div><div v-if="!family" class="family-jumps" aria-label="切换攻击类别"><button v-for="(name,family) in familyNames" :key="family" :disabled="!store.verified" @click="jumpFamily(family)">{{name}}</button></div><div ref="queue" class="wp-list" data-testid="packet-list"><button v-for="(r,i) in store.records" :key="r.demo_record_id" class="wp-packet" :class="{current:i===store.index,played:i<store.index}" :data-index="i" :aria-current="i===store.index?'step':undefined" @click="store.seekStart(i)"><b>{{String(r.global_index).padStart(3,'0')}}</b><span>{{familyNames[r.family]}} · {{r.waypoint_id}}<small>{{uav(r.actual_sender_id)}} → {{uav(r.receiver_id)}} · 声明{{uav(r.claimed_sender_id)}}</small><small v-if="r.family==='DOS'">{{r.phase==='NORMAL'?'正常合法业务报文':'受洪泛影响的合法业务报文'}}</small></span><small>{{i<store.index||(i===store.index&&store.progress>=1)?(statusText[r.receive_status]??r.receive_status):'待播放'}}</small></button></div></article>\r\n` +
+    '  </aside>\r\n' +
+    ' </div>\r\n' +
+    ' <details class="wp-footer"><summary>模型边界与本条最终累计统计</summary><p>五类数据来自五个独立Run；所有坐标仅用于仿真。持续接管是业务仲裁抽象，DoS采用业务阻断与模拟失联安全悬停，不等同真实无线物理截断。页面速度不改变仿真结果。</p><pre v-if="store.current">{{JSON.stringify(store.current.after.counts,null,2)}}</pre></details>\r\n' +
+    '</div></template>\r\n' +
+    '<style scoped>\r\n' +
+    '.wp-stage-nav{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0}.wp-stage-nav label{display:flex;align-items:center;gap:8px}.wp-stage-nav [aria-current=step]{background:#eaf2fc;border-color:#246fc4;color:#235b96}\r\n' +
+    '.wp-note>span{margin-left:12px}.wp-time-controls{padding:12px 2px}.family-jumps{display:flex;gap:5px;flex-wrap:wrap;margin:12px 0}.family-jumps button{font-size:12px;padding:4px 7px;min-height:30px}.wp-tabs{grid-column:1/-1;display:flex;gap:6px}.wp-tabs button{flex:1}.wp-tabs [aria-selected=true]{background:#eaf2fc;color:#235b96;border-color:#246fc4}.wp-list{height:440px;overflow:auto;position:relative;overscroll-behavior:contain}.wp-packet{width:100%;display:grid;grid-template-columns:30px minmax(0,1fr) 75px;gap:8px;text-align:left;border:0!important;border-bottom:1px solid #e4ebf3!important;border-radius:0!important;padding:10px 5px!important;color:#596a80!important;font-size:13px!important}.wp-packet small{display:block;font-size:12px!important;overflow-wrap:anywhere}.wp-packet.current{background:#eaf2fc!important;box-shadow:inset 3px 0 #246fc4;color:#204d80!important}.wp-packet.played{color:#30475e!important}.wp-packet b{font-variant-numeric:tabular-nums}.wp-header h1 .wp-tag{vertical-align:middle;margin-left:8px}\r\n' +
+    '</style>\r\n'
+  
+      at TestContext.<anonymous> (file:///D:/PhD/%E9%A1%B9%E7%9B%AE/%E5%9F%BA%E7%A1%80%E7%A7%91%E7%A0%94%E9%A1%B9%E7%9B%AE/%E6%97%A0%E4%BA%BA%E6%9C%BA%E7%BD%91%E7%BB%9C%E6%94%BB%E9%98%B2%E4%BB%BF%E7%9C%9F%E5%B9%B3%E5%8F%B0/V25_1_PLAYBACK_INTERACTION_FINAL_FIX/v8_platform/UAV-project/UAV-project/node_modules/.cache/waypoint-tests-5PTMEC/scripts/test-v24-presentation.mjs:26:137)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1382:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:960:18)
+      at Test.postRun (node:internal/test_runner/test:1522:19)
+      at Test.run (node:internal/test_runner/test:1447:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:960:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '<script setup lang="ts">\r\nimport {computed,ref,reactive,nextTick,onBeforeUnmount,onMounted,watch} from \'vue\'\r\nimport {onBeforeRouteLeave} from \'vue-router\'\r\nimport \'@/assets/waypoint.css\'\r\nimport {createWaypointPlayback} from \'@/utils/waypointPlayback\'\r\nimport {useOfflinePlaybackStore} from \'@/stores/offlinePlayback\'\r\nimport WaypointMap from \'@/components/topology/WaypointMap.vue\'\r\nimport WaypointDetails from \'@/components/common/WaypointDetails.vue\'\r\nimport WaypointOutcome from \'@/components/common/WaypointOutcome.vue\'\r\nimport {statusText} from \'@/utils/waypointScene\'\r\nimport {familyNames,phaseNames,uav} from \'@/types/waypoint\'\r\nconst props=defineProps<{family?:string}>()\r\nconst store=props.family?reactive(createWaypointPlayback(ref(6),props.family)):useOfflinePlaybackStore()\r\nconst total=computed(()=>props.family?20:100)\r\nconst title=computed(()=>props.family?familyNames[props.family]:\'系统总览\')\r\nconst speeds=computed(()=>props.family?[3,5,6,8,10]:[1.5,2,3,4,5])\r\ndefineExpose({store})\r\nconst panel=ref(props.family?\'details\':\'queue\')\r\nconst queue=ref<HTMLElement|null>(null)\r\nconst selectedFamily=ref(props.family??\'SPOOFING\')\r\nfunction jumpPhase(phase:string){const i=store.records.findIndex(r=>r.family===selectedFamily.value&&r.phase===phase);if(i>=0)void store.playFrom(i)}\r\nfunction jumpFamily(family:string){const i=store.records.findIndex(r=>r.family===family);if(i>=0)store.seekStart(i)}\r\nwatch(()=>store.current?.family,f=>{if(f)selectedFamily.value=f})\r\nconst config=computed(()=>store.evidence?.config??{sender:1,attacker:2,receiver:3,family:\'SPOOFING\',waypoints:{A:[-230,-140,60],B:[240,150,60],X:[-230,170,60],C:[210,-150,60]}})\r\nconst history=computed(()=>store.records.slice(0,store.index).filter(r=>r.source_run_id===store.current?.source_run_id).flatMap(r=>store.evidence?.trajectories[r.trajectory_ref]??[]))\r\nonMounted(()=>void store.load());onBeforeUnmount(()=>store.pause());onBeforeRouteLeave(()=>store.pause())\r\nwatch(()=>[store.index,panel.value],async()=>{await nextTick();const list=queue.value,row=list?.querySelector<HTMLElement>(\'.wp-packet.current\');if(row&&list&&panel.value===\'queue\')list.scrollTop=row.offsetTop-list.clientHeight/2+row.clientHeight/2})\r\nfunction scrub(e:Event){store.seekProgress(Number((e.target as HTMLInputElement).value))}\r\n</script>\r\n<template><div class="waypoint-demo waypoint-overview">\r\n <header class="wp-header"><div><h1>{{title}}</h1></div><div class="wp-header-meta"><span v-if="!family" class="wp-tag">{{familyNames[store.current?.family??\'\']||\'五类航点攻防\'}}</span><strong data-testid="playback-status">{{store.completed?\'回放完成\':store.playing?\'播放中\':store.index<0?\'准备就绪\':\'已暂停\'}} · {{Math.max(0,store.index+1)}}/{{total}}</strong></div></header>\r\n <section class="wp-card wp-controls" aria-label="回放控制"><button class="wp-primary" :disabled="!store.verified||store.completed" @click="store.playing?store.pause():store.play()" data-testid="play">{{store.playLabel}}</button><button :disabled="store.index<=0" @click="store.seekStart(store.index-1)">上一条</button><button :disabled="store.index>=total-1||!store.verified" @click="store.seekStart(store.index+1)">下一条</button><button :disabled="!store.verified" @click="store.restart()">重新播放</button><label>每条<select v-model.number="store.seconds" aria-label="回放速度"><option v-for="s in speeds" :key="s" :value="s">{{s}} 秒</option></select></label><span class="wp-tag">{{phaseNames[store.current?.phase??\'\']||\'等待开始\'}}</span></section>\r\n <p v-if="store.error" class="wp-error" role="alert">{{store.error}}。播放已禁用。<button @click="store.load()">重试校验</button></p>\r\n <section class="wp-stage-nav" aria-label="四阶段快速定位"><label v-if="!family">攻击类别<select v-model="selectedFamily" @change="jumpFamily(selectedFamily)" aria-label="阶段攻击类别"><option v-for="(name,family) in familyNames" :key="family" :value="family">{{name}}</option></select></label><button v-for="(name,phase) in {NORMAL:\'正常通信\',ATTACK:\'攻击发生\',PROTECTED:\'防护生效\',RECOVERY:\'停止攻击与恢复\'}" :key="phase" :disabled="!store.verified" :aria-current="store.current?.family===selectedFamily&&store.current?.phase===phase?\'step\':undefined" :title="`从${name}阶段开始播放`" @click="jumpPhase(phase)">{{name}}</button><span v-if="!store.error" class="wp-note" data-testid="integrity-status">{{store.loading?\'正在校验原始字节与证据关联…\':store.verified?\'数据已验证\':\'等待数据校验\'}} </span></section>\r\n <progress :value="Math.max(0,store.index+store.progress)" :max="total" aria-label="总回放进度"/>\r\n <WaypointOutcome :record="store.current" :evidence="store.evidence" :samples="store.trajectory" :progress="store.progress" :config="config"/>\r\n <div class="wp-grid"><div><WaypointMap :record="store.current" :config="config" :samples="store.trajectory" :progress="store.progress" :history="history" :evidence="store.evidence"/><div v-if="store.current" class="wp-time-controls"><label for="record-progress">本条时间定位</label><span v-if="store.current.after.sim_time-store.current.before.sim_time>store.seconds*2" class="wp-tag">仿真快进</span><input id="record-progress" aria-label="本条仿真进度" type="range" min="0" max="1" step="0.001" :value="store.progress" @input="scrub"/><span>{{Math.round(store.progress*100)}}%</span></div></div>\r\n  <aside class="wp-right"><div class="wp-tabs" role="tablist" aria-label="报文与证据面板"><button role="tab" :aria-selected="panel===\'details\'" @click="panel=\'details\'">当前报文与证据</button><button role="tab" :aria-selected="panel===\'queue\'" @click="panel=\'queue\'">{{total}}条报文队列</button></div><WaypointDetails v-show="panel===\'details\'" :record="store.current" :evidence="store.evidence" :samples="store.trajectory" :progress="store.progress"/>\r\n   <article v-show="panel===\'queue\'" class="wp-card packet-panel"><div class="wp-card-heading"><h2>报文队列 · {{total}}条</h2><span class="wp-note">未播放隐藏结果</span></div><div v-if="!family" class="family-jumps" aria-label="切换攻击类别"><button v-for="(name,family) in familyNames" :key="family" :disabled="!store.verified" @click="jumpFamily(family)">{{name}}</button></div><div ref="queue" class="wp-list" data-testid="packet-list"><button v-for="(r,i) in store.records" :key="r.demo_record_id" class="wp-packet" :class="{current:i===store.index,played:i<store.index}" :data-index="i" :aria-current="i===store.index?\'step\':undefined" @click="store.seekStart(i)"><b>{{String(r.global_index).padStart(3,\'0\')}}</b><span>{{familyNames[r.family]}} · {{r.waypoint_id}}<small>{{uav(r.actual_sender_id)}} → {{uav(r.receiver_id)}} · 声明{{uav(r.claimed_sender_id)}}</small><small v-if="r.family===\'DOS\'">{{r.phase===\'NORMAL\'?\'正常合法业务报文\':\'受洪泛影响的合法业务报文\'}}</small></span><small>{{i<store.index||(i===store.index&&store.progress>=1)?(statusText[r.receive_status]??r.receive_status):\'待播放\'}}</small></button></div></article>\r\n  </aside>\r\n </div>\r\n <details class="wp-footer"><summary>模型边界与本条最终累计统计</summary><p>五类数据来自五个独立Run；所有坐标仅用于仿真。持续接管是业务仲裁抽象，DoS采用业务阻断与模拟失联安全悬停，不等同真实无线物理截断。页面速度不改变仿真结果。</p><pre v-if="store.current">{{JSON.stringify(store.current.after.counts,null,2)}}</pre></details>\r\n</div></template>\r\n<style scoped>\r\n.wp-stage-nav{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0}.wp-stage-nav label{display:flex;align-items:center;gap:8px}.wp-stage-nav [aria-current=step]{background:#eaf2fc;border-color:#246fc4;color:#235b96}\r\n.wp-note>span{margin-left:12px}.wp-time-controls{padding:12px 2px}.family-jumps{display:flex;gap:5px;flex-wrap:wrap;margin:12px 0}.family-jumps button{font-size:12px;padding:4px 7px;min-height:30px}.wp-tabs{grid-column:1/-1;display:flex;gap:6px}.wp-tabs button{flex:1}.wp-tabs [aria-selected=true]{background:#eaf2fc;color:#235b96;border-color:#246fc4}.wp-list{height:440px;overflow:auto;position:relative;overscroll-behavior:contain}.wp-packet{width:100%;display:grid;grid-template-columns:30px minmax(0,1fr) 75px;gap:8px;text-align:left;border:0!important;border-bottom:1px solid #e4ebf3!important;border-radius:0!important;padding:10px 5px!important;color:#596a80!important;font-size:13px!important}.wp-packet small{display:block;font-size:12px!important;overflow-wrap:anywhere}.wp-packet.current{background:#eaf2fc!important;box-shadow:inset 3px 0 #246fc4;color:#204d80!important}.wp-packet.played{color:#30475e!important}.wp-packet b{font-variant-numeric:tabular-nums}.wp-header h1 .wp-tag{vertical-align:middle;margin-left:8px}\r\n</style>\r\n',
+    expected: /store.seek\(i\)/,
+    operator: 'match',
+    diff: 'simple'
+  }

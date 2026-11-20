@@ -1,0 +1,11 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+page.waitForFunction: Timeout 30000ms exceeded.
+    at D:\PhD\项目\基础科研项目\无人机网络攻防仿真平台\V22_EAVES_OPERATOR_HOLD_FIX\v8_platform\UAV-project\UAV-project\scripts\verify-v22-1-browser.mjs:37:14 {
+  log: [],
+  name: 'TimeoutError'
+}
+
+Node.js v24.19.0

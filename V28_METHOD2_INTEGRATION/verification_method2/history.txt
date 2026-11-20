@@ -1,0 +1,11 @@
+* 94e8f15 (origin/feature/rff-physical-detection) feat: add fixed detection comparisons with causal evidence checks
+* eea5491 feat: add atomic application and physical detection modes
+* d953fde feat: enforce simulated RFF admission and physical-layer evaluation
+* ec2c437 feat: add simulated RFF observe-only receive pipeline
+* 7705298 docs: plan RFF observe-only foundation
+* 294407f docs: design simulated RFF detection layer
+* a36b776 (HEAD -> main, origin/main, origin/HEAD) revert: restore rate alerts and pre-HMAC filtering
+*   c43b47c chore: merge GitHub repository initialization
+|\  
+| * 0cdaa41 Initial commit
+* c13b608 (tag: v21-baseline) chore: initialize V21 final baseline

@@ -1,0 +1,6 @@
+{
+  "error": "TimeoutError: page.waitForSelector: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.wp-packet') to be visible\u001b[22m\n\u001b[2m    62 × locator resolved to 100 elements. Proceeding with the first one: <button data-index=\"0\" class=\"wp-packet\" data-v-bfe123e9=\"\">…</button>\u001b[22m\n",
+  "checks": [],
+  "errors": [],
+  "consoleErrors": []
+}

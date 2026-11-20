@@ -1,0 +1,13 @@
+{
+  "commit": "94e8f15051ac897da7add4d3ebdd88d2d0c51655",
+  "files": {
+    "rff.py": {
+      "sha256": "e2283dac3dd439c8b06b23a62bd96b8d965ca731664f4f86395ef75e0fd2b317",
+      "source_bytes_identical": true
+    },
+    "rff_policy.py": {
+      "sha256": "502cc63eb0af34890288a1768f522ab9a6d78033a2e83b5eff53ebbb6af46776",
+      "source_bytes_identical": true
+    }
+  }
+}

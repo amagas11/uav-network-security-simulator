@@ -1,0 +1,46 @@
+{
+  "scope": "src/**/* and scripts/*.mjs",
+  "added": [
+    "scripts/test-v28-display.mjs",
+    "scripts/verify-v28-display-browser.mjs",
+    "src/utils/rffPresentation.ts"
+  ],
+  "modified": [
+    {
+      "file": "scripts/run-presentation-tests.mjs",
+      "before": "1206ad3db0e25313a1baf685645b4760893193da57b8c93965b9ecb8faaf6290",
+      "after": "71dc249410d23b478caf90217dc6431047ae65286a550342e535555ac3106d0a"
+    },
+    {
+      "file": "src/components/WaypointReplay.vue",
+      "before": "8e7d041a234b03d0b8d957092e0ed8d9311d0d84030b58ce449a9f0cae7d0a83",
+      "after": "60bac1e3a893f113dfa81e74c30cd8417e59858c2a4b64bea36598d9409d3c15"
+    },
+    {
+      "file": "src/components/common/RffEvidence.vue",
+      "before": "1dbadd1a9652e812c821d546449fc33c6b9429bd4a008a0a1e6c07052ac68667",
+      "after": "14d6e49ba5c5e7410907861efbb0e8ccc6fa257601c7120f4d39af4bbba167b9"
+    },
+    {
+      "file": "src/components/common/WaypointDetails.vue",
+      "before": "feebf1f3cc731bc6814f097b030ee28a17ed277ed1d86112ae61d9828fff7863",
+      "after": "58534364b4e5fa9cd7c5df53fa2850dc93f1e2b9bca97d5427663a5084d9e1c3"
+    },
+    {
+      "file": "src/utils/waypointScene.ts",
+      "before": "93f6f7836ea843f892cad4ab9a4cfffad1eb4c3ec0956f79b903e2fe300b31b4",
+      "after": "4b851918a4137b97cf3c29668b2621367d3f49f4eddf82289aca45e9731b2a40"
+    },
+    {
+      "file": "src/views/OverviewView.vue",
+      "before": "8eb1cdc0ba6e835dd914e90bc738e7fa672e56d65b71e2ea32e07d283843afae",
+      "after": "c7a367623006ca903db676e0f616a05d2e50dde6632b1b1e371e1613dc6f2de4"
+    },
+    {
+      "file": "src/views/WaypointOverview.vue",
+      "before": "994de10a247eccdbbca59cf1b9afe371ed58c440bee3815854eb17f18127622b",
+      "after": "b235398b967dac11e1b288740430b08d34118031457b0ddab8177f3037786cc5"
+    }
+  ],
+  "deleted": []
+}

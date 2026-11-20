@@ -1,0 +1,42 @@
+{
+  "result": "PASS",
+  "records": 100,
+  "checks": "hashes, source hashes, unique IDs, references, phases, real cryptographic regeneration, CRC, FDI diff, raw replay equality, DoS raw rate, task exclusivity, motion and completion, no exported keys",
+  "runs": [
+    {
+      "family": "SPOOFING",
+      "records": 20,
+      "events": 167,
+      "frames": 20,
+      "result": "PASS"
+    },
+    {
+      "family": "FDI",
+      "records": 20,
+      "events": 227,
+      "frames": 26,
+      "result": "PASS"
+    },
+    {
+      "family": "DOS",
+      "records": 20,
+      "events": 802,
+      "frames": 164,
+      "result": "PASS"
+    },
+    {
+      "family": "EAVESDROPPING",
+      "records": 20,
+      "events": 221,
+      "frames": 20,
+      "result": "PASS"
+    },
+    {
+      "family": "REPLAY",
+      "records": 20,
+      "events": 168,
+      "frames": 14,
+      "result": "PASS"
+    }
+  ]
+}

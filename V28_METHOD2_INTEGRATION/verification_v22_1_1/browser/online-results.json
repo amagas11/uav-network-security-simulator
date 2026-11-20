@@ -1,0 +1,115 @@
+{
+  "result": "PASS",
+  "checks": [
+    {
+      "width": 1366,
+      "roles": [
+        1,
+        2,
+        3
+      ],
+      "records": 20,
+      "heldHeading": "-35.13419305691565",
+      "heldPosition": "108.7653932269541,57.649721159708406,60",
+      "result": "PASS"
+    },
+    {
+      "width": 1366,
+      "roles": [
+        4,
+        7,
+        15
+      ],
+      "records": 20,
+      "heldHeading": "-35.13419305691565",
+      "heldPosition": "108.7653932269541,57.649721159708406,60",
+      "result": "PASS"
+    },
+    {
+      "width": 1366,
+      "roles": [
+        9,
+        12,
+        6
+      ],
+      "records": 20,
+      "heldHeading": "-35.13419305691565",
+      "heldPosition": "108.7653932269541,57.649721159708406,60",
+      "result": "PASS"
+    },
+    {
+      "width": 1600,
+      "roles": [
+        1,
+        2,
+        3
+      ],
+      "records": 20,
+      "heldHeading": "-35.13419305691565",
+      "heldPosition": "108.7653932269541,57.649721159708406,60",
+      "result": "PASS"
+    },
+    {
+      "width": 1600,
+      "roles": [
+        4,
+        7,
+        15
+      ],
+      "records": 20,
+      "heldHeading": "-35.13419305691565",
+      "heldPosition": "108.7653932269541,57.649721159708406,60",
+      "result": "PASS"
+    },
+    {
+      "width": 1600,
+      "roles": [
+        9,
+        12,
+        6
+      ],
+      "records": 20,
+      "heldHeading": "-35.13419305691565",
+      "heldPosition": "108.7653932269541,57.649721159708406,60",
+      "result": "PASS"
+    },
+    {
+      "width": 1920,
+      "roles": [
+        1,
+        2,
+        3
+      ],
+      "records": 20,
+      "heldHeading": "-35.13419305691565",
+      "heldPosition": "108.7653932269541,57.649721159708406,60",
+      "result": "PASS"
+    },
+    {
+      "width": 1920,
+      "roles": [
+        4,
+        7,
+        15
+      ],
+      "records": 20,
+      "heldHeading": "-35.13419305691565",
+      "heldPosition": "108.7653932269541,57.649721159708406,60",
+      "result": "PASS"
+    },
+    {
+      "width": 1920,
+      "roles": [
+        9,
+        12,
+        6
+      ],
+      "records": 20,
+      "heldHeading": "-35.13419305691565",
+      "heldPosition": "108.7653932269541,57.649721159708406,60",
+      "result": "PASS"
+    }
+  ],
+  "otherFourPages": true,
+  "errors": []
+}

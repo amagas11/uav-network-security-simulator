@@ -1,0 +1,11 @@
+{
+  "error": "TimeoutError: page.waitForFunction: Timeout 30000ms exceeded.",
+  "errors": [],
+  "requests": [
+    {
+      "url": "http://127.0.0.1:4188/src/api/index.ts",
+      "method": "GET"
+    }
+  ],
+  "samples": []
+}

@@ -1,0 +1,5 @@
+{
+  "error": "AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert(timeline.includes(`${pad(attacker)}进入悬停`))\n",
+  "checks": [],
+  "errors": []
+}

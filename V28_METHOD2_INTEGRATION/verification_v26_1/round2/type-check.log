@@ -1,0 +1,6 @@
+COMMAND ['C:\\Program Files\\nodejs\\npm.cmd', 'run', 'type-check']
+CWD D:\PhD\项目\基础科研项目\无人机网络攻防仿真平台\V26_1_DISPLAY_TEXT_FIX\v8_platform\UAV-project\UAV-project
+
+> uav-project@0.0.0 type-check
+> vue-tsc --build
+

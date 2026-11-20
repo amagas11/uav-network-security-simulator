@@ -1,0 +1,23 @@
+{
+  "result": "PASS",
+  "historical_zip_hashes": {
+    "无人机网络攻防仿真平台_V21_FINAL.zip": "46927a95a786b0c1f77f06d4ad837e113f0bf4672c0a892ac19f3b1937b8e871",
+    "无人机网络攻防仿真平台_V22.zip": "668e4d070526e1d67c9e8bc5a4354a8d79f789b27c74189b9ec7e8b811087da5",
+    "无人机网络攻防仿真平台_V22.1.zip": "9d5af6579da8e3eac6adcac870381907ded3b0a860875a3f37394e785e6f69e4",
+    "无人机网络攻防仿真平台_V22.1.1.zip": "b141fd6cc16f6d84ad4eb12227754dceafb1d915405ecaab1d476c4826220a85",
+    "V22_2_VISUAL_FINAL_CANDIDATE/delivery/无人机网络攻防仿真平台_V22.2.zip": "58a0049ed5c41b3e0ab30e76f513e529742c9f5c6de981345991754e4f749ca3",
+    "V23_RELEASE/delivery/无人机网络攻防仿真平台_V23.zip": "8284e0bfd318dd96f48d6a40e90a323d3007723e7f13d1846f7f551e7cab3600"
+  },
+  "historical_files_verified": {
+    "无人机网络攻防仿真平台_V21_FINAL": 18500,
+    "V21_FINAL_WAYPOINT_OFFLINE100": 11761,
+    "V22_EAVES_OPERATOR_HOLD_FIX": 12109,
+    "V22_1_UAV_ICON_ROLE_DISPLAY_FIX": 12209,
+    "V23_RELEASE\\无人机网络攻防仿真平台_V23": 1583,
+    "V22_2_VISUAL_FINAL_CANDIDATE": 1579,
+    "无人机网络攻防仿真平台_V22\\无人机网络攻防仿真平台_V23\\无人机网络攻防仿真平台_V23": 1583
+  },
+  "unchanged_algorithm_files": 66,
+  "V23_dataset_archive_byte_identical": true,
+  "git_history_untouched": true
+}
